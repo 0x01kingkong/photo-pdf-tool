@@ -10,6 +10,8 @@
     <meta property="og:title" content="Formwala.in — Free Photo & PDF Tools" />
     <meta property="og:description" content="Resize photo for SSC, Railway, Banking, UPSC, Passport forms. Photo to PDF, compress PDF, merge PDF, crop photo, date on photo — free, no sign-up, no watermark." />
     <meta property="og:type" content="website" />
+    <link rel="canonical" href="https://formwala.in/" />
+    <meta property="og:url" content="https://formwala.in/" />
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
 
@@ -139,7 +141,7 @@
         border-radius: 999px; padding: 9px 15px; font-size: 14.5px; font-weight: 600; min-height: 44px;
       }
       .chip[aria-pressed="true"] { background: var(--grad); border-color: var(--accent); color: #fff; }
-      @media (prefers-color-scheme: dark) { .chip[aria-pressed="true"] { color: #0c1710; } }
+      @media (prefers-color-scheme: dark) { .chip[aria-pressed="true"] { color: #fff; } }
 
       .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; }
       .row .grow { flex: 1 1 140px; }
@@ -166,7 +168,7 @@
         font-weight: 700; font-size: 16px; display: inline-flex; align-items: center; gap: 9px; justify-content: center;
       }
       .btn.primary { background: var(--grad); color: #fff; width: 100%; margin-top: 22px; box-shadow: 0 8px 20px rgba(11, 122, 75, .30); }
-      @media (prefers-color-scheme: dark) { .btn.primary { color: #0c1710; } }
+      @media (prefers-color-scheme: dark) { .btn.primary { color: #fff; } }
       .btn.primary:disabled { opacity: .5; cursor: not-allowed; }
       .btn.ghost { background: var(--surface); border-color: var(--line); color: var(--ink); flex: 1 1 150px; }
       .btn.share { background: var(--surface); border-color: var(--accent); color: var(--accent-dark); flex: 1 1 150px; }
@@ -715,9 +717,9 @@
       <footer class="note">Everything runs inside your browser. Your photos and PDFs are never uploaded anywhere.</footer>
     </div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" integrity="sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" integrity="sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" integrity="sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e" crossorigin="anonymous"></script>
     <script>
       "use strict";
       if (window.pdfjsLib) {
@@ -843,10 +845,10 @@
       var PRESETS = [
         { id: "ssc",       name: "SSC",       minKB: 20, maxKB: 50,  w: 413, h: 531, hint: "SSC photo: 20–50 KB, 3.5 × 4.5 cm. Set to the exact size SSC accepts." },
         { id: "railway",   name: "Railway",   minKB: 20, maxKB: 50,  w: 413, h: 531, hint: "Railway (RRB) photo: 20–50 KB, passport size. Set to the exact size RRB accepts." },
-        { id: "banking",   name: "Banking",   minKB: 20, maxKB: 50,  w: 413, h: 531, hint: "Bank exam photo (IBPS / SBI): 20–50 KB, 4.5 × 3.5 cm." },
+        { id: "banking",   name: "Banking",   minKB: 20, maxKB: 50,  w: 200, h: 230, hint: "Bank exam photo (IBPS / SBI): 20–50 KB, 200 × 230 px, 4.5 × 3.5 cm." },
         { id: "upsc",      name: "UPSC",      minKB: 20, maxKB: 300, w: 413, h: 531, hint: "UPSC photo: 20–300 KB, JPG. Sized inside the accepted range." },
         { id: "passport",  name: "Passport",  minKB: 10, maxKB: 200, w: 600, h: 600, hint: "Passport photo: 2 × 2 inch, square, on white. Sized inside the usual accepted range." },
-        { id: "signature", name: "Signature", minKB: 10, maxKB: 20,  w: 560, h: 160, signature: true, hint: "Signature: 10–20 KB. Background is cleaned to white automatically — sign on plain white paper for best results." },
+        { id: "signature", name: "Signature", minKB: 10, maxKB: 20,  w: 140, h: 60, signature: true, hint: "Signature: 10–20 KB, 140 × 60 px. Background is cleaned to white automatically — sign on plain white paper for best results." },
         { id: "thumb",     name: "Left Thumb Impression", minKB: 20, maxKB: 50, w: 240, h: 240, thumb: true, hint: "IBPS left thumb impression: 20–50 KB, 240 × 240 px (3 × 3 cm), JPG. Background is cleaned to white automatically." },
         { id: "declaration", name: "Handwritten Declaration", minKB: 50, maxKB: 100, w: 800, h: 400, declaration: true, hint: "IBPS handwritten declaration: 50–100 KB, 800 × 400 px (10 × 5 cm), JPG. Background is cleaned to white automatically — write on plain white paper with black ink." },
         { id: "custom",    name: "Custom size", minKB: 0, maxKB: 50, w: 0, h: 0, hint: "Set your own minimum and maximum size in KB below." }
@@ -956,6 +958,8 @@
         if (!f) return;
         if (!/^image\//.test(f.type)) { setStatus($("photoStatus"), "That is not an image file. Please choose a JPG or PNG photo.", true); return; }
         photoFile = f;
+        var oldPrev = $("photoPreviewImg").getAttribute("src");
+        if (oldPrev && oldPrev.indexOf("blob:") === 0) URL.revokeObjectURL(oldPrev);
         var url = URL.createObjectURL(f);
         var img = new Image();
         img.onload = function () {
@@ -973,11 +977,12 @@
         img.src = url;
       });
 
+      function setImgSrc(el, blob) { var old = el.getAttribute("src"); if (old && old.indexOf("blob:") === 0) URL.revokeObjectURL(old); el.src = URL.createObjectURL(blob); }
       function presetRange() {
         if (currentPreset.id === "custom") {
           var min = parseInt($("customMin").value, 10); if (isNaN(min) || min < 0) min = 0;
           var max = parseInt($("customMax").value, 10); if (isNaN(max) || max < 5) max = 50;
-          if (min > max) min = 0;
+          if (min > max) { min = 0; $("customMin").value = "0"; setStatus($("photoStatus"), "Minimum size, maximum se bada nahi ho sakta — minimum 0 kar diya gaya.", true); }
           return { minKB: min, maxKB: max };
         }
         return { minKB: currentPreset.minKB, maxKB: currentPreset.maxKB };
@@ -1093,7 +1098,7 @@
             photoResultBlob = finalBlob;
             var base = (photoFile.name || "photo").replace(/\.[^.]+$/, "");
             photoResultName = base + "-" + currentPreset.id + ".jpg";
-            $("photoResultImg").src = URL.createObjectURL(finalBlob);
+            setImgSrc($("photoResultImg"), finalBlob);
             $("photoBeforeSize").textContent = fmtBytes(photoFile.size);
             $("photoAfterSize").textContent = fmtBytes(finalBlob.size);
 
@@ -1222,6 +1227,7 @@
       /* ================================================================
          3) COMPRESS PDF
       ================================================================ */
+      function isPdfFile(f) { return !!f && (f.type === "application/pdf" || /\.pdf$/i.test(f.name || "")); }
       var compressFile = null, compressBlob = null, compressLevel = "balanced";
       document.querySelectorAll("[data-level]").forEach(function (chip) {
         chip.addEventListener("click", function () {
@@ -1234,6 +1240,7 @@
       $("compressInput").addEventListener("change", function () {
         var f = this.files && this.files[0];
         if (!f) return;
+        if (!isPdfFile(f)) { setStatus($("compressStatus"), "Sirf PDF file chuno — ye PDF nahi hai.", true); this.value = ""; return; }
         compressFile = f;
         $("compressMeta").textContent = f.name + " · " + fmtBytes(f.size);
         $("compressGo").disabled = false;
@@ -1254,7 +1261,7 @@
             var jsPDF = window.jspdf.jsPDF;
             var doc = null;
             for (var p = 1; p <= pdf.numPages; p++) {
-              setStatus($("compressStatus"), "Working on page " + p + " of " + pdf.numPages + "…");
+              setStatus($("compressStatus"), "Working on page " + p + " of " + pdf.numPages + "…" + (pdf.numPages > 40 ? " Badi PDF hai, time lagega." : ""));
               var page = await pdf.getPage(p);
               var viewport = page.getViewport({ scale: scale });
               var canvas = document.createElement("canvas");
@@ -1277,7 +1284,9 @@
             var savedPct = Math.max(0, Math.round((1 - compressBlob.size / compressFile.size) * 100));
             $("compressSaved").textContent = compressBlob.size < compressFile.size
               ? "Saved " + savedPct + "% — " + fmtBytes(compressFile.size - compressBlob.size) + " smaller."
-              : "This PDF was already small, so the compressed copy is about the same size.";
+              : (compressBlob.size > compressFile.size
+                ? "This PDF was already small, so the compressed copy is bigger — use the original instead."
+                : "This PDF was already small, so the compressed copy is about the same size.");
             $("compressResult").classList.add("show");
             setStatus($("compressStatus"), "");
             $("compressResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -1295,9 +1304,14 @@
       var mergeFiles = [], mergeBlob = null;
       wireDrop($("mergeDrop"), $("mergeInput"));
       $("mergeInput").addEventListener("change", function () {
-        for (var i = 0; i < this.files.length; i++) mergeFiles.push(this.files[i]);
+        var skipped = 0;
+        for (var i = 0; i < this.files.length; i++) {
+          if (isPdfFile(this.files[i])) mergeFiles.push(this.files[i]);
+          else skipped++;
+        }
         this.value = "";
         renderMergeList();
+        if (skipped > 0) setStatus($("mergeStatus"), "Sirf PDF files jod sakte ho — " + skipped + " file skip ki gayi.", true);
       });
       function renderMergeList() {
         var list = $("mergeList");
@@ -1477,7 +1491,7 @@
             if (!cropBlob) throw new Error("Could not crop this photo. Try again.");
             var base = (cropFile.name || "photo").replace(/\.[^.]+$/, "");
             cropName = base + "-cropped.jpg";
-            $("cropResultImg").src = URL.createObjectURL(cropBlob);
+            setImgSrc($("cropResultImg"), cropBlob);
             $("cropDims").textContent = canvas.width + " × " + canvas.height + " px";
             $("cropSize").textContent = fmtBytes(cropBlob.size);
             $("cropResult").classList.add("show");
@@ -1501,6 +1515,7 @@
       $("protectInput").addEventListener("change", function () {
         var f = this.files && this.files[0];
         if (!f) return;
+        if (!isPdfFile(f)) { setStatus($("protectStatus"), "Sirf PDF file chuno — ye PDF nahi hai.", true); this.value = ""; return; }
         protectFile = f;
         $("protectMeta").textContent = f.name + " · " + fmtBytes(f.size);
         $("protectGo").disabled = false;
@@ -1524,7 +1539,7 @@
             var jsPDF = window.jspdf.jsPDF;
             var doc = null;
             for (var p = 1; p <= pdf.numPages; p++) {
-              setStatus($("protectStatus"), "Locking page " + p + " of " + pdf.numPages + "…");
+              setStatus($("protectStatus"), "Locking page " + p + " of " + pdf.numPages + "…" + (pdf.numPages > 40 ? " Badi PDF hai, time lagega." : ""));
               var page = await pdf.getPage(p);
               var viewport = page.getViewport({ scale: 2 });
               var canvas = document.createElement("canvas");
@@ -1555,6 +1570,7 @@
               ? "Password protection is on — this PDF asks for the password before it opens"
               : "Protection could not be confirmed on this file — please try again"));
             list.appendChild(checkItem(true, "Send the password separately — never in the same message as the file"));
+            list.appendChild(checkItem(true, "Basic protection hai — bank-level security nahi, par aam aadmi nahi khol payega"));
             $("protectResult").classList.add("show");
             setStatus($("protectStatus"), locked ? "" : "Something went wrong locking this PDF.", !locked);
             if (locked) $("protectResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -1636,6 +1652,17 @@
           lines.forEach(function (l) { maxTextW = Math.max(maxTextW, ctx.measureText(l).width); });
           var boxW = Math.ceil(maxTextW) + padX * 2, boxH = lineH2 * lines.length + padY * 2;
           var margin = Math.round(w * 0.04);
+          var maxBoxW = w - margin * 2;
+          while (boxW > maxBoxW && fontSize > 12) {
+            fontSize = Math.max(12, fontSize - 2);
+            ctx.font = "700 " + fontSize + "px Arial, sans-serif";
+            lineH2 = Math.round(fontSize * 1.35);
+            padX = Math.round(fontSize * 0.55); padY = Math.round(fontSize * 0.35);
+            maxTextW = 0;
+            lines.forEach(function (l) { maxTextW = Math.max(maxTextW, ctx.measureText(l).width); });
+            boxW = Math.ceil(maxTextW) + padX * 2; boxH = lineH2 * lines.length + padY * 2;
+          }
+          boxW = Math.min(boxW, maxBoxW);
           var bx = dsStyle === "br" ? w - boxW - margin : margin;
           var by = h - boxH - margin;
           ctx.fillStyle = "rgba(255,255,255,0.94)";
@@ -1709,7 +1736,7 @@
             if (!dsBlob) throw new Error("Could not make the photo. Try again.");
             var base = (dsFile.name || "photo").replace(/\.[^.]+$/, "");
             dsResultName = base + "-with-date.jpg";
-            $("dsResultImg").src = URL.createObjectURL(dsBlob);
+            setImgSrc($("dsResultImg"), dsBlob);
             $("dsDateShown").textContent = dsFormattedDate();
             $("dsSize").textContent = fmtBytes(dsBlob.size);
             var list = $("dsChecklist");
@@ -1761,7 +1788,7 @@
         if (checkerPreset.id === "custom") {
           var min = parseInt($("checkerCustomMin").value, 10); if (isNaN(min) || min < 0) min = 0;
           var max = parseInt($("checkerCustomMax").value, 10); if (isNaN(max) || max < 5) max = 50;
-          if (min > max) min = 0;
+          if (min > max) { min = 0; $("checkerCustomMin").value = "0"; }
           return { minKB: min, maxKB: max };
         }
         return { minKB: checkerPreset.minKB, maxKB: checkerPreset.maxKB };
@@ -1781,9 +1808,9 @@
         var minBytes = range.minKB * 1024, maxBytes = range.maxKB * 1024;
         var sizeOK = checkerFile.size <= maxBytes && (minBytes === 0 || checkerFile.size >= minBytes);
         var fmt = checkerFormatName(checkerFile);
-        var formatOK = fmt === "JPG" || fmt === "JPEG";
+        var formatOK = fmt === "JPG";
         var dimsChecked = checkerPreset.w > 0;
-        var dimsOK = !dimsChecked || (checkerImg.naturalWidth === checkerPreset.w && checkerImg.naturalHeight === checkerPreset.h);
+        var dimsOK = !dimsChecked || (Math.abs(checkerImg.naturalWidth - checkerPreset.w) <= checkerPreset.w * 0.05 && Math.abs(checkerImg.naturalHeight - checkerPreset.h) <= checkerPreset.h * 0.05);
         var pass = sizeOK && formatOK && dimsOK;
 
         var verdict = $("checkerVerdict");
@@ -1811,7 +1838,7 @@
         list.appendChild(checkItem(formatOK,
           "Format: " + fmt + " — forms ko JPG chahiye" + (formatOK ? " — sahi hai" : " — galat hai")));
         if (checkerPreset.w > 0) {
-          var dimsExact = checkerImg.naturalWidth === checkerPreset.w && checkerImg.naturalHeight === checkerPreset.h;
+          var dimsExact = Math.abs(checkerImg.naturalWidth - checkerPreset.w) <= checkerPreset.w * 0.05 && Math.abs(checkerImg.naturalHeight - checkerPreset.h) <= checkerPreset.h * 0.05;
           list.appendChild(checkItem(dimsExact,
             "Dimensions: " + checkerImg.naturalWidth + " × " + checkerImg.naturalHeight + " px — form ko " + checkerPreset.w + " × " + checkerPreset.h + " px chahiye" +
             (dimsExact ? " — sahi hai" : " — alag hai (Resize Photo se theek ho jayega)")));
