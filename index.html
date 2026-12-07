@@ -1283,6 +1283,7 @@
         var heicFailed = false;
         $("topdfGo").disabled = true;
         if (hasHeic) setStatus($("topdfStatus"), "Converting HEIC photo…");
+        var firstNew = topdfFiles.length;
         var chain = Promise.resolve();
         queue.forEach(function (file) {
           chain = chain.then(function () {
@@ -1297,6 +1298,7 @@
         chain.then(function () {
           renderTopdfList();
           if (hasHeic && !heicFailed) setStatus($("topdfStatus"), "");
+          if (topdfFiles.length > firstNew) startTopdfCrop(firstNew);
         });
       });
       function renderTopdfList() {
