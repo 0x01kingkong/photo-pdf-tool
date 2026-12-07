@@ -738,6 +738,8 @@
         </div>
 
         <button class="btn primary" id="scanOpen">Open Camera</button>
+        <button class="btn ghost" id="scanPickBtn" style="margin-top:12px">Gallery se photo chuno</button>
+        <input type="file" id="scanPick" accept="image/*" multiple hidden />
         <div class="actions" style="margin-top:12px">
           <button class="btn ghost" id="scanCapture" disabled>Capture Page</button>
           <button class="btn ghost" id="scanClose" disabled>Close Camera</button>
@@ -1967,9 +1969,41 @@
         list.classList.toggle("show", scanPages.length > 0);
       }
 
+      /* Gallery se photo chun kar bhi scan pages banao — jahan camera
+         nahi khulta (jaise app ke andar khuli site), wahan ye kaam karega. */
+      $("scanPickBtn").addEventListener("click", function () { $("scanPick").click(); });
+      $("scanPick").addEventListener("change", function () {
+        var files = Array.prototype.slice.call(this.files || []);
+        if (!files.length) return;
+        var added = 0;
+        files.forEach(function (f) {
+          if (!/^image\//.test(f.type || "")) return;
+          var url = URL.createObjectURL(f);
+          var im = new Image();
+          im.onload = function () {
+            var maxSide = 1600, r = Math.min(1, maxSide / Math.max(im.naturalWidth, im.naturalHeight));
+            var canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round(im.naturalWidth * r));
+            canvas.height = Math.max(1, Math.round(im.naturalHeight * r));
+            var ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(im, 0, 0, canvas.width, canvas.height);
+            URL.revokeObjectURL(url);
+            scanPages.push({ dataUrl: canvas.toDataURL("image/jpeg", 0.85), w: canvas.width, h: canvas.height });
+            renderScanList();
+            $("scanGo").disabled = false;
+            added++;
+            setStatus($("scanStatus"), added + (added === 1 ? " photo add ho gayi." : " photos add ho gayin.") + " Make PDF dabao.");
+          };
+          im.onerror = function () { URL.revokeObjectURL(url); setStatus($("scanStatus"), "Ye photo nahi khul payi — dobara try karo.", true); };
+          im.src = url;
+        });
+        this.value = "";
+      });
+
       $("scanOpen").addEventListener("click", function () {
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          setStatus($("scanStatus"), "Is browser me camera nahi khul sakta. Photo to PDF tool se photo daal kar PDF banao.", true);
+          setStatus($("scanStatus"), "Is browser me camera nahi khul sakta. Neeche \"Gallery se photo chuno\" dabakar photo se PDF banao.", true);
           return;
         }
         setStatus($("scanStatus"), "Camera khul raha hai…");
@@ -1989,7 +2023,7 @@
         }).catch(function (err) {
           var msg = "Camera nahi khula.";
           if (err && err.name === "NotAllowedError") msg = "Camera ki permission nahi mili — browser settings me camera allow karo aur dobara try karo.";
-          else if (err && (err.name === "NotFoundError" || err.name === "OverconstrainedError")) msg = "Is device me camera nahi mila — Photo to PDF tool se photo daal kar PDF banao.";
+          else if (err && (err.name === "NotFoundError" || err.name === "OverconstrainedError")) msg = "Is device me camera nahi mila — \"Gallery se photo chuno\" dabakar photo se PDF banao.";
           setStatus($("scanStatus"), msg, true);
         });
       });
