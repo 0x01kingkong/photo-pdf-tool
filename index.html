@@ -372,7 +372,7 @@
         <div class="drop" id="photoDrop" role="button" tabindex="0">
           <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
           <span class="big">Tap to choose a photo</span>
-          <span class="small">JPG or PNG from your gallery</span>
+          <span class="small">JPG, PNG or HEIC from your gallery</span>
           <input type="file" id="photoInput" accept="image/*" />
         </div>
 
@@ -526,7 +526,7 @@
         <div class="drop" id="cropDrop" role="button" tabindex="0">
           <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
           <span class="big">Tap to choose a photo</span>
-          <span class="small">JPG or PNG from your gallery</span>
+          <span class="small">JPG, PNG or HEIC from your gallery</span>
           <input type="file" id="cropInput" accept="image/*" />
         </div>
 
@@ -620,7 +620,7 @@
         <div class="drop" id="dsDrop" role="button" tabindex="0">
           <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
           <span class="big">Tap to choose a photo</span>
-          <span class="small">JPG or PNG from your gallery</span>
+          <span class="small">JPG, PNG or HEIC from your gallery</span>
           <input type="file" id="dsInput" accept="image/*" />
         </div>
 
@@ -878,6 +878,58 @@
         return li;
       }
 
+      /* ---------- HEIC photos (iPhone) ----------
+         Chrome on Android/Windows cannot open HEIC photos, so they are
+         converted to JPEG inside the phone before use. The converter
+         library (heic2any) is big, so it loads only when a HEIC photo
+         is actually picked — normal photos never download it. */
+      function isHeicFile(f) {
+        var t = (f.type || "").toLowerCase();
+        if (t) return t === "image/heic" || t === "image/heif";
+        var n = (f.name || "").toLowerCase();
+        return /\.heic$/.test(n) || /\.heif$/.test(n);
+      }
+      function isImageFile(f) {
+        if (/^image\//.test(f.type || "")) return true;
+        return /\.(jpe?g|png|webp|gif|bmp|heic|heif)$/i.test(f.name || "");
+      }
+      var heicLibPromise = null;
+      function loadHeicLib() {
+        if (window.heic2any) return Promise.resolve();
+        if (heicLibPromise) return heicLibPromise;
+        heicLibPromise = new Promise(function (res, rej) {
+          var s = document.createElement("script");
+          s.src = "https://cdnjs.cloudflare.com/ajax/libs/heic2any/0.0.4/heic2any.min.js";
+          s.integrity = "sha384-OTofQ0MEeiSgh62havBcemCIK0gqj809wX6UA0uPISNMRnR6NZyCdGzX3SbLrgwL";
+          s.crossOrigin = "anonymous";
+          s.onload = function () { res(); };
+          s.onerror = function () { heicLibPromise = null; rej(new Error("HEIC library failed to load")); };
+          document.head.appendChild(s);
+        });
+        return heicLibPromise;
+      }
+      function toUsableBlob(file) {
+        if (!isHeicFile(file)) return Promise.resolve(file);
+        return loadHeicLib().then(function () {
+          return window.heic2any({ blob: file, toType: "image/jpeg", quality: 0.85 });
+        }).then(function (out) {
+          var b = Array.isArray(out) ? out[0] : out;
+          if (!b) throw new Error("HEIC convert failed");
+          return b;
+        });
+      }
+      function loadUsableImage(file) {
+        return toUsableBlob(file).then(function (blob) {
+          return new Promise(function (res, rej) {
+            var url = URL.createObjectURL(blob);
+            var img = new Image();
+            img.onload = function () { res({ img: img, url: url }); };
+            img.onerror = function () { URL.revokeObjectURL(url); rej(new Error("Could not read that photo")); };
+            img.src = url;
+          });
+        });
+      }
+
       /* ---------- tabs ---------- */
       var tabs = document.querySelectorAll(".tab");
       tabs.forEach(function (tab) {
@@ -1014,13 +1066,13 @@
       $("photoInput").addEventListener("change", function () {
         var f = this.files && this.files[0];
         if (!f) return;
-        if (!/^image\//.test(f.type)) { setStatus($("photoStatus"), "That is not an image file. Please choose a JPG or PNG photo.", true); return; }
+        if (!isImageFile(f)) { setStatus($("photoStatus"), "That is not an image file. Please choose a JPG, PNG or HEIC photo.", true); return; }
         photoFile = f;
         var oldPrev = $("photoPreviewImg").getAttribute("src");
         if (oldPrev && oldPrev.indexOf("blob:") === 0) URL.revokeObjectURL(oldPrev);
-        var url = URL.createObjectURL(f);
-        var img = new Image();
-        img.onload = function () {
+        if (isHeicFile(f)) setStatus($("photoStatus"), "Converting HEIC photo…");
+        loadUsableImage(f).then(function (loaded) {
+          var img = loaded.img, url = loaded.url;
           photoImg = img;
           $("photoPreviewImg").src = url;
           $("photoMetaName").textContent = f.name;
@@ -1030,9 +1082,7 @@
           $("photoGo").disabled = false;
           setStatus($("photoStatus"), "");
           hidePhotoResult();
-        };
-        img.onerror = function () { setStatus($("photoStatus"), "Could not read that photo. Try another one.", true); };
-        img.src = url;
+        }).catch(function () { setStatus($("photoStatus"), isHeicFile(f) ? "This HEIC photo could not be converted. Please choose a JPG photo." : "Could not read that photo. Try another one.", true); });
       });
 
       function setImgSrc(el, blob) { var old = el.getAttribute("src"); if (old && old.indexOf("blob:") === 0) URL.revokeObjectURL(old); el.src = URL.createObjectURL(blob); }
@@ -1196,11 +1246,29 @@
       });
       wireDrop($("topdfDrop"), $("topdfInput"));
       $("topdfInput").addEventListener("change", function () {
-        for (var i = 0; i < this.files.length; i++) {
-          if (/^image\//.test(this.files[i].type)) topdfFiles.push(this.files[i]);
-        }
+        var files = Array.prototype.slice.call(this.files || []);
         this.value = "";
-        renderTopdfList();
+        var queue = files.filter(isImageFile);
+        if (!queue.length) return;
+        var hasHeic = queue.some(isHeicFile);
+        var heicFailed = false;
+        $("topdfGo").disabled = true;
+        if (hasHeic) setStatus($("topdfStatus"), "Converting HEIC photo…");
+        var chain = Promise.resolve();
+        queue.forEach(function (file) {
+          chain = chain.then(function () {
+            return toUsableBlob(file).then(function (blob) {
+              topdfFiles.push(blob === file ? file : new File([blob], file.name, { type: "image/jpeg" }));
+            }).catch(function () {
+              heicFailed = true;
+              setStatus($("topdfStatus"), "This HEIC photo could not be converted. Please choose a JPG photo.", true);
+            });
+          });
+        });
+        chain.then(function () {
+          renderTopdfList();
+          if (hasHeic && !heicFailed) setStatus($("topdfStatus"), "");
+        });
       });
       function renderTopdfList() {
         var list = $("topdfList");
@@ -1223,15 +1291,7 @@
         $("topdfGo").disabled = topdfFiles.length === 0;
         $("topdfResult").classList.remove("show"); topdfBlob = null;
       }
-      function loadImage(file) {
-        return new Promise(function (res, rej) {
-          var url = URL.createObjectURL(file);
-          var img = new Image();
-          img.onload = function () { res({ img: img, url: url }); };
-          img.onerror = rej;
-          img.src = url;
-        });
-      }
+      function loadImage(file) { return loadUsableImage(file); }
       $("topdfGo").addEventListener("click", function () {
         if (!window.jspdf) { setStatus($("topdfStatus"), "PDF library is still loading. Check your connection and try again.", true); return; }
         var btn = $("topdfGo"); btn.disabled = true;
@@ -1462,11 +1522,11 @@
       $("cropInput").addEventListener("change", function () {
         var f = this.files && this.files[0];
         if (!f) return;
-        if (!/^image\//.test(f.type)) { setStatus($("cropStatus"), "That is not an image file. Please choose a JPG or PNG photo.", true); return; }
+        if (!isImageFile(f)) { setStatus($("cropStatus"), "That is not an image file. Please choose a JPG, PNG or HEIC photo.", true); return; }
         cropFile = f;
-        var url = URL.createObjectURL(f);
-        var probe = new Image();
-        probe.onload = function () {
+        if (isHeicFile(f)) setStatus($("cropStatus"), "Converting HEIC photo…");
+        loadUsableImage(f).then(function (loaded) {
+          var probe = loaded.img, url = loaded.url;
           cropNatW = probe.naturalWidth; cropNatH = probe.naturalHeight;
           $("cropImg").src = url;
           $("cropStage").classList.add("show");
@@ -1476,9 +1536,7 @@
           $("cropGo").disabled = false;
           setStatus($("cropStatus"), "");
           $("cropResult").classList.remove("show"); cropBlob = null;
-        };
-        probe.onerror = function () { setStatus($("cropStatus"), "Could not read that photo. Try another one.", true); };
-        probe.src = url;
+        }).catch(function () { setStatus($("cropStatus"), isHeicFile(f) ? "This HEIC photo could not be converted. Please choose a JPG photo." : "Could not read that photo. Try another one.", true); });
       });
       (function () {
         var box = $("cropBox"), handle = $("cropHandle"), stage = $("cropStage");
@@ -1769,17 +1827,15 @@
       $("dsInput").addEventListener("change", function () {
         var f = this.files && this.files[0];
         if (!f) return;
-        if (!/^image\//.test(f.type)) { setStatus($("dsStatus"), "That is not an image file. Please choose a JPG or PNG photo.", true); return; }
+        if (!isImageFile(f)) { setStatus($("dsStatus"), "That is not an image file. Please choose a JPG, PNG or HEIC photo.", true); return; }
         dsFile = f;
-        var url = URL.createObjectURL(f);
-        var img = new Image();
-        img.onload = function () {
+        if (isHeicFile(f)) setStatus($("dsStatus"), "Converting HEIC photo…");
+        loadUsableImage(f).then(function (loaded) {
+          var img = loaded.img;
           dsImg = img;
           setStatus($("dsStatus"), "");
           updateDsPreview();
-        };
-        img.onerror = function () { setStatus($("dsStatus"), "Could not read that photo. Try another one.", true); };
-        img.src = url;
+        }).catch(function () { setStatus($("dsStatus"), isHeicFile(f) ? "This HEIC photo could not be converted. Please choose a JPG photo." : "Could not read that photo. Try another one.", true); });
       });
       $("dsGo").addEventListener("click", function () {
         if (!dsImg || !dsFile) return;
@@ -1916,11 +1972,11 @@
       $("checkerInput").addEventListener("change", function () {
         var f = this.files && this.files[0];
         if (!f) return;
-        if (!/^image\//.test(f.type)) { setStatus($("checkerStatus"), "That is not an image file. Please choose a JPG or PNG photo.", true); return; }
+        if (!isImageFile(f)) { setStatus($("checkerStatus"), "That is not an image file. Please choose a JPG, PNG or HEIC photo.", true); return; }
         checkerFile = f;
-        var url = URL.createObjectURL(f);
-        var img = new Image();
-        img.onload = function () {
+        if (isHeicFile(f)) setStatus($("checkerStatus"), "Converting HEIC photo…");
+        loadUsableImage(f).then(function (loaded) {
+          var img = loaded.img, url = loaded.url;
           checkerImg = img;
           $("checkerPreviewImg").src = url;
           $("checkerMetaName").textContent = f.name;
@@ -1931,9 +1987,7 @@
           setStatus($("checkerStatus"), "");
           runChecker();
           $("checkerResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
-        };
-        img.onerror = function () { setStatus($("checkerStatus"), "Could not read that photo. Try another one.", true); };
-        img.src = url;
+        }).catch(function () { setStatus($("checkerStatus"), isHeicFile(f) ? "This HEIC photo could not be converted. Please choose a JPG photo." : "Could not read that photo. Try another one.", true); });
       });
 
       /* ================================================================
@@ -1985,10 +2039,10 @@
         if (!files.length) return;
         var added = 0;
         files.forEach(function (f) {
-          if (!/^image\//.test(f.type || "")) return;
-          var url = URL.createObjectURL(f);
-          var im = new Image();
-          im.onload = function () {
+          if (!isImageFile(f)) return;
+          if (isHeicFile(f)) setStatus($("scanStatus"), "Converting HEIC photo…");
+          loadUsableImage(f).then(function (loaded) {
+            var im = loaded.img, url = loaded.url;
             var maxSide = 1600, r = Math.min(1, maxSide / Math.max(im.naturalWidth, im.naturalHeight));
             var canvas = document.createElement("canvas");
             canvas.width = Math.max(1, Math.round(im.naturalWidth * r));
@@ -2002,9 +2056,7 @@
             $("scanGo").disabled = false;
             added++;
             setStatus($("scanStatus"), added + (added === 1 ? " photo added." : " photos added.") + " Tap Make PDF.");
-          };
-          im.onerror = function () { URL.revokeObjectURL(url); setStatus($("scanStatus"), "This photo could not be opened — try again.", true); };
-          im.src = url;
+          }).catch(function () { setStatus($("scanStatus"), "This photo could not be opened — try again.", true); });
         });
         this.value = "";
       });
