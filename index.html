@@ -410,6 +410,8 @@
             <div class="size-card after"><div class="k">After</div><div class="v" id="photoAfterSize">—</div></div>
           </div>
           <ul class="checklist" id="photoChecklist"></ul>
+          <span class="field-label">File name</span>
+          <input type="text" id="photoDocName" value="photo" autocomplete="off" />
           <div class="actions">
             <button class="btn ghost" id="photoDownload">Download</button>
             <button class="btn share" id="photoShare">Share — WhatsApp / Email</button>
@@ -447,6 +449,8 @@
             <div class="size-card"><div class="k">Photos</div><div class="v" id="topdfCount">—</div></div>
             <div class="size-card after"><div class="k">PDF size</div><div class="v" id="topdfSize">—</div></div>
           </div>
+          <span class="field-label">File name</span>
+          <input type="text" id="topdfDocName" value="photos" autocomplete="off" />
           <div class="actions">
             <button class="btn ghost" id="topdfDownload">Download</button>
             <button class="btn share" id="topdfShare">Share — WhatsApp / Email</button>
@@ -485,6 +489,8 @@
             <div class="size-card after"><div class="k">After</div><div class="v" id="compressAfterSize">—</div></div>
           </div>
           <p class="saved-note" id="compressSaved"></p>
+          <span class="field-label">File name</span>
+          <input type="text" id="compressDocName" value="compressed" autocomplete="off" />
           <div class="actions">
             <button class="btn ghost" id="compressDownload">Download</button>
             <button class="btn share" id="compressShare">Share — WhatsApp / Email</button>
@@ -515,6 +521,8 @@
             <div class="size-card"><div class="k">Files joined</div><div class="v" id="mergeCount">—</div></div>
             <div class="size-card after"><div class="k">PDF size</div><div class="v" id="mergeSize">—</div></div>
           </div>
+          <span class="field-label">File name</span>
+          <input type="text" id="mergeDocName" value="merged" autocomplete="off" />
           <div class="actions">
             <button class="btn ghost" id="mergeDownload">Download</button>
             <button class="btn share" id="mergeShare">Share — WhatsApp / Email</button>
@@ -564,6 +572,8 @@
             <div class="size-card after"><div class="k">File size</div><div class="v" id="cropSize">—</div></div>
           </div>
           <p class="hint" style="margin-bottom:14px">Need an exact KB size for a form? Save this photo, then use it in the Resize Photo tab.</p>
+          <span class="field-label">File name</span>
+          <input type="text" id="cropDocName" value="cropped" autocomplete="off" />
           <div class="actions">
             <button class="btn ghost" id="cropDownload">Download</button>
             <button class="btn share" id="cropShare">Share — WhatsApp / Email</button>
@@ -607,6 +617,8 @@
             <div class="size-card after"><div class="k">PDF size</div><div class="v" id="protectSize">—</div></div>
           </div>
           <ul class="checklist" id="protectChecklist"></ul>
+          <span class="field-label">File name</span>
+          <input type="text" id="protectDocName" value="protected" autocomplete="off" />
           <div class="actions">
             <button class="btn ghost" id="protectDownload">Download</button>
             <button class="btn share" id="protectShare">Share — WhatsApp / Email</button>
@@ -675,6 +687,8 @@
           </div>
           <ul class="checklist" id="dsChecklist"></ul>
           <p class="hint" style="margin-bottom:14px">Form needs an exact KB size too? Save this photo, then run it through the Resize Photo tab.</p>
+          <span class="field-label">File name</span>
+          <input type="text" id="dsDocName" value="photo-with-date" autocomplete="off" />
           <div class="actions">
             <button class="btn ghost" id="dsDownload">Download</button>
             <button class="btn share" id="dsShare">Share — WhatsApp / Email</button>
@@ -752,6 +766,7 @@
         <p class="status" id="scanStatus" role="status"></p>
 
         <ul class="file-list" id="scanList"></ul>
+        <p class="sub">Tap Crop on a page to crop it before making the PDF.</p>
 
         <button class="btn primary" id="scanGo" disabled>Make PDF</button>
         <p class="status" id="scanPdfStatus" role="status"></p>
@@ -762,6 +777,8 @@
             <div class="size-card"><div class="k">Pages</div><div class="v" id="scanCount">—</div></div>
             <div class="size-card after"><div class="k">PDF size</div><div class="v" id="scanSize">—</div></div>
           </div>
+          <span class="field-label">Document name</span>
+          <input type="text" id="scanDocName" value="scanned" autocomplete="off" />
           <div class="actions">
             <button class="btn ghost" id="scanDownload">Download</button>
             <button class="btn share" id="scanShare">Share — WhatsApp / Email</button>
@@ -1217,6 +1234,7 @@
             photoResultBlob = finalBlob;
             var base = (photoFile.name || "photo").replace(/\.[^.]+$/, "");
             photoResultName = base + "-" + currentPreset.id + ".jpg";
+            $("photoDocName").value = photoResultName.replace(/\.jpg$/i, "");
             setImgSrc($("photoResultImg"), finalBlob);
             $("photoBeforeSize").textContent = fmtBytes(photoFile.size);
             $("photoAfterSize").textContent = fmtBytes(finalBlob.size);
@@ -1241,8 +1259,8 @@
           }
         })();
       });
-      $("photoDownload").addEventListener("click", function () { if (photoResultBlob) downloadBlob(photoResultBlob, photoResultName); });
-      $("photoShare").addEventListener("click", function () { if (photoResultBlob) shareBlob(photoResultBlob, photoResultName, $("photoShareStatus")); });
+      $("photoDownload").addEventListener("click", function () { if (photoResultBlob) downloadBlob(photoResultBlob, renamedFile("photoDocName", photoResultName)); });
+      $("photoShare").addEventListener("click", function () { if (photoResultBlob) shareBlob(photoResultBlob, renamedFile("photoDocName", photoResultName), $("photoShareStatus")); });
 
       /* ================================================================
          2) PHOTO TO PDF
@@ -1310,12 +1328,45 @@
       function startTopdfCrop(idx) {
         var f = topdfFiles[idx];
         if (!f) return;
-        cropReturnTo = { index: idx, name: f.name };
+        cropReturnTo = { tool: "topdf", index: idx, name: f.name };
         $("cropGo").textContent = "Crop & Back to PDF";
         loadCropFile(f);
         openToolTab("crop");
       }
+      function dataUrlToFile(dataUrl, name) {
+        var parts = dataUrl.split(",");
+        var mime = (parts[0].match(/:(.*?);/) || [])[1] || "image/jpeg";
+        var bin = atob(parts[1]);
+        var arr = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        return new File([new Blob([arr], { type: mime })], name, { type: mime });
+      }
+      /* Send one scanned page to the Crop tool; after cropping it comes
+         back here in place of the original page. */
+      function startScanCrop(idx) {
+        var p = scanPages[idx];
+        if (!p) return;
+        cropReturnTo = { tool: "scan", index: idx };
+        $("cropGo").textContent = "Crop & Back to Scan";
+        loadCropFile(dataUrlToFile(p.dataUrl, "page-" + (idx + 1) + ".jpg"));
+        openToolTab("crop");
+      }
+      function scanFileName() { return renamedFile("scanDocName", "scanned.pdf"); }
       function loadImage(file) { return loadUsableImage(file); }
+      /* Read an edited file name from a result card input; falls back to
+         the default name when the box is empty. */
+      function renamedFile(inputId, fallback) {
+        var el = $(inputId);
+        var v = el ? (el.value || "").trim().replace(/[\\/:*?"<>|]/g, "") : "";
+        var dot = fallback.lastIndexOf(".");
+        var ext = dot >= 0 ? fallback.slice(dot) : "";
+        var base = dot >= 0 ? fallback.slice(0, dot) : fallback;
+        if (v) {
+          if (ext && v.toLowerCase().slice(-ext.length) === ext.toLowerCase()) v = v.slice(0, -ext.length);
+          if (v) return v + ext;
+        }
+        return fallback;
+      }
       $("topdfGo").addEventListener("click", function () {
         if (!window.jspdf) { setStatus($("topdfStatus"), "PDF library is still loading. Check your connection and try again.", true); return; }
         var btn = $("topdfGo"); btn.disabled = true;
@@ -1363,8 +1414,8 @@
           } finally { btn.disabled = topdfFiles.length === 0; }
         })();
       });
-      $("topdfDownload").addEventListener("click", function () { if (topdfBlob) downloadBlob(topdfBlob, "photos.pdf"); });
-      $("topdfShare").addEventListener("click", function () { if (topdfBlob) shareBlob(topdfBlob, "photos.pdf", $("topdfShareStatus")); });
+      $("topdfDownload").addEventListener("click", function () { if (topdfBlob) downloadBlob(topdfBlob, renamedFile("topdfDocName", "photos.pdf")); });
+      $("topdfShare").addEventListener("click", function () { if (topdfBlob) shareBlob(topdfBlob, renamedFile("topdfDocName", "photos.pdf"), $("topdfShareStatus")); });
 
       /* ================================================================
          3) COMPRESS PDF
@@ -1437,8 +1488,8 @@
           } finally { btn.disabled = false; }
         })();
       });
-      $("compressDownload").addEventListener("click", function () { if (compressBlob) downloadBlob(compressBlob, "compressed.pdf"); });
-      $("compressShare").addEventListener("click", function () { if (compressBlob) shareBlob(compressBlob, "compressed.pdf", $("compressShareStatus")); });
+      $("compressDownload").addEventListener("click", function () { if (compressBlob) downloadBlob(compressBlob, renamedFile("compressDocName", "compressed.pdf")); });
+      $("compressShare").addEventListener("click", function () { if (compressBlob) shareBlob(compressBlob, renamedFile("compressDocName", "compressed.pdf"), $("compressShareStatus")); });
 
       /* ================================================================
          4) MERGE PDF
@@ -1501,8 +1552,8 @@
           } finally { btn.disabled = mergeFiles.length < 2; }
         })();
       });
-      $("mergeDownload").addEventListener("click", function () { if (mergeBlob) downloadBlob(mergeBlob, "merged.pdf"); });
-      $("mergeShare").addEventListener("click", function () { if (mergeBlob) shareBlob(mergeBlob, "merged.pdf", $("mergeShareStatus")); });
+      $("mergeDownload").addEventListener("click", function () { if (mergeBlob) downloadBlob(mergeBlob, renamedFile("mergeDocName", "merged.pdf")); });
+      $("mergeShare").addEventListener("click", function () { if (mergeBlob) shareBlob(mergeBlob, renamedFile("mergeDocName", "merged.pdf"), $("mergeShareStatus")); });
 
       /* ================================================================
          5) CROP PHOTO
@@ -1635,10 +1686,18 @@
             if (!cropBlob) throw new Error("Could not crop this photo. Try again.");
             var base = (cropFile.name || "photo").replace(/\.[^.]+$/, "");
             cropName = base + "-cropped.jpg";
+            $("cropDocName").value = cropName.replace(/\.jpg$/i, "");
             if (cropReturnTo) {
               var ret = cropReturnTo; cropReturnTo = null;
-              topdfFiles[ret.index] = new File([cropBlob], ret.name, { type: "image/jpeg" });
               $("cropGo").textContent = "Crop Photo";
+              if (ret.tool === "scan") {
+                scanPages[ret.index] = { dataUrl: canvas.toDataURL("image/jpeg", 0.85), w: canvas.width, h: canvas.height };
+                renderScanList();
+                openToolTab("scan");
+                setStatus($("scanStatus"), "Photo cropped.");
+                return;
+              }
+              topdfFiles[ret.index] = new File([cropBlob], ret.name, { type: "image/jpeg" });
               renderTopdfList();
               openToolTab("topdf");
               setStatus($("topdfStatus"), "Photo cropped.");
@@ -1655,8 +1714,8 @@
           } finally { btn.disabled = false; }
         })();
       });
-      $("cropDownload").addEventListener("click", function () { if (cropBlob) downloadBlob(cropBlob, cropName); });
-      $("cropShare").addEventListener("click", function () { if (cropBlob) shareBlob(cropBlob, cropName, $("cropShareStatus")); });
+      $("cropDownload").addEventListener("click", function () { if (cropBlob) downloadBlob(cropBlob, renamedFile("cropDocName", cropName)); });
+      $("cropShare").addEventListener("click", function () { if (cropBlob) shareBlob(cropBlob, renamedFile("cropDocName", cropName), $("cropShareStatus")); });
 
       /* ================================================================
          6) PDF PASSWORD — pages are rebuilt as images inside a jsPDF
@@ -1732,8 +1791,8 @@
           } finally { btn.disabled = false; }
         })();
       });
-      $("protectDownload").addEventListener("click", function () { if (protectBlob) downloadBlob(protectBlob, "protected.pdf"); });
-      $("protectShare").addEventListener("click", function () { if (protectBlob) shareBlob(protectBlob, "protected.pdf", $("protectShareStatus")); });
+      $("protectDownload").addEventListener("click", function () { if (protectBlob) downloadBlob(protectBlob, renamedFile("protectDocName", "protected.pdf")); });
+      $("protectShare").addEventListener("click", function () { if (protectBlob) shareBlob(protectBlob, renamedFile("protectDocName", "protected.pdf"), $("protectShareStatus")); });
 
       /* ================================================================
          7) DATE ON PHOTO — prints the date (and optional name) on a
@@ -1887,6 +1946,7 @@
             if (!dsBlob) throw new Error("Could not make the photo. Try again.");
             var base = (dsFile.name || "photo").replace(/\.[^.]+$/, "");
             dsResultName = base + "-with-date.jpg";
+            $("dsDocName").value = dsResultName.replace(/\.jpg$/i, "");
             setImgSrc($("dsResultImg"), dsBlob);
             $("dsDateShown").textContent = dsFormattedDate();
             $("dsSize").textContent = fmtBytes(dsBlob.size);
@@ -1905,8 +1965,8 @@
           } finally { btn.disabled = false; }
         })();
       });
-      $("dsDownload").addEventListener("click", function () { if (dsBlob) downloadBlob(dsBlob, dsResultName); });
-      $("dsShare").addEventListener("click", function () { if (dsBlob) shareBlob(dsBlob, dsResultName, $("dsShareStatus")); });
+      $("dsDownload").addEventListener("click", function () { if (dsBlob) downloadBlob(dsBlob, renamedFile("dsDocName", dsResultName)); });
+      $("dsShare").addEventListener("click", function () { if (dsBlob) shareBlob(dsBlob, renamedFile("dsDocName", dsResultName), $("dsShareStatus")); });
 
       /* ================================================================
          8) PHOTO CHECKER — pick a form, pick a photo, get one clear
@@ -2055,6 +2115,9 @@
           name.className = "fname"; name.textContent = "Page " + (idx + 1);
           var size = document.createElement("span");
           size.className = "fsize"; size.textContent = p.w + " × " + p.h + " px";
+          var cr = document.createElement("button");
+          cr.className = "cropbtn"; cr.textContent = "Crop"; cr.setAttribute("aria-label", "Crop page " + (idx + 1));
+          cr.addEventListener("click", function () { startScanCrop(idx); });
           var rm = document.createElement("button");
           rm.className = "rm"; rm.textContent = "×"; rm.setAttribute("aria-label", "Remove page " + (idx + 1));
           rm.addEventListener("click", function () {
@@ -2063,7 +2126,7 @@
             $("scanGo").disabled = scanPages.length === 0;
             if (scanPages.length === 0) $("scanResult").classList.remove("show");
           });
-          li.appendChild(img); li.appendChild(name); li.appendChild(size); li.appendChild(rm);
+          li.appendChild(img); li.appendChild(name); li.appendChild(size); li.appendChild(cr); li.appendChild(rm);
           list.appendChild(li);
         });
         list.classList.toggle("show", scanPages.length > 0);
@@ -2177,8 +2240,8 @@
           } finally { btn.disabled = scanPages.length === 0; }
         })();
       });
-      $("scanDownload").addEventListener("click", function () { if (scanBlob) downloadBlob(scanBlob, "scanned.pdf"); });
-      $("scanShare").addEventListener("click", function () { if (scanBlob) shareBlob(scanBlob, "scanned.pdf", $("scanShareStatus")); });
+      $("scanDownload").addEventListener("click", function () { if (scanBlob) downloadBlob(scanBlob, scanFileName()); });
+      $("scanShare").addEventListener("click", function () { if (scanBlob) shareBlob(scanBlob, scanFileName(), $("scanShareStatus")); });
     </script>
   </body>
 </html>
