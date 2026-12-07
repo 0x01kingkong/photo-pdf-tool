@@ -1,0 +1,1823 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Photo PDF Tool</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+      :root {
+        --bg: #eef1ee;
+        --surface: #ffffff;
+        --surface-2: #f3f6f3;
+        --ink: #15211b;
+        --muted: #5a6a61;
+        --line: #d7ded8;
+        --accent: #0b7a4b;
+        --accent-dark: #075c37;
+        --accent-soft: #e2f2e8;
+        --good: #0b7a4b;
+        --warn: #9a6206;
+        --warn-soft: #fdf0d8;
+        --danger: #b3261e;
+        --shadow: 0 1px 3px rgba(16, 32, 24, .10), 0 8px 24px rgba(16, 32, 24, .06);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0e130f;
+          --surface: #171d18;
+          --surface-2: #1e2620;
+          --ink: #e8efe9;
+          --muted: #9db0a3;
+          --line: #2c3830;
+          --accent: #2fbf7f;
+          --accent-dark: #2fbf7f;
+          --accent-soft: #173528;
+          --good: #4cc38a;
+          --warn: #e0a83c;
+          --warn-soft: #3a2d10;
+          --danger: #ff8a80;
+          --shadow: 0 1px 3px rgba(0,0,0,.5), 0 8px 24px rgba(0,0,0,.35);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.5;
+      }
+      .wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px 48px; }
+
+      header.top { padding: 8px 2px 4px; }
+      h1 { font-size: 30px; line-height: 1.15; margin: 0 0 6px; letter-spacing: -.02em; font-weight: 800; }
+      .tagline { color: var(--muted); font-size: 16px; margin: 0 0 14px; max-width: 34em; }
+      .trust { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; padding: 0; list-style: none; }
+      .trust li {
+        background: var(--accent-soft); color: var(--accent-dark);
+        font-size: 13.5px; font-weight: 600;
+        padding: 7px 12px; border-radius: 999px;
+        display: inline-flex; align-items: center; gap: 6px;
+      }
+      .trust svg { flex: none; }
+
+      /* Task tabs */
+      .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+      @media (min-width: 640px) { .tabs { grid-template-columns: repeat(3, 1fr); } }
+      .tab {
+        appearance: none; border: 1.5px solid var(--line); background: var(--surface);
+        color: var(--ink); border-radius: 14px; padding: 14px 10px 12px;
+        font: inherit; font-weight: 700; font-size: 15px; cursor: pointer;
+        display: flex; flex-direction: column; align-items: center; gap: 8px;
+        min-height: 84px; box-shadow: var(--shadow);
+      }
+      .tab small { font-weight: 500; color: var(--muted); font-size: 12.5px; line-height: 1.3; text-align: center; }
+      .tab svg { color: var(--accent); }
+      .tab[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); }
+      .tab:focus-visible, .btn:focus-visible, .chip:focus-visible, .drop:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+      .panel {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+        box-shadow: var(--shadow); padding: 20px 16px 22px;
+      }
+      @media (min-width: 640px) { .panel { padding: 26px 24px 28px; } }
+      .panel h2 { font-size: 21px; margin: 0 0 4px; letter-spacing: -.01em; }
+      .panel .sub { color: var(--muted); margin: 0 0 18px; font-size: 15px; }
+
+      .drop {
+        border: 2px dashed var(--line); border-radius: 14px; background: var(--surface-2);
+        padding: 26px 16px; text-align: center; cursor: pointer; display: block; width: 100%;
+      }
+      .drop:hover, .drop.drag { border-color: var(--accent); }
+      .drop .big { font-weight: 700; font-size: 17px; display: block; margin-top: 8px; }
+      .drop .small { color: var(--muted); font-size: 13.5px; display: block; margin-top: 2px; }
+      .drop svg { color: var(--accent); }
+      input[type="file"] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+      .field-label { font-weight: 700; font-size: 14.5px; margin: 20px 0 8px; display: block; }
+      .field-label:first-of-type { margin-top: 4px; }
+      .hint { color: var(--muted); font-size: 13.5px; margin: 6px 0 0; }
+
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip {
+        appearance: none; font: inherit; cursor: pointer;
+        border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 999px; padding: 9px 15px; font-size: 14.5px; font-weight: 600; min-height: 44px;
+      }
+      .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+      @media (prefers-color-scheme: dark) { .chip[aria-pressed="true"] { color: #0c1710; } }
+
+      .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; }
+      .row .grow { flex: 1 1 140px; }
+      label.inline { display: block; font-size: 13.5px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+      input[type="number"], input[type="password"], input[type="date"], input[type="text"], select {
+        font: inherit; width: 100%; padding: 10px 12px; min-height: 48px;
+        border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink);
+      }
+
+      .preview-box { margin-top: 18px; display: none; }
+      .preview-box.show { display: block; }
+      .preview-flex { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+      .preview-flex img {
+        max-width: 180px; max-height: 220px; border-radius: 10px; border: 1px solid var(--line);
+        background: #fff; object-fit: contain;
+      }
+      .meta { font-size: 14.5px; }
+      .meta div { margin-bottom: 3px; }
+      .meta .k { color: var(--muted); }
+
+      .btn {
+        appearance: none; font: inherit; cursor: pointer; border-radius: 12px;
+        border: 1.5px solid transparent; padding: 13px 20px; min-height: 52px;
+        font-weight: 700; font-size: 16px; display: inline-flex; align-items: center; gap: 9px; justify-content: center;
+      }
+      .btn.primary { background: var(--accent); color: #fff; width: 100%; margin-top: 22px; }
+      @media (prefers-color-scheme: dark) { .btn.primary { color: #0c1710; } }
+      .btn.primary:disabled { opacity: .5; cursor: not-allowed; }
+      .btn.ghost { background: var(--surface); border-color: var(--line); color: var(--ink); flex: 1 1 150px; }
+      .btn.share { background: var(--surface); border-color: var(--accent); color: var(--accent-dark); flex: 1 1 150px; }
+
+      .result { display: none; margin-top: 24px; border-top: 1px solid var(--line); padding-top: 20px; }
+      .result.show { display: block; }
+      .result h3 { margin: 0 0 10px; font-size: 18px; }
+      .size-compare { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+      .size-card { flex: 1 1 130px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+      .size-card .k { font-size: 12.5px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+      .size-card .v { font-size: 21px; font-weight: 800; margin-top: 2px; }
+      .size-card.after .v { color: var(--accent-dark); }
+      .saved-note { font-size: 14.5px; font-weight: 600; margin: 0 0 12px; }
+
+      .checklist { list-style: none; margin: 0 0 18px; padding: 0; }
+      .checklist li { display: flex; gap: 9px; align-items: flex-start; padding: 5px 0; font-size: 15px; }
+      .checklist .mark { flex: none; width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-top: 1px; }
+      .checklist .ok { background: var(--accent-soft); color: var(--accent-dark); }
+      .checklist .bad { background: var(--warn-soft); color: var(--warn); }
+
+      .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+      .status { margin-top: 14px; font-size: 14.5px; color: var(--muted); min-height: 1.2em; }
+      .status.err { color: var(--danger); font-weight: 600; }
+      .status a { color: var(--accent-dark); font-weight: 700; }
+
+      .file-list { list-style: none; margin: 16px 0 0; padding: 0; display: none; }
+      .file-list.show { display: block; }
+      .file-list li {
+        display: flex; align-items: center; gap: 12px; padding: 9px 10px;
+        border: 1px solid var(--line); border-radius: 12px; margin-bottom: 8px; background: var(--surface-2);
+      }
+      .file-list img { width: 44px; height: 44px; object-fit: cover; border-radius: 7px; background: #fff; flex: none; }
+      .file-list .fname { flex: 1; min-width: 0; font-size: 14.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .file-list .fsize { color: var(--muted); font-size: 13px; font-weight: 500; }
+      .file-list .rm {
+        appearance: none; border: 1px solid var(--line); background: var(--surface); color: var(--danger);
+        border-radius: 9px; width: 40px; height: 40px; cursor: pointer; flex: none; font-size: 17px; line-height: 1;
+      }
+      .pdf-ico {
+        width: 44px; height: 44px; flex: none; border-radius: 7px; background: var(--warn-soft);
+        color: var(--warn); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 11px;
+      }
+
+      /* Crop tool */
+      .crop-stage { position: relative; margin-top: 18px; display: none; }
+      .crop-stage.show { display: block; }
+      .crop-stage img {
+        display: block; width: 100%; border-radius: 10px; border: 1px solid var(--line);
+        background: #fff; touch-action: none; user-select: none; -webkit-user-select: none;
+      }
+      .crop-box {
+        position: absolute; border: 2.5px solid var(--accent); border-radius: 4px;
+        background-image:
+          linear-gradient(to right, transparent calc(33.33% - 1px), rgba(255,255,255,.55) 33.33%, transparent calc(33.33% + 1px)),
+          linear-gradient(to right, transparent calc(66.66% - 1px), rgba(255,255,255,.55) 66.66%, transparent calc(66.66% + 1px)),
+          linear-gradient(to bottom, transparent calc(33.33% - 1px), rgba(255,255,255,.55) 33.33%, transparent calc(33.33% + 1px)),
+          linear-gradient(to bottom, transparent calc(66.66% - 1px), rgba(255,255,255,.55) 66.66%, transparent calc(66.66% + 1px));
+        cursor: move; touch-action: none;
+      }
+      .crop-handle {
+        position: absolute; right: -16px; bottom: -16px; width: 32px; height: 32px; border-radius: 50%;
+        background: var(--accent); border: 3px solid #fff; cursor: nwse-resize; touch-action: none;
+        box-shadow: 0 1px 5px rgba(0,0,0,.4);
+      }
+
+      .preset-extra {
+        margin-top: 12px; border: 1px solid var(--line); background: var(--surface-2);
+        border-radius: 12px; padding: 14px 15px; font-size: 14.5px;
+      }
+      .preset-extra[hidden] { display: none !important; }
+      .preset-extra .extra-title { font-weight: 800; font-size: 14px; margin: 0 0 6px; }
+      .preset-extra p { margin: 0 0 8px; }
+      .preset-extra p:last-child { margin-bottom: 0; }
+      .preset-extra ul { margin: 0; padding-left: 19px; }
+      .preset-extra li { margin: 3px 0; }
+      .decl-text {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 9px;
+        padding: 11px 12px; font-size: 15px; line-height: 1.55; margin: 0 0 10px;
+      }
+      .preset-extra .copy-btn {
+        appearance: none; font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer;
+        border: 1.5px solid var(--accent); color: var(--accent-dark); background: var(--surface);
+        border-radius: 999px; padding: 7px 14px; min-height: 38px;
+      }
+
+      .stamp-preview { margin-top: 18px; display: none; }
+      .stamp-preview.show { display: block; }
+      .stamp-preview canvas {
+        display: block; width: 100%; max-width: 320px; margin: 0 auto;
+        border-radius: 10px; border: 1px solid var(--line); background: #fff;
+      }
+      .stamp-preview .cap { text-align: center; color: var(--muted); font-size: 13.5px; margin: 8px 0 0; }
+
+      .verdict {
+        border-radius: 14px; padding: 16px 14px; text-align: center;
+        font-size: 20px; font-weight: 800; line-height: 1.35; margin-bottom: 14px;
+        border: 1.5px solid var(--line);
+      }
+      .verdict.pass { background: var(--accent-soft); color: var(--accent-dark); border-color: var(--accent); }
+      .verdict.fail { background: #fdecea; color: var(--danger); border-color: var(--danger); }
+      @media (prefers-color-scheme: dark) { .verdict.fail { background: #3d1714; } }
+      .verdict small { display: block; font-size: 14.5px; font-weight: 600; margin-top: 4px; }
+
+      footer.note { margin-top: 26px; color: var(--muted); font-size: 13.5px; text-align: center; }
+      .hidden { display: none !important; }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <h1>Photo PDF Tool</h1>
+        <p class="tagline">Resize photos for online forms, make PDFs, and shrink big files — right on your phone.</p>
+        <ul class="trust">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 100% Free</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> No sign-up</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> No watermark</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Files never leave your phone</li>
+        </ul>
+      </header>
+
+      <nav class="tabs" role="tablist" aria-label="Choose a task">
+        <button class="tab" role="tab" id="tab-photo" aria-selected="true" aria-controls="panel-photo" data-tab="photo">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>
+          Resize Photo
+          <small>Exact KB size for forms</small>
+        </button>
+        <button class="tab" role="tab" id="tab-topdf" aria-selected="false" aria-controls="panel-topdf" data-tab="topdf">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+          Photo to PDF
+          <small>Many photos, one PDF</small>
+        </button>
+        <button class="tab" role="tab" id="tab-compress" aria-selected="false" aria-controls="panel-compress" data-tab="compress">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.3-4.3"/><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/></svg>
+          Compress PDF
+          <small>Make a PDF smaller</small>
+        </button>
+        <button class="tab" role="tab" id="tab-merge" aria-selected="false" aria-controls="panel-merge" data-tab="merge">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M9 9h6v6H9z"/></svg>
+          Merge PDF
+          <small>Join PDFs into one</small>
+        </button>
+        <button class="tab" role="tab" id="tab-crop" aria-selected="false" aria-controls="panel-crop" data-tab="crop">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg>
+          Crop Photo
+          <small>Cut a photo to shape</small>
+        </button>
+        <button class="tab" role="tab" id="tab-protect" aria-selected="false" aria-controls="panel-protect" data-tab="protect">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          PDF Password
+          <small>Lock a PDF</small>
+        </button>
+        <button class="tab" role="tab" id="tab-datestamp" aria-selected="false" aria-controls="panel-datestamp" data-tab="datestamp">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+          Date on Photo
+          <small>Stamp a date on it</small>
+        </button>
+        <button class="tab" role="tab" id="tab-checker" aria-selected="false" aria-controls="panel-checker" data-tab="checker">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          Photo Checker
+          <small>Pass or Fail in one line</small>
+        </button>
+      </nav>
+
+      <!-- ============ PANEL: RESIZE PHOTO ============ -->
+      <section class="panel" id="panel-photo" role="tabpanel" aria-labelledby="tab-photo">
+        <h2>Resize Photo</h2>
+        <p class="sub">Pick a form, pick your photo — you get the exact size that form accepts.</p>
+
+        <span class="field-label" style="margin-top:0">1. Which form is this for?</span>
+        <div class="chips" id="presetChips" role="group" aria-label="Form presets"></div>
+        <p class="hint" id="presetHint"></p>
+        <div class="preset-extra" id="presetExtra" hidden></div>
+
+        <div class="row" id="customSizeRow" style="margin-top:14px" hidden>
+          <div class="grow">
+            <label class="inline" for="customMin">Minimum size (KB) — optional</label>
+            <input type="number" id="customMin" min="0" max="5000" placeholder="0" inputmode="numeric" />
+          </div>
+          <div class="grow">
+            <label class="inline" for="customMax">Maximum size (KB)</label>
+            <input type="number" id="customMax" min="5" max="10000" value="50" inputmode="numeric" />
+          </div>
+        </div>
+
+        <span class="field-label">2. Choose your photo</span>
+        <div class="drop" id="photoDrop" role="button" tabindex="0">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+          <span class="big">Tap to choose a photo</span>
+          <span class="small">JPG or PNG from your gallery</span>
+          <input type="file" id="photoInput" accept="image/*" />
+        </div>
+
+        <div class="preview-box" id="photoPreview">
+          <div class="preview-flex">
+            <img id="photoPreviewImg" alt="Your selected photo" />
+            <div class="meta">
+              <div><span class="k">File:</span> <span id="photoMetaName"></span></div>
+              <div><span class="k">Size now:</span> <span id="photoMetaSize"></span></div>
+              <div><span class="k">Dimensions:</span> <span id="photoMetaDims"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <span class="field-label">3. Background</span>
+        <div class="chips" role="group" aria-label="Background options">
+          <button class="chip" id="bgNormal" aria-pressed="true">As it is</button>
+          <button class="chip" id="bgWhite" aria-pressed="false">Make white (best for signatures, thumb &amp; declaration)</button>
+        </div>
+
+        <button class="btn primary" id="photoGo" disabled>Resize Photo</button>
+        <p class="status" id="photoStatus" role="status"></p>
+
+        <div class="result" id="photoResult">
+          <h3>Your photo is ready</h3>
+          <div class="preview-flex" style="margin-bottom:14px">
+            <img id="photoResultImg" alt="Resized photo" style="max-width:180px;max-height:220px;border-radius:10px;border:1px solid var(--line);background:#fff" />
+          </div>
+          <div class="size-compare">
+            <div class="size-card"><div class="k">Before</div><div class="v" id="photoBeforeSize">—</div></div>
+            <div class="size-card after"><div class="k">After</div><div class="v" id="photoAfterSize">—</div></div>
+          </div>
+          <ul class="checklist" id="photoChecklist"></ul>
+          <div class="actions">
+            <button class="btn ghost" id="photoDownload">Download</button>
+            <button class="btn share" id="photoShare">Share — WhatsApp / Email</button>
+          </div>
+          <p class="status" id="photoShareStatus" role="status"></p>
+        </div>
+      </section>
+
+      <!-- ============ PANEL: PHOTO TO PDF ============ -->
+      <section class="panel hidden" id="panel-topdf" role="tabpanel" aria-labelledby="tab-topdf">
+        <h2>Photo to PDF</h2>
+        <p class="sub">Add one or more photos and get a single clean PDF.</p>
+
+        <div class="drop" id="topdfDrop" role="button" tabindex="0">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+          <span class="big">Tap to add photos</span>
+          <span class="small">You can add more than one</span>
+          <input type="file" id="topdfInput" accept="image/*" multiple />
+        </div>
+        <ul class="file-list" id="topdfList"></ul>
+
+        <span class="field-label">Page size</span>
+        <div class="chips" role="group" aria-label="Page size">
+          <button class="chip" data-pagesize="a4" aria-pressed="true">A4 page</button>
+          <button class="chip" data-pagesize="fit" aria-pressed="false">Fit to photo</button>
+        </div>
+
+        <button class="btn primary" id="topdfGo" disabled>Make PDF</button>
+        <p class="status" id="topdfStatus" role="status"></p>
+
+        <div class="result" id="topdfResult">
+          <h3>Your PDF is ready</h3>
+          <div class="size-compare">
+            <div class="size-card"><div class="k">Photos</div><div class="v" id="topdfCount">—</div></div>
+            <div class="size-card after"><div class="k">PDF size</div><div class="v" id="topdfSize">—</div></div>
+          </div>
+          <div class="actions">
+            <button class="btn ghost" id="topdfDownload">Download</button>
+            <button class="btn share" id="topdfShare">Share — WhatsApp / Email</button>
+          </div>
+          <p class="status" id="topdfShareStatus" role="status"></p>
+        </div>
+      </section>
+
+      <!-- ============ PANEL: COMPRESS PDF ============ -->
+      <section class="panel hidden" id="panel-compress" role="tabpanel" aria-labelledby="tab-compress">
+        <h2>Compress PDF</h2>
+        <p class="sub">Shrink a big PDF so it fits a form's upload limit. Works best on scanned PDFs and PDFs made of photos.</p>
+
+        <div class="drop" id="compressDrop" role="button" tabindex="0">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+          <span class="big">Tap to choose a PDF</span>
+          <span class="small" id="compressMeta">PDF files only</span>
+          <input type="file" id="compressInput" accept="application/pdf,.pdf" />
+        </div>
+
+        <span class="field-label">How small?</span>
+        <div class="chips" role="group" aria-label="Compression level">
+          <button class="chip" data-level="balanced" aria-pressed="true">Balanced — clear &amp; smaller</button>
+          <button class="chip" data-level="small" aria-pressed="false">Smallest — under form limits</button>
+          <button class="chip" data-level="quality" aria-pressed="false">Best quality</button>
+        </div>
+        <p class="hint">Pages are rebuilt as images, so selectable text becomes a picture. For scanned documents this changes nothing.</p>
+
+        <button class="btn primary" id="compressGo" disabled>Compress PDF</button>
+        <p class="status" id="compressStatus" role="status"></p>
+
+        <div class="result" id="compressResult">
+          <h3>Your smaller PDF is ready</h3>
+          <div class="size-compare">
+            <div class="size-card"><div class="k">Before</div><div class="v" id="compressBeforeSize">—</div></div>
+            <div class="size-card after"><div class="k">After</div><div class="v" id="compressAfterSize">—</div></div>
+          </div>
+          <p class="saved-note" id="compressSaved"></p>
+          <div class="actions">
+            <button class="btn ghost" id="compressDownload">Download</button>
+            <button class="btn share" id="compressShare">Share — WhatsApp / Email</button>
+          </div>
+          <p class="status" id="compressShareStatus" role="status"></p>
+        </div>
+      </section>
+
+      <!-- ============ PANEL: MERGE PDF ============ -->
+      <section class="panel hidden" id="panel-merge" role="tabpanel" aria-labelledby="tab-merge">
+        <h2>Merge PDF</h2>
+        <p class="sub">Join two or more PDFs into one file, in the order you add them.</p>
+
+        <div class="drop" id="mergeDrop" role="button" tabindex="0">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+          <span class="big">Tap to add PDFs</span>
+          <span class="small">Add at least two</span>
+          <input type="file" id="mergeInput" accept="application/pdf,.pdf" multiple />
+        </div>
+        <ul class="file-list" id="mergeList"></ul>
+
+        <button class="btn primary" id="mergeGo" disabled>Merge PDFs</button>
+        <p class="status" id="mergeStatus" role="status"></p>
+
+        <div class="result" id="mergeResult">
+          <h3>Your merged PDF is ready</h3>
+          <div class="size-compare">
+            <div class="size-card"><div class="k">Files joined</div><div class="v" id="mergeCount">—</div></div>
+            <div class="size-card after"><div class="k">PDF size</div><div class="v" id="mergeSize">—</div></div>
+          </div>
+          <div class="actions">
+            <button class="btn ghost" id="mergeDownload">Download</button>
+            <button class="btn share" id="mergeShare">Share — WhatsApp / Email</button>
+          </div>
+          <p class="status" id="mergeShareStatus" role="status"></p>
+        </div>
+      </section>
+
+      <!-- ============ PANEL: CROP PHOTO ============ -->
+      <section class="panel hidden" id="panel-crop" role="tabpanel" aria-labelledby="tab-crop">
+        <h2>Crop Photo</h2>
+        <p class="sub">Cut out exactly the part you need — a face for a passport photo, or just the signature from a full page.</p>
+
+        <div class="drop" id="cropDrop" role="button" tabindex="0">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+          <span class="big">Tap to choose a photo</span>
+          <span class="small">JPG or PNG from your gallery</span>
+          <input type="file" id="cropInput" accept="image/*" />
+        </div>
+
+        <span class="field-label">Crop shape</span>
+        <div class="chips" role="group" aria-label="Crop shape">
+          <button class="chip" data-crop-ratio="passport" aria-pressed="true">Passport (3.5 × 4.5)</button>
+          <button class="chip" data-crop-ratio="square" aria-pressed="false">Square</button>
+          <button class="chip" data-crop-ratio="sign" aria-pressed="false">Wide — for signatures</button>
+          <button class="chip" data-crop-ratio="free" aria-pressed="false">Free — any shape</button>
+        </div>
+        <p class="hint">Drag the green box to move it. Drag the round corner button to make it bigger or smaller.</p>
+
+        <div class="crop-stage" id="cropStage">
+          <img id="cropImg" alt="Photo to crop" draggable="false" />
+          <div class="crop-box" id="cropBox">
+            <div class="crop-handle" id="cropHandle" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <button class="btn primary" id="cropGo" disabled>Crop Photo</button>
+        <p class="status" id="cropStatus" role="status"></p>
+
+        <div class="result" id="cropResult">
+          <h3>Your cropped photo is ready</h3>
+          <div class="preview-flex" style="margin-bottom:14px">
+            <img id="cropResultImg" alt="Cropped photo" style="max-width:180px;max-height:220px;border-radius:10px;border:1px solid var(--line);background:#fff" />
+          </div>
+          <div class="size-compare">
+            <div class="size-card"><div class="k">Dimensions</div><div class="v" id="cropDims" style="font-size:17px">—</div></div>
+            <div class="size-card after"><div class="k">File size</div><div class="v" id="cropSize">—</div></div>
+          </div>
+          <p class="hint" style="margin-bottom:14px">Need an exact KB size for a form? Save this photo, then use it in the Resize Photo tab.</p>
+          <div class="actions">
+            <button class="btn ghost" id="cropDownload">Download</button>
+            <button class="btn share" id="cropShare">Share — WhatsApp / Email</button>
+          </div>
+          <p class="status" id="cropShareStatus" role="status"></p>
+        </div>
+      </section>
+
+      <!-- ============ PANEL: PDF PASSWORD ============ -->
+      <section class="panel hidden" id="panel-protect" role="tabpanel" aria-labelledby="tab-protect">
+        <h2>PDF Password</h2>
+        <p class="sub">Lock a PDF with a password, so only someone who knows the password can open it.</p>
+
+        <div class="drop" id="protectDrop" role="button" tabindex="0">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+          <span class="big">Tap to choose a PDF</span>
+          <span class="small" id="protectMeta">PDF files only</span>
+          <input type="file" id="protectInput" accept="application/pdf,.pdf" />
+        </div>
+
+        <span class="field-label">Set a password</span>
+        <div class="row">
+          <div class="grow">
+            <label class="inline" for="protectPw">Password</label>
+            <input type="password" id="protectPw" autocomplete="new-password" placeholder="Type a password" />
+          </div>
+          <div class="grow">
+            <label class="inline" for="protectPw2">Type it again</label>
+            <input type="password" id="protectPw2" autocomplete="new-password" placeholder="Same password again" />
+          </div>
+        </div>
+        <p class="hint">Write the password down somewhere safe — there is no way to recover it. If you forget it, the PDF stays locked forever. Pages are rebuilt as images while locking, so selectable text becomes a picture; scanned documents look exactly the same.</p>
+
+        <button class="btn primary" id="protectGo" disabled>Lock PDF with Password</button>
+        <p class="status" id="protectStatus" role="status"></p>
+
+        <div class="result" id="protectResult">
+          <h3>Your locked PDF is ready</h3>
+          <div class="size-compare">
+            <div class="size-card"><div class="k">Pages</div><div class="v" id="protectPages">—</div></div>
+            <div class="size-card after"><div class="k">PDF size</div><div class="v" id="protectSize">—</div></div>
+          </div>
+          <ul class="checklist" id="protectChecklist"></ul>
+          <div class="actions">
+            <button class="btn ghost" id="protectDownload">Download</button>
+            <button class="btn share" id="protectShare">Share — WhatsApp / Email</button>
+          </div>
+          <p class="status" id="protectShareStatus" role="status"></p>
+        </div>
+      </section>
+
+
+      <!-- ============ PANEL: DATE ON PHOTO ============ -->
+      <section class="panel hidden" id="panel-datestamp" role="tabpanel" aria-labelledby="tab-datestamp">
+        <h2>Date on Photo</h2>
+        <p class="sub">Put the date on your photo — SSC and many other forms ask for a photo with the date printed on it. The preview below updates as you type, so you see exactly what you will get.</p>
+
+        <span class="field-label" style="margin-top:0">1. Choose your photo</span>
+        <div class="drop" id="dsDrop" role="button" tabindex="0">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+          <span class="big">Tap to choose a photo</span>
+          <span class="small">JPG or PNG from your gallery</span>
+          <input type="file" id="dsInput" accept="image/*" />
+        </div>
+
+        <span class="field-label">2. Date to show</span>
+        <div class="row">
+          <div class="grow">
+            <label class="inline" for="dsDate">Date</label>
+            <input type="date" id="dsDate" />
+          </div>
+          <div class="grow">
+            <label class="inline" for="dsName">Your name — optional</label>
+            <input type="text" id="dsName" placeholder="Only if the form asks for it" autocomplete="name" />
+          </div>
+        </div>
+        <p class="hint">Most forms want only the date. Add your name only when the form instructions say the photo must show name and date together.</p>
+
+        <span class="field-label">3. How the date looks</span>
+        <div class="chips" role="group" aria-label="Date format">
+          <button class="chip" data-ds-format="slash" aria-pressed="true">05/12/2026</button>
+          <button class="chip" data-ds-format="dash" aria-pressed="false">05-12-2026</button>
+          <button class="chip" data-ds-format="text" aria-pressed="false">05 Dec 2026</button>
+        </div>
+
+        <span class="field-label">4. Where it goes</span>
+        <div class="chips" role="group" aria-label="Date position">
+          <button class="chip" data-ds-style="strip" aria-pressed="true">White strip at bottom — form style</button>
+          <button class="chip" data-ds-style="br" aria-pressed="false">Bottom-right corner</button>
+          <button class="chip" data-ds-style="bl" aria-pressed="false">Bottom-left corner</button>
+        </div>
+
+        <div class="stamp-preview" id="dsPreviewBox">
+          <canvas id="dsPreviewCanvas" aria-label="Preview of your photo with the date printed on it"></canvas>
+          <p class="cap">Live preview — this is how the date will look on your photo.</p>
+        </div>
+
+        <button class="btn primary" id="dsGo" disabled>Add Date to Photo</button>
+        <p class="status" id="dsStatus" role="status"></p>
+
+        <div class="result" id="dsResult">
+          <h3>Your photo with date is ready</h3>
+          <div class="preview-flex" style="margin-bottom:14px">
+            <img id="dsResultImg" alt="Photo with date printed on it" style="max-width:180px;max-height:220px;border-radius:10px;border:1px solid var(--line);background:#fff" />
+          </div>
+          <div class="size-compare">
+            <div class="size-card"><div class="k">Date added</div><div class="v" id="dsDateShown" style="font-size:17px">—</div></div>
+            <div class="size-card after"><div class="k">File size</div><div class="v" id="dsSize">—</div></div>
+          </div>
+          <ul class="checklist" id="dsChecklist"></ul>
+          <p class="hint" style="margin-bottom:14px">Form needs an exact KB size too? Save this photo, then run it through the Resize Photo tab.</p>
+          <div class="actions">
+            <button class="btn ghost" id="dsDownload">Download</button>
+            <button class="btn share" id="dsShare">Share — WhatsApp / Email</button>
+          </div>
+          <p class="status" id="dsShareStatus" role="status"></p>
+        </div>
+      </section>
+
+      <!-- ============ PANEL: PHOTO CHECKER ============ -->
+      <section class="panel hidden" id="panel-checker" role="tabpanel" aria-labelledby="tab-checker">
+        <h2>Photo Checker</h2>
+        <p class="sub">Upload a photo and check it before you submit the form — size sahi hai ya nahi, format sahi hai ya nahi, ek line me Pass ya Fail.</p>
+
+        <span class="field-label" style="margin-top:0">1. Which form is this for?</span>
+        <div class="chips" id="checkerPresetChips" role="group" aria-label="Form presets for checker"></div>
+        <p class="hint" id="checkerPresetHint"></p>
+
+        <div class="row" id="checkerCustomRow" style="margin-top:14px" hidden>
+          <div class="grow">
+            <label class="inline" for="checkerCustomMin">Minimum size (KB) — optional</label>
+            <input type="number" id="checkerCustomMin" min="0" max="5000" placeholder="0" inputmode="numeric" />
+          </div>
+          <div class="grow">
+            <label class="inline" for="checkerCustomMax">Maximum size (KB)</label>
+            <input type="number" id="checkerCustomMax" min="5" max="10000" value="50" inputmode="numeric" />
+          </div>
+        </div>
+
+        <span class="field-label">2. Choose your photo</span>
+        <div class="drop" id="checkerDrop" role="button" tabindex="0">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+          <span class="big">Tap to choose a photo</span>
+          <span class="small">The photo you want to upload in the form</span>
+          <input type="file" id="checkerInput" accept="image/*" />
+        </div>
+
+        <div class="preview-box" id="checkerPreview">
+          <div class="preview-flex">
+            <img id="checkerPreviewImg" alt="Your photo to check" />
+            <div class="meta">
+              <div><span class="k">File:</span> <span id="checkerMetaName"></span></div>
+              <div><span class="k">Size:</span> <span id="checkerMetaSize"></span></div>
+              <div><span class="k">Format:</span> <span id="checkerMetaFormat"></span></div>
+              <div><span class="k">Dimensions:</span> <span id="checkerMetaDims"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <p class="status" id="checkerStatus" role="status"></p>
+
+        <div class="result" id="checkerResult">
+          <div class="verdict" id="checkerVerdict"></div>
+          <ul class="checklist" id="checkerChecklist"></ul>
+          <p class="hint" id="checkerFixHint" style="margin-bottom:0"></p>
+        </div>
+      </section>
+
+      <footer class="note">Everything runs inside your browser. Your photos and PDFs are never uploaded anywhere.</footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+      "use strict";
+      if (window.pdfjsLib) {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+      }
+
+      /* ---------- helpers ---------- */
+      function $(id) { return document.getElementById(id); }
+      function fmtBytes(n) {
+        if (n == null || isNaN(n)) return "—";
+        if (n < 1024) return n + " B";
+        if (n < 1024 * 1024) return (n / 1024).toFixed(n >= 10240 ? 0 : 1) + " KB";
+        return (n / (1024 * 1024)).toFixed(2) + " MB";
+      }
+      function setStatus(el, msg, isErr) {
+        el.textContent = msg || "";
+        el.classList.toggle("err", !!isErr);
+      }
+      function downloadBlob(blob, filename) {
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      }
+      function shareFallback(blob, filename, statusEl) {
+        downloadBlob(blob, filename);
+        statusEl.classList.remove("err");
+        statusEl.textContent = "";
+        var part1 = document.createElement("span");
+        part1.textContent = "Direct sharing isn't available in this browser view, so the file was downloaded — attach the download in WhatsApp or Email. Or ";
+        var open = document.createElement("a");
+        open.href = URL.createObjectURL(blob);
+        open.target = "_blank";
+        open.rel = "noopener";
+        open.textContent = "open the file";
+        var part2 = document.createElement("span");
+        part2.textContent = " and send it from your browser's Share menu.";
+        statusEl.appendChild(part1);
+        statusEl.appendChild(open);
+        statusEl.appendChild(part2);
+      }
+      function shareBlob(blob, filename, statusEl) {
+        var file = null, canShareFiles = false;
+        try { file = new File([blob], filename, { type: blob.type }); } catch (e) { file = null; }
+        try { canShareFiles = !!(file && navigator.canShare && navigator.canShare({ files: [file] })); } catch (e) { canShareFiles = false; }
+        if (canShareFiles) {
+          var attempt;
+          try { attempt = navigator.share({ files: [file], title: filename }); }
+          catch (e) { shareFallback(blob, filename, statusEl); return; }
+          Promise.resolve(attempt).then(function () {
+            setStatus(statusEl, "Share sheet opened — pick WhatsApp or Email.");
+          }).catch(function (err) {
+            if (err && err.name === "AbortError") {
+              setStatus(statusEl, "Sharing was cancelled — tap Share again whenever you're ready.");
+            } else {
+              /* Blocked here (e.g. NotAllowedError inside an app's built-in browser): use the fallback instead of dead-ending. */
+              shareFallback(blob, filename, statusEl);
+            }
+          });
+        } else {
+          shareFallback(blob, filename, statusEl);
+        }
+      }
+      function wireDrop(dropEl, inputEl) {
+        /* Open the file picker with a direct click on the input, inside the
+           tap itself. The old label-wrapped input relied on the browser
+           forwarding the tap to the hidden input, which silently does
+           nothing in some in-app browsers — the picker never appeared. */
+        dropEl.addEventListener("click", function (e) {
+          if (e.target === inputEl) return; /* the picker's own click bubbles up — don't reopen it */
+          inputEl.click();
+        });
+        dropEl.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputEl.click(); }
+        });
+        ["dragenter", "dragover"].forEach(function (ev) {
+          dropEl.addEventListener(ev, function (e) { e.preventDefault(); dropEl.classList.add("drag"); });
+        });
+        ["dragleave", "drop"].forEach(function (ev) {
+          dropEl.addEventListener(ev, function (e) { e.preventDefault(); dropEl.classList.remove("drag"); });
+        });
+        dropEl.addEventListener("drop", function (e) {
+          var files = e.dataTransfer && e.dataTransfer.files;
+          if (files && files.length) {
+            try {
+              var dt = new DataTransfer();
+              for (var i = 0; i < files.length; i++) dt.items.add(files[i]);
+              inputEl.files = dt.files;
+              inputEl.dispatchEvent(new Event("change"));
+            } catch (err) { /* drag-and-drop unsupported here — tapping the box still works */ }
+          }
+        });
+      }
+      function checkItem(ok, text) {
+        var li = document.createElement("li");
+        var mark = document.createElement("span");
+        mark.className = "mark " + (ok ? "ok" : "bad");
+        mark.innerHTML = ok
+          ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
+          : '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>';
+        mark.setAttribute("aria-hidden", "true");
+        li.appendChild(mark);
+        li.appendChild(document.createTextNode(text));
+        return li;
+      }
+
+      /* ---------- tabs ---------- */
+      var tabs = document.querySelectorAll(".tab");
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          tabs.forEach(function (t) { t.setAttribute("aria-selected", "false"); });
+          tab.setAttribute("aria-selected", "true");
+          ["photo", "topdf", "compress", "merge", "crop", "protect", "datestamp", "checker"].forEach(function (name) {
+            $("panel-" + name).classList.toggle("hidden", name !== tab.dataset.tab);
+          });
+        });
+      });
+
+      /* ================================================================
+         1) RESIZE PHOTO
+      ================================================================ */
+      var PRESETS = [
+        { id: "ssc",       name: "SSC",       minKB: 20, maxKB: 50,  w: 413, h: 531, hint: "SSC photo: 20–50 KB, 3.5 × 4.5 cm. Set to the exact size SSC accepts." },
+        { id: "railway",   name: "Railway",   minKB: 20, maxKB: 50,  w: 413, h: 531, hint: "Railway (RRB) photo: 20–50 KB, passport size. Set to the exact size RRB accepts." },
+        { id: "banking",   name: "Banking",   minKB: 20, maxKB: 50,  w: 413, h: 531, hint: "Bank exam photo (IBPS / SBI): 20–50 KB, 4.5 × 3.5 cm." },
+        { id: "upsc",      name: "UPSC",      minKB: 20, maxKB: 300, w: 413, h: 531, hint: "UPSC photo: 20–300 KB, JPG. Sized inside the accepted range." },
+        { id: "passport",  name: "Passport",  minKB: 10, maxKB: 200, w: 600, h: 600, hint: "Passport photo: 2 × 2 inch, square, on white. Sized inside the usual accepted range." },
+        { id: "signature", name: "Signature", minKB: 10, maxKB: 20,  w: 560, h: 160, signature: true, hint: "Signature: 10–20 KB. Background is cleaned to white automatically — sign on plain white paper for best results." },
+        { id: "thumb",     name: "Left Thumb Impression", minKB: 20, maxKB: 50, w: 240, h: 240, thumb: true, hint: "IBPS left thumb impression: 20–50 KB, 240 × 240 px (3 × 3 cm), JPG. Background is cleaned to white automatically." },
+        { id: "declaration", name: "Handwritten Declaration", minKB: 50, maxKB: 100, w: 800, h: 400, declaration: true, hint: "IBPS handwritten declaration: 50–100 KB, 800 × 400 px (10 × 5 cm), JPG. Background is cleaned to white automatically — write on plain white paper with black ink." },
+        { id: "custom",    name: "Custom size", minKB: 0, maxKB: 50, w: 0, h: 0, hint: "Set your own minimum and maximum size in KB below." }
+      ];
+      var currentPreset = PRESETS[0];
+      var photoFile = null, photoImg = null, photoResultBlob = null, photoResultName = "photo.jpg";
+      var whiteBg = false;
+
+      var chipsBox = $("presetChips");
+      PRESETS.forEach(function (p, idx) {
+        var b = document.createElement("button");
+        b.className = "chip"; b.textContent = p.name;
+        b.setAttribute("aria-pressed", idx === 0 ? "true" : "false");
+        b.addEventListener("click", function () {
+          currentPreset = p;
+          chipsBox.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+          b.setAttribute("aria-pressed", "true");
+          $("presetHint").textContent = p.hint;
+          $("customSizeRow").hidden = p.id !== "custom";
+          if (p.signature || p.thumb || p.declaration) { setWhiteBg(true); }
+          updatePresetExtra(p);
+          hidePhotoResult();
+        });
+        chipsBox.appendChild(b);
+      });
+      var IBPS_DECLARATION_TEXT = "\u201CI, ______ (Name of the candidate), hereby declare that all the information submitted by me in the application form is correct, true and valid. I will present the supporting documents as and when required.\u201D";
+      function updatePresetExtra(p) {
+        var box = $("presetExtra");
+        box.innerHTML = "";
+        if (p.thumb) {
+          box.hidden = false;
+          var t1 = document.createElement("p");
+          t1.className = "extra-title"; t1.textContent = "How to take the thumb impression";
+          box.appendChild(t1);
+          var ul = document.createElement("ul");
+          [
+            "Use your LEFT thumb — press it on a blue or black ink pad, then press it once, clearly, on plain white paper.",
+            "The lines of the print should be clear — not too light, not smudged, and not so dark that the lines merge.",
+            "Let the ink dry, then take a straight, close photo in good light so the print fills most of the frame.",
+            "Only the thumb print should be in the photo — crop out the rest of the page first if needed (Crop Photo tab).",
+            "If your left thumb is injured or missing, IBPS allows the right thumb instead."
+          ].forEach(function (txt) {
+            var li = document.createElement("li"); li.textContent = txt; ul.appendChild(li);
+          });
+          box.appendChild(ul);
+          var note = document.createElement("p");
+          note.style.marginTop = "8px";
+          note.textContent = "Output: 240 \u00D7 240 px, 20\u201350 KB, JPG — the exact size IBPS asks for.";
+          box.appendChild(note);
+        } else if (p.declaration) {
+          box.hidden = false;
+          var t2 = document.createElement("p");
+          t2.className = "extra-title"; t2.textContent = "Write exactly this — IBPS declaration text";
+          box.appendChild(t2);
+          var decl = document.createElement("p");
+          decl.className = "decl-text"; decl.id = "ibpsDeclText"; decl.textContent = IBPS_DECLARATION_TEXT;
+          box.appendChild(decl);
+          var ul2 = document.createElement("ul");
+          [
+            "Write the text above in YOUR OWN handwriting on a plain white A4 sheet with a black ink pen.",
+            "Write your full name in the blank space at the start.",
+            "Use running handwriting in English — do NOT write the whole declaration in CAPITAL letters; IBPS rejects that.",
+            "Do not sign it like a signature — this is a handwritten declaration, separate from your signature photo.",
+            "Take a straight, close photo of just the written declaration in good light (crop out the rest of the page first in the Crop Photo tab if needed), then resize it here — output is 800 \u00D7 400 px, 50\u2013100 KB, JPG."
+          ].forEach(function (txt) {
+            var li2 = document.createElement("li"); li2.textContent = txt; ul2.appendChild(li2);
+          });
+          box.appendChild(ul2);
+          var copyBtn = document.createElement("button");
+          copyBtn.className = "copy-btn"; copyBtn.type = "button"; copyBtn.textContent = "Copy declaration text";
+          copyBtn.style.marginTop = "10px";
+          copyBtn.addEventListener("click", function () {
+            var plain = "I, ______ (Name of the candidate), hereby declare that all the information submitted by me in the application form is correct, true and valid. I will present the supporting documents as and when required.";
+            function done() { copyBtn.textContent = "Copied \u2713"; setTimeout(function () { copyBtn.textContent = "Copy declaration text"; }, 2000); }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(plain).then(done).catch(function () { done(); });
+            } else {
+              var ta = document.createElement("textarea");
+              ta.value = plain; document.body.appendChild(ta); ta.select();
+              try { document.execCommand("copy"); } catch (e) {}
+              ta.remove(); done();
+            }
+          });
+          box.appendChild(copyBtn);
+        } else {
+          box.hidden = true;
+        }
+      }
+      $("presetHint").textContent = currentPreset.hint;
+      updatePresetExtra(currentPreset);
+
+      function setWhiteBg(on) {
+        whiteBg = on;
+        $("bgWhite").setAttribute("aria-pressed", on ? "true" : "false");
+        $("bgNormal").setAttribute("aria-pressed", on ? "false" : "true");
+      }
+      $("bgWhite").addEventListener("click", function () { setWhiteBg(true); hidePhotoResult(); });
+      $("bgNormal").addEventListener("click", function () { setWhiteBg(false); hidePhotoResult(); });
+      $("customMin").addEventListener("input", hidePhotoResult);
+      $("customMax").addEventListener("input", hidePhotoResult);
+
+      function hidePhotoResult() { $("photoResult").classList.remove("show"); photoResultBlob = null; }
+
+      wireDrop($("photoDrop"), $("photoInput"));
+      $("photoInput").addEventListener("change", function () {
+        var f = this.files && this.files[0];
+        if (!f) return;
+        if (!/^image\//.test(f.type)) { setStatus($("photoStatus"), "That is not an image file. Please choose a JPG or PNG photo.", true); return; }
+        photoFile = f;
+        var url = URL.createObjectURL(f);
+        var img = new Image();
+        img.onload = function () {
+          photoImg = img;
+          $("photoPreviewImg").src = url;
+          $("photoMetaName").textContent = f.name;
+          $("photoMetaSize").textContent = fmtBytes(f.size);
+          $("photoMetaDims").textContent = img.naturalWidth + " × " + img.naturalHeight + " px";
+          $("photoPreview").classList.add("show");
+          $("photoGo").disabled = false;
+          setStatus($("photoStatus"), "");
+          hidePhotoResult();
+        };
+        img.onerror = function () { setStatus($("photoStatus"), "Could not read that photo. Try another one.", true); };
+        img.src = url;
+      });
+
+      function presetRange() {
+        if (currentPreset.id === "custom") {
+          var min = parseInt($("customMin").value, 10); if (isNaN(min) || min < 0) min = 0;
+          var max = parseInt($("customMax").value, 10); if (isNaN(max) || max < 5) max = 50;
+          if (min > max) min = 0;
+          return { minKB: min, maxKB: max };
+        }
+        return { minKB: currentPreset.minKB, maxKB: currentPreset.maxKB };
+      }
+
+      /* Draw the source image center-cropped to the target aspect, optionally whitened. */
+      function drawToCanvas(targetW, targetH) {
+        var sw = photoImg.naturalWidth, sh = photoImg.naturalHeight;
+        var scale = Math.max(targetW / sw, targetH / sh);
+        var cw = Math.round(targetW / scale), ch = Math.round(targetH / scale);
+        var sx = Math.round((sw - cw) / 2), sy = Math.round((sh - ch) / 2);
+        var c = document.createElement("canvas");
+        c.width = targetW; c.height = targetH;
+        var ctx = c.getContext("2d");
+        ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, targetW, targetH);
+        ctx.drawImage(photoImg, sx, sy, cw, ch, 0, 0, targetW, targetH);
+        if (whiteBg) whitenCanvas(ctx, targetW, targetH);
+        return c;
+      }
+      function whitenCanvas(ctx, w, h) {
+        var data = ctx.getImageData(0, 0, w, h), d = data.data;
+        for (var i = 0; i < d.length; i += 4) {
+          var lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+          if (lum > 168) { d[i] = 255; d[i + 1] = 255; d[i + 2] = 255; }
+          else if (lum > 110) {
+            var t = (lum - 110) / 58, v = 255;
+            d[i] = d[i] + (v - d[i]) * t * 0.7;
+            d[i + 1] = d[i + 1] + (v - d[i + 1]) * t * 0.7;
+            d[i + 2] = d[i + 2] + (v - d[i + 2]) * t * 0.7;
+          }
+        }
+        ctx.putImageData(data, 0, 0);
+      }
+      function canvasBlob(canvas, q) {
+        return new Promise(function (res) { canvas.toBlob(res, "image/jpeg", q); });
+      }
+      /* Add JPEG COM segments so the file reaches the minimum size a form demands. */
+      function padJpeg(buf, targetBytes) {
+        var src = new Uint8Array(buf);
+        var need = targetBytes - src.length;
+        if (need <= 0) return buf;
+        if (need < 4) {
+          /* Too small for a segment — trailing bytes after the end marker are ignored by readers. */
+          var t = new Uint8Array(src.length + need);
+          t.set(src, 0);
+          return t.buffer;
+        }
+        var out = new Uint8Array(src.length + need);
+        out.set(src.subarray(0, 2), 0); /* SOI marker */
+        var pos = 2, remaining = need;
+        while (remaining > 0) {
+          var segTotal = Math.min(remaining, 65537);
+          var left = remaining - segTotal;
+          if (left > 0 && left < 4) segTotal -= (4 - left); /* leave a valid final segment */
+          var segLen = (segTotal - 4) + 2;
+          out[pos] = 0xFF; out[pos + 1] = 0xFE;
+          out[pos + 2] = (segLen >> 8) & 0xFF; out[pos + 3] = segLen & 0xFF;
+          pos += segTotal;
+          remaining -= segTotal;
+        }
+        out.set(src.subarray(2), 2 + need);
+        return out.buffer;
+      }
+
+      $("photoGo").addEventListener("click", function () {
+        if (!photoImg || !photoFile) return;
+        var btn = $("photoGo");
+        btn.disabled = true;
+        setStatus($("photoStatus"), "Working…");
+        var range = presetRange();
+        var maxBytes = range.maxKB * 1024, minBytes = range.minKB * 1024;
+
+        var targetW, targetH;
+        if (currentPreset.w > 0) { targetW = currentPreset.w; targetH = currentPreset.h; }
+        else {
+          var cap = 2000, r = Math.min(1, cap / Math.max(photoImg.naturalWidth, photoImg.naturalHeight));
+          targetW = Math.round(photoImg.naturalWidth * r);
+          targetH = Math.round(photoImg.naturalHeight * r);
+        }
+
+        (async function () {
+          try {
+            var best = null;
+            var scaleSteps = [1, 0.8, 0.62, 0.48, 0.36, 0.27, 0.2];
+            for (var s = 0; s < scaleSteps.length && !best; s++) {
+              var w = Math.max(60, Math.round(targetW * scaleSteps[s]));
+              var h = Math.max(60, Math.round(targetH * scaleSteps[s]));
+              var canvas = drawToCanvas(w, h);
+              var lo = 0.05, hi = 0.95, candidate = null;
+              for (var i = 0; i < 9; i++) {
+                var q = (lo + hi) / 2;
+                var blob = await canvasBlob(canvas, q);
+                if (!blob) break;
+                if (blob.size <= maxBytes) { candidate = blob; lo = q; } else { hi = q; }
+              }
+              if (!candidate) {
+                var tiny = await canvasBlob(canvas, 0.05);
+                if (tiny && tiny.size <= maxBytes) candidate = tiny;
+              }
+              if (candidate) best = { blob: candidate, w: w, h: h };
+            }
+            if (!best) throw new Error("Could not shrink this photo enough. Try the Custom size option with a bigger maximum.");
+
+            var finalBlob = best.blob;
+            var padded = false;
+            if (minBytes > 0 && finalBlob.size < minBytes) {
+              var buf = await finalBlob.arrayBuffer();
+              var paddedBuf = padJpeg(buf, minBytes + 40);
+              finalBlob = new Blob([paddedBuf], { type: "image/jpeg" });
+              padded = true;
+            }
+
+            photoResultBlob = finalBlob;
+            var base = (photoFile.name || "photo").replace(/\.[^.]+$/, "");
+            photoResultName = base + "-" + currentPreset.id + ".jpg";
+            $("photoResultImg").src = URL.createObjectURL(finalBlob);
+            $("photoBeforeSize").textContent = fmtBytes(photoFile.size);
+            $("photoAfterSize").textContent = fmtBytes(finalBlob.size);
+
+            var list = $("photoChecklist");
+            list.innerHTML = "";
+            var inRange = finalBlob.size <= maxBytes && (minBytes === 0 || finalBlob.size >= minBytes);
+            list.appendChild(checkItem(inRange,
+              "Size " + fmtBytes(finalBlob.size) + " — " +
+              (range.minKB > 0 ? "inside the " + range.minKB + "–" + range.maxKB + " KB range" : "under the " + range.maxKB + " KB limit") +
+              (inRange ? "" : " (could not fit the range exactly)")));
+            list.appendChild(checkItem(true, "Format JPG — accepted by every form"));
+            list.appendChild(checkItem(true, "Dimensions " + best.w + " × " + best.h + " px" + (padded ? " · file padded to reach the minimum size" : "")));
+            list.appendChild(checkItem(true, "No watermark, no sign-up — ready to upload"));
+            $("photoResult").classList.add("show");
+            setStatus($("photoStatus"), "");
+            $("photoResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
+          } catch (err) {
+            setStatus($("photoStatus"), err.message || "Something went wrong with this photo.", true);
+          } finally {
+            btn.disabled = false;
+          }
+        })();
+      });
+      $("photoDownload").addEventListener("click", function () { if (photoResultBlob) downloadBlob(photoResultBlob, photoResultName); });
+      $("photoShare").addEventListener("click", function () { if (photoResultBlob) shareBlob(photoResultBlob, photoResultName, $("photoShareStatus")); });
+
+      /* ================================================================
+         2) PHOTO TO PDF
+      ================================================================ */
+      var topdfFiles = [], topdfBlob = null, pageSize = "a4";
+      document.querySelectorAll("[data-pagesize]").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          pageSize = chip.dataset.pagesize;
+          document.querySelectorAll("[data-pagesize]").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+          chip.setAttribute("aria-pressed", "true");
+        });
+      });
+      wireDrop($("topdfDrop"), $("topdfInput"));
+      $("topdfInput").addEventListener("change", function () {
+        for (var i = 0; i < this.files.length; i++) {
+          if (/^image\//.test(this.files[i].type)) topdfFiles.push(this.files[i]);
+        }
+        this.value = "";
+        renderTopdfList();
+      });
+      function renderTopdfList() {
+        var list = $("topdfList");
+        list.innerHTML = "";
+        topdfFiles.forEach(function (f, idx) {
+          var li = document.createElement("li");
+          var img = document.createElement("img");
+          img.src = URL.createObjectURL(f); img.alt = "";
+          var name = document.createElement("span");
+          name.className = "fname"; name.textContent = f.name;
+          var size = document.createElement("span");
+          size.className = "fsize"; size.textContent = fmtBytes(f.size);
+          var rm = document.createElement("button");
+          rm.className = "rm"; rm.textContent = "×"; rm.setAttribute("aria-label", "Remove " + f.name);
+          rm.addEventListener("click", function () { topdfFiles.splice(idx, 1); renderTopdfList(); });
+          li.appendChild(img); li.appendChild(name); li.appendChild(size); li.appendChild(rm);
+          list.appendChild(li);
+        });
+        list.classList.toggle("show", topdfFiles.length > 0);
+        $("topdfGo").disabled = topdfFiles.length === 0;
+        $("topdfResult").classList.remove("show"); topdfBlob = null;
+      }
+      function loadImage(file) {
+        return new Promise(function (res, rej) {
+          var url = URL.createObjectURL(file);
+          var img = new Image();
+          img.onload = function () { res({ img: img, url: url }); };
+          img.onerror = rej;
+          img.src = url;
+        });
+      }
+      $("topdfGo").addEventListener("click", function () {
+        if (!window.jspdf) { setStatus($("topdfStatus"), "PDF library is still loading. Check your connection and try again.", true); return; }
+        var btn = $("topdfGo"); btn.disabled = true;
+        setStatus($("topdfStatus"), "Making your PDF…");
+        (async function () {
+          try {
+            var jsPDF = window.jspdf.jsPDF;
+            var doc = null;
+            for (var i = 0; i < topdfFiles.length; i++) {
+              var loaded = await loadImage(topdfFiles[i]);
+              var img = loaded.img;
+              var canvas = document.createElement("canvas");
+              var maxSide = 1600, r = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+              canvas.width = Math.round(img.naturalWidth * r);
+              canvas.height = Math.round(img.naturalHeight * r);
+              var ctx = canvas.getContext("2d");
+              ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              var dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+              URL.revokeObjectURL(loaded.url);
+              var orient = canvas.width >= canvas.height ? "landscape" : "portrait";
+              if (pageSize === "a4") {
+                if (!doc) doc = new jsPDF({ unit: "mm", format: "a4", orientation: orient });
+                else doc.addPage("a4", orient);
+                var pw = doc.internal.pageSize.getWidth(), ph = doc.internal.pageSize.getHeight();
+                var margin = 10, availW = pw - margin * 2, availH = ph - margin * 2;
+                var ratio = Math.min(availW / canvas.width, availH / canvas.height);
+                var wmm = canvas.width * ratio, hmm = canvas.height * ratio;
+                doc.addImage(dataUrl, "JPEG", (pw - wmm) / 2, (ph - hmm) / 2, wmm, hmm);
+              } else {
+                var wmm2 = 210, hmm2 = 210 * canvas.height / canvas.width;
+                if (!doc) doc = new jsPDF({ unit: "mm", format: [wmm2, hmm2], orientation: orient });
+                else doc.addPage([wmm2, hmm2], orient);
+                doc.addImage(dataUrl, "JPEG", 0, 0, wmm2, hmm2);
+              }
+            }
+            topdfBlob = doc.output("blob");
+            $("topdfCount").textContent = topdfFiles.length + (topdfFiles.length === 1 ? " photo" : " photos");
+            $("topdfSize").textContent = fmtBytes(topdfBlob.size);
+            $("topdfResult").classList.add("show");
+            setStatus($("topdfStatus"), "");
+            $("topdfResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
+          } catch (e) {
+            setStatus($("topdfStatus"), "Something went wrong making the PDF. Try fewer or smaller photos.", true);
+          } finally { btn.disabled = topdfFiles.length === 0; }
+        })();
+      });
+      $("topdfDownload").addEventListener("click", function () { if (topdfBlob) downloadBlob(topdfBlob, "photos.pdf"); });
+      $("topdfShare").addEventListener("click", function () { if (topdfBlob) shareBlob(topdfBlob, "photos.pdf", $("topdfShareStatus")); });
+
+      /* ================================================================
+         3) COMPRESS PDF
+      ================================================================ */
+      var compressFile = null, compressBlob = null, compressLevel = "balanced";
+      document.querySelectorAll("[data-level]").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          compressLevel = chip.dataset.level;
+          document.querySelectorAll("[data-level]").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+          chip.setAttribute("aria-pressed", "true");
+        });
+      });
+      wireDrop($("compressDrop"), $("compressInput"));
+      $("compressInput").addEventListener("change", function () {
+        var f = this.files && this.files[0];
+        if (!f) return;
+        compressFile = f;
+        $("compressMeta").textContent = f.name + " · " + fmtBytes(f.size);
+        $("compressGo").disabled = false;
+        $("compressResult").classList.remove("show"); compressBlob = null;
+        setStatus($("compressStatus"), "");
+      });
+      $("compressGo").addEventListener("click", function () {
+        if (!compressFile) return;
+        if (!window.pdfjsLib || !window.jspdf) { setStatus($("compressStatus"), "PDF libraries are still loading. Check your connection and try again.", true); return; }
+        var btn = $("compressGo"); btn.disabled = true;
+        (async function () {
+          try {
+            var buf = await compressFile.arrayBuffer();
+            var pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+            var scales = { quality: 2.0, balanced: 1.5, small: 1.0 };
+            var qualities = { quality: 0.85, balanced: 0.78, small: 0.65 };
+            var scale = scales[compressLevel], q = qualities[compressLevel];
+            var jsPDF = window.jspdf.jsPDF;
+            var doc = null;
+            for (var p = 1; p <= pdf.numPages; p++) {
+              setStatus($("compressStatus"), "Working on page " + p + " of " + pdf.numPages + "…");
+              var page = await pdf.getPage(p);
+              var viewport = page.getViewport({ scale: scale });
+              var canvas = document.createElement("canvas");
+              canvas.width = Math.round(viewport.width);
+              canvas.height = Math.round(viewport.height);
+              var ctx = canvas.getContext("2d");
+              ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+              await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+              var dataUrl = canvas.toDataURL("image/jpeg", q);
+              var orient = canvas.width >= canvas.height ? "landscape" : "portrait";
+              var wmm = 210, hmm = 210 * canvas.height / canvas.width;
+              if (orient === "landscape") { hmm = 210; wmm = 210 * canvas.width / canvas.height; }
+              if (!doc) doc = new jsPDF({ unit: "mm", format: [wmm, hmm], orientation: orient });
+              else doc.addPage([wmm, hmm], orient);
+              doc.addImage(dataUrl, "JPEG", 0, 0, wmm, hmm);
+            }
+            compressBlob = doc.output("blob");
+            $("compressBeforeSize").textContent = fmtBytes(compressFile.size);
+            $("compressAfterSize").textContent = fmtBytes(compressBlob.size);
+            var savedPct = Math.max(0, Math.round((1 - compressBlob.size / compressFile.size) * 100));
+            $("compressSaved").textContent = compressBlob.size < compressFile.size
+              ? "Saved " + savedPct + "% — " + fmtBytes(compressFile.size - compressBlob.size) + " smaller."
+              : "This PDF was already small, so the compressed copy is about the same size.";
+            $("compressResult").classList.add("show");
+            setStatus($("compressStatus"), "");
+            $("compressResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
+          } catch (e) {
+            setStatus($("compressStatus"), "Could not compress this PDF. It may be password-protected or damaged.", true);
+          } finally { btn.disabled = false; }
+        })();
+      });
+      $("compressDownload").addEventListener("click", function () { if (compressBlob) downloadBlob(compressBlob, "compressed.pdf"); });
+      $("compressShare").addEventListener("click", function () { if (compressBlob) shareBlob(compressBlob, "compressed.pdf", $("compressShareStatus")); });
+
+      /* ================================================================
+         4) MERGE PDF
+      ================================================================ */
+      var mergeFiles = [], mergeBlob = null;
+      wireDrop($("mergeDrop"), $("mergeInput"));
+      $("mergeInput").addEventListener("change", function () {
+        for (var i = 0; i < this.files.length; i++) mergeFiles.push(this.files[i]);
+        this.value = "";
+        renderMergeList();
+      });
+      function renderMergeList() {
+        var list = $("mergeList");
+        list.innerHTML = "";
+        mergeFiles.forEach(function (f, idx) {
+          var li = document.createElement("li");
+          var ico = document.createElement("span");
+          ico.className = "pdf-ico"; ico.textContent = "PDF";
+          var name = document.createElement("span");
+          name.className = "fname"; name.textContent = (idx + 1) + ". " + f.name;
+          var size = document.createElement("span");
+          size.className = "fsize"; size.textContent = fmtBytes(f.size);
+          var rm = document.createElement("button");
+          rm.className = "rm"; rm.textContent = "×"; rm.setAttribute("aria-label", "Remove " + f.name);
+          rm.addEventListener("click", function () { mergeFiles.splice(idx, 1); renderMergeList(); });
+          li.appendChild(ico); li.appendChild(name); li.appendChild(size); li.appendChild(rm);
+          list.appendChild(li);
+        });
+        list.classList.toggle("show", mergeFiles.length > 0);
+        $("mergeGo").disabled = mergeFiles.length < 2;
+        $("mergeResult").classList.remove("show"); mergeBlob = null;
+      }
+      $("mergeGo").addEventListener("click", function () {
+        if (!window.PDFLib) { setStatus($("mergeStatus"), "PDF library is still loading. Check your connection and try again.", true); return; }
+        var btn = $("mergeGo"); btn.disabled = true;
+        setStatus($("mergeStatus"), "Joining your PDFs…");
+        (async function () {
+          try {
+            var merged = await PDFLib.PDFDocument.create();
+            for (var i = 0; i < mergeFiles.length; i++) {
+              var buf = await mergeFiles[i].arrayBuffer();
+              var src = await PDFLib.PDFDocument.load(buf);
+              var pages = await merged.copyPages(src, src.getPageIndices());
+              pages.forEach(function (pg) { merged.addPage(pg); });
+            }
+            var bytes = await merged.save();
+            mergeBlob = new Blob([bytes], { type: "application/pdf" });
+            $("mergeCount").textContent = mergeFiles.length + " files";
+            $("mergeSize").textContent = fmtBytes(mergeBlob.size);
+            $("mergeResult").classList.add("show");
+            setStatus($("mergeStatus"), "");
+            $("mergeResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
+          } catch (e) {
+            setStatus($("mergeStatus"), "Could not merge these PDFs. One of them may be password-protected or damaged.", true);
+          } finally { btn.disabled = mergeFiles.length < 2; }
+        })();
+      });
+      $("mergeDownload").addEventListener("click", function () { if (mergeBlob) downloadBlob(mergeBlob, "merged.pdf"); });
+      $("mergeShare").addEventListener("click", function () { if (mergeBlob) shareBlob(mergeBlob, "merged.pdf", $("mergeShareStatus")); });
+
+      /* ================================================================
+         5) CROP PHOTO
+      ================================================================ */
+      var cropFile = null, cropBlob = null, cropName = "cropped.jpg";
+      var cropNatW = 0, cropNatH = 0;
+      var cropRatio = 413 / 531; /* width / height — passport shape by default */
+      var cropRect = { x: 0.1, y: 0.1, w: 0.8, h: 0.8 };
+
+      function cropStageAspect() { return cropNatW / cropNatH; }
+      function fitCropToRatio() {
+        if (!cropRatio || !cropNatW) return;
+        var sa = cropStageAspect();
+        var hFrac = cropRect.w * sa / cropRatio;
+        if (hFrac > 1) { hFrac = 1; cropRect.w = cropRatio / sa; }
+        cropRect.h = hFrac;
+        if (cropRect.x + cropRect.w > 1) cropRect.x = 1 - cropRect.w;
+        if (cropRect.y + cropRect.h > 1) cropRect.y = 1 - cropRect.h;
+        if (cropRect.x < 0) cropRect.x = 0;
+        if (cropRect.y < 0) cropRect.y = 0;
+      }
+      function drawCropBox() {
+        var box = $("cropBox");
+        box.style.left = (cropRect.x * 100) + "%";
+        box.style.top = (cropRect.y * 100) + "%";
+        box.style.width = (cropRect.w * 100) + "%";
+        box.style.height = (cropRect.h * 100) + "%";
+      }
+      document.querySelectorAll("[data-crop-ratio]").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          document.querySelectorAll("[data-crop-ratio]").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+          chip.setAttribute("aria-pressed", "true");
+          var v = chip.dataset.cropRatio;
+          cropRatio = v === "passport" ? 413 / 531 : v === "square" ? 1 : v === "sign" ? 3.5 : null;
+          fitCropToRatio();
+          drawCropBox();
+          $("cropResult").classList.remove("show"); cropBlob = null;
+        });
+      });
+      wireDrop($("cropDrop"), $("cropInput"));
+      $("cropInput").addEventListener("change", function () {
+        var f = this.files && this.files[0];
+        if (!f) return;
+        if (!/^image\//.test(f.type)) { setStatus($("cropStatus"), "That is not an image file. Please choose a JPG or PNG photo.", true); return; }
+        cropFile = f;
+        var url = URL.createObjectURL(f);
+        var probe = new Image();
+        probe.onload = function () {
+          cropNatW = probe.naturalWidth; cropNatH = probe.naturalHeight;
+          $("cropImg").src = url;
+          $("cropStage").classList.add("show");
+          cropRect = { x: 0.1, y: 0.1, w: 0.8, h: 0.8 };
+          fitCropToRatio();
+          drawCropBox();
+          $("cropGo").disabled = false;
+          setStatus($("cropStatus"), "");
+          $("cropResult").classList.remove("show"); cropBlob = null;
+        };
+        probe.onerror = function () { setStatus($("cropStatus"), "Could not read that photo. Try another one.", true); };
+        probe.src = url;
+      });
+      (function () {
+        var box = $("cropBox"), handle = $("cropHandle"), stage = $("cropStage");
+        var drag = null;
+        function relPos(e) {
+          var r = stage.getBoundingClientRect();
+          return { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height, w: r.width, h: r.height };
+        }
+        box.addEventListener("pointerdown", function (e) {
+          if (e.target === handle) return;
+          e.preventDefault();
+          var p = relPos(e);
+          drag = { mode: "move", dx: p.x - cropRect.x, dy: p.y - cropRect.y };
+          try { box.setPointerCapture(e.pointerId); } catch (err) {}
+        });
+        handle.addEventListener("pointerdown", function (e) {
+          e.preventDefault(); e.stopPropagation();
+          drag = { mode: "size" };
+          try { handle.setPointerCapture(e.pointerId); } catch (err) {}
+        });
+        function onMove(e) {
+          if (!drag) return;
+          var p = relPos(e);
+          if (drag.mode === "move") {
+            cropRect.x = Math.min(Math.max(p.x - drag.dx, 0), 1 - cropRect.w);
+            cropRect.y = Math.min(Math.max(p.y - drag.dy, 0), 1 - cropRect.h);
+          } else {
+            var nw = Math.min(Math.max(p.x - cropRect.x, 40 / p.w), 1 - cropRect.x);
+            cropRect.w = nw;
+            if (cropRatio) {
+              var nh = nw * cropStageAspect() / cropRatio;
+              if (cropRect.y + nh > 1) { nh = 1 - cropRect.y; cropRect.w = nh * cropRatio / cropStageAspect(); }
+              cropRect.h = nh;
+            } else {
+              cropRect.h = Math.min(Math.max(p.y - cropRect.y, 40 / p.h), 1 - cropRect.y);
+            }
+          }
+          drawCropBox();
+        }
+        function endDrag() { drag = null; }
+        box.addEventListener("pointermove", onMove);
+        handle.addEventListener("pointermove", onMove);
+        box.addEventListener("pointerup", endDrag);
+        box.addEventListener("pointercancel", endDrag);
+        handle.addEventListener("pointerup", endDrag);
+        handle.addEventListener("pointercancel", endDrag);
+      })();
+      $("cropGo").addEventListener("click", function () {
+        if (!cropFile || !cropNatW) return;
+        var btn = $("cropGo"); btn.disabled = true;
+        setStatus($("cropStatus"), "Cropping…");
+        (async function () {
+          try {
+            var loaded = await loadImage(cropFile);
+            var img = loaded.img;
+            var sx = Math.round(cropRect.x * img.naturalWidth);
+            var sy = Math.round(cropRect.y * img.naturalHeight);
+            var sw = Math.max(10, Math.round(cropRect.w * img.naturalWidth));
+            var sh = Math.max(10, Math.round(cropRect.h * img.naturalHeight));
+            var cap = 3000, r = Math.min(1, cap / Math.max(sw, sh));
+            var canvas = document.createElement("canvas");
+            canvas.width = Math.round(sw * r); canvas.height = Math.round(sh * r);
+            var ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
+            URL.revokeObjectURL(loaded.url);
+            cropBlob = await canvasBlob(canvas, 0.92);
+            if (!cropBlob) throw new Error("Could not crop this photo. Try again.");
+            var base = (cropFile.name || "photo").replace(/\.[^.]+$/, "");
+            cropName = base + "-cropped.jpg";
+            $("cropResultImg").src = URL.createObjectURL(cropBlob);
+            $("cropDims").textContent = canvas.width + " × " + canvas.height + " px";
+            $("cropSize").textContent = fmtBytes(cropBlob.size);
+            $("cropResult").classList.add("show");
+            setStatus($("cropStatus"), "");
+            $("cropResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
+          } catch (e) {
+            setStatus($("cropStatus"), e.message || "Something went wrong cropping this photo.", true);
+          } finally { btn.disabled = false; }
+        })();
+      });
+      $("cropDownload").addEventListener("click", function () { if (cropBlob) downloadBlob(cropBlob, cropName); });
+      $("cropShare").addEventListener("click", function () { if (cropBlob) shareBlob(cropBlob, cropName, $("cropShareStatus")); });
+
+      /* ================================================================
+         6) PDF PASSWORD — pages are rebuilt as images inside a jsPDF
+         document created with a real /Standard encryption dictionary
+         (verified: jsPDF 2.5.1 UMD writes /Encrypt into the output).
+      ================================================================ */
+      var protectFile = null, protectBlob = null;
+      wireDrop($("protectDrop"), $("protectInput"));
+      $("protectInput").addEventListener("change", function () {
+        var f = this.files && this.files[0];
+        if (!f) return;
+        protectFile = f;
+        $("protectMeta").textContent = f.name + " · " + fmtBytes(f.size);
+        $("protectGo").disabled = false;
+        $("protectResult").classList.remove("show"); protectBlob = null;
+        setStatus($("protectStatus"), "");
+      });
+      $("protectGo").addEventListener("click", function () {
+        if (!protectFile) return;
+        if (!window.pdfjsLib || !window.jspdf) { setStatus($("protectStatus"), "PDF libraries are still loading. Check your connection and try again.", true); return; }
+        var pw = $("protectPw").value, pw2 = $("protectPw2").value;
+        if (!pw) { setStatus($("protectStatus"), "Type a password first.", true); return; }
+        if (pw.length < 4) { setStatus($("protectStatus"), "Use at least 4 characters — a longer password is harder to guess.", true); return; }
+        if (pw !== pw2) { setStatus($("protectStatus"), "The two passwords do not match. Type the same password in both boxes.", true); return; }
+        var btn = $("protectGo"); btn.disabled = true;
+        (async function () {
+          try {
+            var buf = await protectFile.arrayBuffer();
+            var pdf;
+            try { pdf = await pdfjsLib.getDocument({ data: buf }).promise; }
+            catch (e) { throw new Error("Could not open this PDF. It may already be password-protected or damaged."); }
+            var jsPDF = window.jspdf.jsPDF;
+            var doc = null;
+            for (var p = 1; p <= pdf.numPages; p++) {
+              setStatus($("protectStatus"), "Locking page " + p + " of " + pdf.numPages + "…");
+              var page = await pdf.getPage(p);
+              var viewport = page.getViewport({ scale: 2 });
+              var canvas = document.createElement("canvas");
+              canvas.width = Math.round(viewport.width);
+              canvas.height = Math.round(viewport.height);
+              var ctx = canvas.getContext("2d");
+              ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+              await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+              var dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+              var orient = canvas.width >= canvas.height ? "landscape" : "portrait";
+              var wmm = 210, hmm = 210 * canvas.height / canvas.width;
+              if (orient === "landscape") { hmm = 210; wmm = 210 * canvas.width / canvas.height; }
+              if (!doc) {
+                doc = new jsPDF({ unit: "mm", format: [wmm, hmm], orientation: orient,
+                  encryption: { userPassword: pw, ownerPassword: pw, userPermissions: ["print", "copy", "modify", "annot-forms"] } });
+              } else doc.addPage([wmm, hmm], orient);
+              doc.addImage(dataUrl, "JPEG", 0, 0, wmm, hmm);
+            }
+            protectBlob = doc.output("blob");
+            /* Honest check: the saved file must really carry an encryption dictionary. */
+            var raw = new TextDecoder("latin1").decode(await protectBlob.arrayBuffer());
+            var locked = raw.indexOf("/Encrypt") !== -1;
+            $("protectPages").textContent = pdf.numPages + (pdf.numPages === 1 ? " page" : " pages");
+            $("protectSize").textContent = fmtBytes(protectBlob.size);
+            var list = $("protectChecklist");
+            list.innerHTML = "";
+            list.appendChild(checkItem(locked, locked
+              ? "Password protection is on — this PDF asks for the password before it opens"
+              : "Protection could not be confirmed on this file — please try again"));
+            list.appendChild(checkItem(true, "Send the password separately — never in the same message as the file"));
+            $("protectResult").classList.add("show");
+            setStatus($("protectStatus"), locked ? "" : "Something went wrong locking this PDF.", !locked);
+            if (locked) $("protectResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
+          } catch (err) {
+            setStatus($("protectStatus"), err.message || "Could not lock this PDF.", true);
+          } finally { btn.disabled = false; }
+        })();
+      });
+      $("protectDownload").addEventListener("click", function () { if (protectBlob) downloadBlob(protectBlob, "protected.pdf"); });
+      $("protectShare").addEventListener("click", function () { if (protectBlob) shareBlob(protectBlob, "protected.pdf", $("protectShareStatus")); });
+
+      /* ================================================================
+         7) DATE ON PHOTO — prints the date (and optional name) on a
+         photo. "strip" adds a white band under the photo, the classic
+         form style; "br" / "bl" draw a small white label in a corner.
+      ================================================================ */
+      var dsFile = null, dsImg = null, dsBlob = null, dsResultName = "photo-with-date.jpg";
+      var dsFormat = "slash", dsStyle = "strip";
+      var DS_MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+      (function () {
+        var d = new Date();
+        var mm = d.getMonth() + 1, dd = d.getDate();
+        $("dsDate").value = d.getFullYear() + "-" + (mm < 10 ? "0" : "") + mm + "-" + (dd < 10 ? "0" : "") + dd;
+      })();
+
+      function dsFormattedDate() {
+        var v = $("dsDate").value;
+        if (!v) return "";
+        var parts = v.split("-");
+        if (parts.length !== 3) return v;
+        var y = parts[0], m = parseInt(parts[1], 10), d = parseInt(parts[2], 10);
+        if (isNaN(m) || isNaN(d)) return v;
+        var dd = (d < 10 ? "0" : "") + d, mm = (m < 10 ? "0" : "") + m;
+        if (dsFormat === "dash") return dd + "-" + mm + "-" + y;
+        if (dsFormat === "text") return dd + " " + (DS_MONTHS[m - 1] || mm) + " " + y;
+        return dd + "/" + mm + "/" + y;
+      }
+      function dsLines() {
+        var lines = [];
+        var name = $("dsName").value.trim();
+        if (name) lines.push(name);
+        var fd = dsFormattedDate();
+        if (fd) lines.push(fd);
+        return lines;
+      }
+      function renderStamp(maxSide) {
+        if (!dsImg) return null;
+        var sw = dsImg.naturalWidth, sh = dsImg.naturalHeight;
+        var scale = maxSide ? Math.min(1, maxSide / Math.max(sw, sh)) : 1;
+        var w = Math.round(sw * scale), h = Math.round(sh * scale);
+        var lines = dsLines();
+        if (!lines.length) lines = [""];
+        var canvas = document.createElement("canvas"), ctx;
+        if (dsStyle === "strip") {
+          var lineH = Math.max(30, Math.round(w * 0.10));
+          var stripH = lineH * lines.length + Math.round(lineH * 0.55);
+          canvas.width = w; canvas.height = h + stripH;
+          ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(dsImg, 0, 0, w, h);
+          ctx.fillStyle = "#d9d9d9"; ctx.fillRect(0, h, w, Math.max(1, Math.round(w * 0.004)));
+          ctx.fillStyle = "#111111";
+          ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.font = "700 " + Math.round(lineH * 0.56) + "px Arial, sans-serif";
+          lines.forEach(function (line, i) {
+            ctx.fillText(line, w / 2, h + stripH / 2 + (i - (lines.length - 1) / 2) * lineH);
+          });
+        } else {
+          canvas.width = w; canvas.height = h;
+          ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(dsImg, 0, 0, w, h);
+          var fontSize = Math.max(16, Math.round(w * 0.055));
+          ctx.font = "700 " + fontSize + "px Arial, sans-serif";
+          var lineH2 = Math.round(fontSize * 1.35);
+          var padX = Math.round(fontSize * 0.55), padY = Math.round(fontSize * 0.35);
+          var maxTextW = 0;
+          lines.forEach(function (l) { maxTextW = Math.max(maxTextW, ctx.measureText(l).width); });
+          var boxW = Math.ceil(maxTextW) + padX * 2, boxH = lineH2 * lines.length + padY * 2;
+          var margin = Math.round(w * 0.04);
+          var bx = dsStyle === "br" ? w - boxW - margin : margin;
+          var by = h - boxH - margin;
+          ctx.fillStyle = "rgba(255,255,255,0.94)";
+          if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(bx, by, boxW, boxH, 8); ctx.fill(); }
+          else ctx.fillRect(bx, by, boxW, boxH);
+          ctx.fillStyle = "#111111"; ctx.textBaseline = "middle";
+          ctx.textAlign = dsStyle === "br" ? "right" : "left";
+          var tx = dsStyle === "br" ? bx + boxW - padX : bx + padX;
+          lines.forEach(function (line, i) {
+            ctx.fillText(line, tx, by + padY + lineH2 * i + lineH2 / 2);
+          });
+        }
+        return canvas;
+      }
+      function updateDsPreview() {
+        if (!dsImg) { $("dsPreviewBox").classList.remove("show"); $("dsGo").disabled = true; return; }
+        var canvas = renderStamp(720);
+        if (!canvas) return;
+        var pc = $("dsPreviewCanvas");
+        pc.width = canvas.width; pc.height = canvas.height;
+        pc.getContext("2d").drawImage(canvas, 0, 0);
+        $("dsPreviewBox").classList.add("show");
+        $("dsGo").disabled = false;
+        $("dsResult").classList.remove("show"); dsBlob = null;
+      }
+      document.querySelectorAll("[data-ds-format]").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          dsFormat = chip.dataset.dsFormat;
+          document.querySelectorAll("[data-ds-format]").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+          chip.setAttribute("aria-pressed", "true");
+          updateDsPreview();
+        });
+      });
+      document.querySelectorAll("[data-ds-style]").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          dsStyle = chip.dataset.dsStyle;
+          document.querySelectorAll("[data-ds-style]").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+          chip.setAttribute("aria-pressed", "true");
+          updateDsPreview();
+        });
+      });
+      $("dsDate").addEventListener("input", updateDsPreview);
+      $("dsDate").addEventListener("change", updateDsPreview);
+      $("dsName").addEventListener("input", updateDsPreview);
+      wireDrop($("dsDrop"), $("dsInput"));
+      $("dsInput").addEventListener("change", function () {
+        var f = this.files && this.files[0];
+        if (!f) return;
+        if (!/^image\//.test(f.type)) { setStatus($("dsStatus"), "That is not an image file. Please choose a JPG or PNG photo.", true); return; }
+        dsFile = f;
+        var url = URL.createObjectURL(f);
+        var img = new Image();
+        img.onload = function () {
+          dsImg = img;
+          setStatus($("dsStatus"), "");
+          updateDsPreview();
+        };
+        img.onerror = function () { setStatus($("dsStatus"), "Could not read that photo. Try another one.", true); };
+        img.src = url;
+      });
+      $("dsGo").addEventListener("click", function () {
+        if (!dsImg || !dsFile) return;
+        if (!dsFormattedDate()) { setStatus($("dsStatus"), "Pick a date first.", true); return; }
+        var btn = $("dsGo"); btn.disabled = true;
+        setStatus($("dsStatus"), "Adding the date…");
+        (async function () {
+          try {
+            var canvas = renderStamp(2500);
+            if (!canvas) throw new Error("Could not read that photo. Try another one.");
+            dsBlob = await canvasBlob(canvas, 0.92);
+            if (!dsBlob) throw new Error("Could not make the photo. Try again.");
+            var base = (dsFile.name || "photo").replace(/\.[^.]+$/, "");
+            dsResultName = base + "-with-date.jpg";
+            $("dsResultImg").src = URL.createObjectURL(dsBlob);
+            $("dsDateShown").textContent = dsFormattedDate();
+            $("dsSize").textContent = fmtBytes(dsBlob.size);
+            var list = $("dsChecklist");
+            list.innerHTML = "";
+            list.appendChild(checkItem(true, "Date added on the photo: " + dsFormattedDate() + ($("dsName").value.trim() ? " (with your name above it)" : "")));
+            list.appendChild(checkItem(true, dsStyle === "strip"
+              ? "White strip at the bottom — the style forms ask for, date easy to read"
+              : "Date label in the corner — clear and easy to read"));
+            list.appendChild(checkItem(true, "Format JPG — accepted by every form"));
+            $("dsResult").classList.add("show");
+            setStatus($("dsStatus"), "");
+            $("dsResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
+          } catch (err) {
+            setStatus($("dsStatus"), err.message || "Something went wrong with this photo.", true);
+          } finally { btn.disabled = false; }
+        })();
+      });
+      $("dsDownload").addEventListener("click", function () { if (dsBlob) downloadBlob(dsBlob, dsResultName); });
+      $("dsShare").addEventListener("click", function () { if (dsBlob) shareBlob(dsBlob, dsResultName, $("dsShareStatus")); });
+
+      /* ================================================================
+         8) PHOTO CHECKER — pick a form, pick a photo, get one clear
+         line: PASS or FAIL, with size and format checked against
+         that form's rules. Nothing is changed or downloaded here.
+      ================================================================ */
+      var checkerPreset = PRESETS[0];
+      var checkerFile = null, checkerImg = null;
+
+      var checkerChipsBox = $("checkerPresetChips");
+      PRESETS.forEach(function (p, idx) {
+        var b = document.createElement("button");
+        b.className = "chip"; b.textContent = p.name;
+        b.setAttribute("aria-pressed", idx === 0 ? "true" : "false");
+        b.addEventListener("click", function () {
+          checkerPreset = p;
+          checkerChipsBox.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+          b.setAttribute("aria-pressed", "true");
+          $("checkerPresetHint").textContent = p.hint;
+          $("checkerCustomRow").hidden = p.id !== "custom";
+          runChecker();
+        });
+        checkerChipsBox.appendChild(b);
+      });
+      $("checkerPresetHint").textContent = checkerPreset.hint;
+      $("checkerCustomMin").addEventListener("input", runChecker);
+      $("checkerCustomMax").addEventListener("input", runChecker);
+
+      function checkerRange() {
+        if (checkerPreset.id === "custom") {
+          var min = parseInt($("checkerCustomMin").value, 10); if (isNaN(min) || min < 0) min = 0;
+          var max = parseInt($("checkerCustomMax").value, 10); if (isNaN(max) || max < 5) max = 50;
+          if (min > max) min = 0;
+          return { minKB: min, maxKB: max };
+        }
+        return { minKB: checkerPreset.minKB, maxKB: checkerPreset.maxKB };
+      }
+      function checkerFormatName(f) {
+        if (f.type === "image/jpeg") return "JPG";
+        if (f.type === "image/png") return "PNG";
+        if (f.type === "image/webp") return "WEBP";
+        if (f.type === "image/gif") return "GIF";
+        if (f.type === "image/bmp") return "BMP";
+        var m = /\.([a-z0-9]+)$/i.exec(f.name || "");
+        return m ? m[1].toUpperCase() : "Unknown";
+      }
+      function runChecker() {
+        if (!checkerFile || !checkerImg) return;
+        var range = checkerRange();
+        var minBytes = range.minKB * 1024, maxBytes = range.maxKB * 1024;
+        var sizeOK = checkerFile.size <= maxBytes && (minBytes === 0 || checkerFile.size >= minBytes);
+        var fmt = checkerFormatName(checkerFile);
+        var formatOK = fmt === "JPG" || fmt === "JPEG";
+        var dimsChecked = checkerPreset.w > 0;
+        var dimsOK = !dimsChecked || (checkerImg.naturalWidth === checkerPreset.w && checkerImg.naturalHeight === checkerPreset.h);
+        var pass = sizeOK && formatOK && dimsOK;
+
+        var verdict = $("checkerVerdict");
+        verdict.className = "verdict " + (pass ? "pass" : "fail");
+        verdict.innerHTML = "";
+        verdict.appendChild(document.createTextNode(pass ? "✓ PASS" : "✕ FAIL"));
+        var sub = document.createElement("small");
+        if (pass) {
+          sub.textContent = (dimsChecked ? "Size, format aur dimensions — teeno sahi hain" : "Size aur format dono sahi hain") + " — ye photo " + checkerPreset.name + " form me chalegi.";
+        } else {
+          var reasons = [];
+          if (!sizeOK) reasons.push("size galat hai (" + fmtBytes(checkerFile.size) + ", chahiye " + (range.minKB > 0 ? range.minKB + "–" + range.maxKB + " KB" : range.maxKB + " KB tak") + ")");
+          if (!formatOK) reasons.push("format " + fmt + " hai, JPG chahiye");
+          if (!dimsOK) reasons.push("dimensions " + checkerImg.naturalWidth + " × " + checkerImg.naturalHeight + " px hain, chahiye " + checkerPreset.w + " × " + checkerPreset.h + " px");
+          sub.textContent = "Fail — " + reasons.join("; ") + ".";
+        }
+        verdict.appendChild(sub);
+
+        var list = $("checkerChecklist");
+        list.innerHTML = "";
+        list.appendChild(checkItem(sizeOK,
+          "Size: " + fmtBytes(checkerFile.size) + " — " +
+          (range.minKB > 0 ? "chahiye " + range.minKB + "–" + range.maxKB + " KB" : "chahiye " + range.maxKB + " KB tak") +
+          (sizeOK ? " — sahi hai" : " — galat hai")));
+        list.appendChild(checkItem(formatOK,
+          "Format: " + fmt + " — forms ko JPG chahiye" + (formatOK ? " — sahi hai" : " — galat hai")));
+        if (checkerPreset.w > 0) {
+          var dimsExact = checkerImg.naturalWidth === checkerPreset.w && checkerImg.naturalHeight === checkerPreset.h;
+          list.appendChild(checkItem(dimsExact,
+            "Dimensions: " + checkerImg.naturalWidth + " × " + checkerImg.naturalHeight + " px — form ko " + checkerPreset.w + " × " + checkerPreset.h + " px chahiye" +
+            (dimsExact ? " — sahi hai" : " — alag hai (Resize Photo se theek ho jayega)")));
+        } else {
+          list.appendChild(checkItem(true,
+            "Dimensions: " + checkerImg.naturalWidth + " × " + checkerImg.naturalHeight + " px"));
+        }
+        $("checkerFixHint").textContent = pass
+          ? "Sab sahi hai — is photo ko form me bina badle upload kar sakte ho."
+          : "Theek karna hai? Resize Photo tab me yahi form chuno aur yahi photo daalo — sahi size ki JPG photo ban jayegi.";
+        $("checkerResult").classList.add("show");
+      }
+      wireDrop($("checkerDrop"), $("checkerInput"));
+      $("checkerInput").addEventListener("change", function () {
+        var f = this.files && this.files[0];
+        if (!f) return;
+        if (!/^image\//.test(f.type)) { setStatus($("checkerStatus"), "That is not an image file. Please choose a JPG or PNG photo.", true); return; }
+        checkerFile = f;
+        var url = URL.createObjectURL(f);
+        var img = new Image();
+        img.onload = function () {
+          checkerImg = img;
+          $("checkerPreviewImg").src = url;
+          $("checkerMetaName").textContent = f.name;
+          $("checkerMetaSize").textContent = fmtBytes(f.size);
+          $("checkerMetaFormat").textContent = checkerFormatName(f);
+          $("checkerMetaDims").textContent = img.naturalWidth + " × " + img.naturalHeight + " px";
+          $("checkerPreview").classList.add("show");
+          setStatus($("checkerStatus"), "");
+          runChecker();
+          $("checkerResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        };
+        img.onerror = function () { setStatus($("checkerStatus"), "Could not read that photo. Try another one.", true); };
+        img.src = url;
+      });
+    </script>
+  </body>
+</html>
