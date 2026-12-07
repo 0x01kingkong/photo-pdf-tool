@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://formwala.in/sitemap.xml
