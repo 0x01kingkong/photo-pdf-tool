@@ -208,7 +208,7 @@
         border-radius: 9px; width: 40px; height: 40px; cursor: pointer; flex: none; font-size: 17px; line-height: 1;
       }
       .file-list .cropbtn {
-        appearance: none; border: 1px solid var(--line); background: var(--surface); color: var(--text);
+        appearance: none; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
         border-radius: 9px; height: 40px; padding: 0 12px; cursor: pointer; flex: none; font-size: 14px; font-weight: 600;
       }
       .btn:disabled { opacity: .5; cursor: not-allowed; }
@@ -787,7 +787,7 @@
         </div>
       </section>
 
-      <footer class="note">Everything runs inside your browser. Your photos and PDFs are never uploaded anywhere.<br /><a href="/about.html">About</a> &nbsp;·&nbsp; <a href="/photo-resize-guide.html">Photo Resize Guide</a><br />Made by Preet Gupta</footer>
+      <footer class="note">Everything runs inside your browser. Your photos and PDFs are never uploaded anywhere.<br /><a href="/about.html">About</a> &nbsp;·&nbsp; <a href="/photo-resize-guide.html">Photo Resize Guide</a> &nbsp;·&nbsp; <a href="/privacy.html">Privacy Policy</a><br />Made by Preet Gupta</footer>
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" integrity="sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk" crossorigin="anonymous"></script>
@@ -825,10 +825,15 @@
         var part1 = document.createElement("span");
         part1.textContent = "Direct sharing isn't available in this browser view, so the file was downloaded — attach the download in WhatsApp or Email. Or ";
         var open = document.createElement("a");
-        open.href = URL.createObjectURL(blob);
+        var openUrl = URL.createObjectURL(blob);
+        open.href = openUrl;
         open.target = "_blank";
         open.rel = "noopener";
         open.textContent = "open the file";
+        open.addEventListener("click", function () {
+          setTimeout(function () { URL.revokeObjectURL(openUrl); }, 5000);
+        });
+        setTimeout(function () { URL.revokeObjectURL(openUrl); }, 60000);
         var part2 = document.createElement("span");
         part2.textContent = " and send it from your browser's Share menu.";
         statusEl.appendChild(part1);
@@ -1229,6 +1234,19 @@
               var paddedBuf = padJpeg(buf, minBytes + 40);
               finalBlob = new Blob([paddedBuf], { type: "image/jpeg" });
               padded = true;
+              try {
+                await new Promise(function (res, rej) {
+                  var testImg = new Image();
+                  var testUrl = URL.createObjectURL(finalBlob);
+                  testImg.onload = function () { URL.revokeObjectURL(testUrl); res(); };
+                  testImg.onerror = function () { URL.revokeObjectURL(testUrl); rej(new Error("Padded JPEG invalid")); };
+                  testImg.src = testUrl;
+                });
+              } catch (e) {
+                finalBlob = best.blob;
+                padded = false;
+                setStatus($("photoStatus"), "Could not pad to minimum size — using the smallest valid file. Try a different photo if the form rejects it.", true);
+              }
             }
 
             photoResultBlob = finalBlob;
@@ -1303,6 +1321,9 @@
       });
       function renderTopdfList() {
         var list = $("topdfList");
+        list.querySelectorAll("img").forEach(function (oldImg) {
+          if (oldImg.src && oldImg.src.indexOf("blob:") === 0) URL.revokeObjectURL(oldImg.src);
+        });
         list.innerHTML = "";
         topdfFiles.forEach(function (f, idx) {
           var li = document.createElement("li");
@@ -1926,7 +1947,11 @@
       });
       $("dsDate").addEventListener("input", updateDsPreview);
       $("dsDate").addEventListener("change", updateDsPreview);
-      $("dsName").addEventListener("input", updateDsPreview);
+      var dsPreviewTimer = null;
+      $("dsName").addEventListener("input", function () {
+        clearTimeout(dsPreviewTimer);
+        dsPreviewTimer = setTimeout(updateDsPreview, 150);
+      });
       wireDrop($("dsDrop"), $("dsInput"));
       $("dsInput").addEventListener("change", function () {
         var f = this.files && this.files[0];
@@ -2021,8 +2046,11 @@
         if (f.type === "image/webp") return "WEBP";
         if (f.type === "image/gif") return "GIF";
         if (f.type === "image/bmp") return "BMP";
+        if (f.type === "image/heic" || f.type === "image/heif") return "HEIC";
         var m = /\.([a-z0-9]+)$/i.exec(f.name || "");
-        return m ? m[1].toUpperCase() : "Unknown";
+        var ext = m ? m[1].toUpperCase() : "Unknown";
+        if (ext === "HEIC" || ext === "HEIF") return "HEIC";
+        return ext;
       }
       function runChecker() {
         if (!checkerFile || !checkerImg) return;
@@ -2146,10 +2174,12 @@
         var files = Array.prototype.slice.call(this.files || []);
         if (!files.length) return;
         var added = 0;
+        var chain = Promise.resolve();
         files.forEach(function (f) {
           if (!isImageFile(f)) return;
-          if (isHeicFile(f)) setStatus($("scanStatus"), "Converting HEIC photo…");
-          loadUsableImage(f).then(function (loaded) {
+          chain = chain.then(function () {
+            if (isHeicFile(f)) setStatus($("scanStatus"), "Converting HEIC photo…");
+            return loadUsableImage(f).then(function (loaded) {
             var im = loaded.img, url = loaded.url;
             var maxSide = 1600, r = Math.min(1, maxSide / Math.max(im.naturalWidth, im.naturalHeight));
             var canvas = document.createElement("canvas");
@@ -2165,6 +2195,7 @@
             added++;
             setStatus($("scanStatus"), added + (added === 1 ? " photo added." : " photos added.") + " Tap Make PDF.");
           }).catch(function () { setStatus($("scanStatus"), "This photo could not be opened — try again.", true); });
+          });
         });
         this.value = "";
       });
@@ -2245,7 +2276,7 @@
             $("scanResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
           } catch (e) {
             setStatus($("scanPdfStatus"), "Something went wrong making the PDF. Try again.", true);
-          } finally { btn.disabled = scanPages.length === 0; }
+          } finally { btn.disabled = scanPages.length === 0; stopScanCamera(); }
         })();
       });
       $("scanDownload").addEventListener("click", function () { if (scanBlob) downloadBlob(scanBlob, scanFileName()); });
