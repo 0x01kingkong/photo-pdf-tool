@@ -888,6 +888,9 @@
           ["photo", "topdf", "compress", "merge", "crop", "protect", "datestamp", "checker", "scan"].forEach(function (name) {
             $("panel-" + name).classList.toggle("hidden", name !== tab.dataset.tab);
           });
+          /* Tab dabate hi uska panel saamne aa jaye — jaise option dabate hi upload box aata hai. */
+          var panel = $("panel-" + tab.dataset.tab);
+          if (panel && panel.scrollIntoView) panel.scrollIntoView({ behavior: "smooth", block: "start" });
         });
       });
 
