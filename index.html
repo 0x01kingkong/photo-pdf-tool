@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <link rel="icon" href="data:," />
+    <link rel="icon" href="/icon-192.png" />
     <title>Formwala.in — Free Photo & PDF Tools | Photo Resize, Photo to PDF, Compress PDF</title>
     <meta name="description" content="Free photo and PDF tools for Indian form filling — resize photo for SSC, Railway, Banking, UPSC and Passport forms, photo to PDF, compress PDF, merge PDF, crop photo, add date on photo. No sign-up, no watermark, files never leave your phone." />
     <meta property="og:title" content="Formwala.in — Free Photo & PDF Tools" />
@@ -12,6 +12,13 @@
     <meta property="og:type" content="website" />
     <link rel="canonical" href="https://formwala.in/" />
     <meta property="og:url" content="https://formwala.in/" />
+    <!-- PWA -->
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#0b7a4b" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Formwala" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
 
@@ -348,6 +355,41 @@
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="M2 12h3"/><path d="M19 12h3"/></svg>
           Scan Document
           <small>Scan with camera, make a PDF</small>
+        </button>
+        <button class="tab" role="tab" id="tab-pdf2jpg" aria-selected="false" aria-controls="panel-pdf2jpg" data-tab="pdf2jpg">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><circle cx="10" cy="13" r="2"/><path d="m20 17-2.5-2.5a2 2 0 0 0-2.8 0L9 20"/></svg>
+          PDF to JPG
+          <small>Turn PDF pages into images</small>
+        </button>
+        <button class="tab" role="tab" id="tab-compressimg" aria-selected="false" aria-controls="panel-compressimg" data-tab="compressimg">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+          Compress Image
+          <small>Make a photo smaller</small>
+        </button>
+        <button class="tab" role="tab" id="tab-convertimg" aria-selected="false" aria-controls="panel-convertimg" data-tab="convertimg">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13l-3-3"/><path d="M20 17H7l3 3"/><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
+          Convert Format
+          <small>PNG to JPG or JPG to PNG</small>
+        </button>
+        <button class="tab" role="tab" id="tab-rotate" aria-selected="false" aria-controls="panel-rotate" data-tab="rotate">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.5 0 4.8 1 6.5 2.7L21 8"/><path d="M21 3v5h-5"/></svg>
+          Rotate
+          <small>Straighten a PDF or photo</small>
+        </button>
+        <button class="tab" role="tab" id="tab-idmerge" aria-selected="false" aria-controls="panel-idmerge" data-tab="idmerge">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M14 9h4"/><path d="M14 13h4"/><path d="M6 16h6"/></svg>
+          ID Card Merge
+          <small>Aadhaar / PAN front + back</small>
+        </button>
+        <button class="tab" role="tab" id="tab-pdfsplit" aria-selected="false" aria-controls="panel-pdfsplit" data-tab="pdfsplit">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6"/><path d="M12 10v6"/></svg>
+          Split PDF
+          <small>Pick pages, get a new PDF</small>
+        </button>
+        <button class="tab" role="tab" id="tab-passportsheet" aria-selected="false" aria-controls="panel-passportsheet" data-tab="passportsheet">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="8" rx="1"/><rect x="14" y="3" width="7" height="8" rx="1"/><rect x="3" y="13" width="7" height="8" rx="1"/><rect x="14" y="13" width="7" height="8" rx="1"/></svg>
+          Passport Sheet
+          <small>6 photos on one 4×6 print</small>
         </button>
       </nav>
 
@@ -787,12 +829,390 @@
         </div>
       </section>
 
+      <!-- ============ PANEL: PDF TO JPG ============ -->
+      <section class="panel hidden" id="panel-pdf2jpg" role="tabpanel" aria-labelledby="tab-pdf2jpg">
+        <h2>PDF to JPG</h2>
+        <p class="sub">Turn every page of a PDF into a JPG image — perfect when a form asks for a photo but you only have a PDF.</p>
+
+        <div class="drop" id="pdf2jpgDrop" role="button" tabindex="0">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+          <span class="big">Tap to choose a PDF</span>
+          <span class="small" id="pdf2jpgMeta">PDF files only</span>
+          <input type="file" id="pdf2jpgInput" accept="application/pdf,.pdf" />
+        </div>
+
+        <span class="field-label">Image quality</span>
+        <div class="chips" role="group" aria-label="Image quality">
+          <button class="chip" data-pdf2jpg-quality="low" aria-pressed="false">Small — emails &amp; forms</button>
+          <button class="chip" data-pdf2jpg-quality="medium" aria-pressed="true">Balanced — clear &amp; small</button>
+          <button class="chip" data-pdf2jpg-quality="high" aria-pressed="false">Best — sharpest text</button>
+        </div>
+        <p class="hint">Every page becomes one JPG. Pages are rendered at 1×, 1.5×, or 2× zoom depending on the quality you pick.</p>
+
+        <button class="btn primary" id="pdf2jpgGo" disabled>Convert to JPG</button>
+        <p class="status" id="pdf2jpgStatus" role="status"></p>
+
+        <div class="result" id="pdf2jpgResult">
+          <h3>Your JPG pages are ready</h3>
+          <div class="size-compare">
+            <div class="size-card"><div class="k">Pages</div><div class="v" id="pdf2jpgCount">—</div></div>
+            <div class="size-card after"><div class="k">Total size</div><div class="v" id="pdf2jpgSize">—</div></div>
+          </div>
+          <ul class="file-list show" id="pdf2jpgList"></ul>
+          <div class="actions" style="margin-top:14px">
+            <button class="btn ghost" id="pdf2jpgDownloadAll">Download all as ZIP</button>
+          </div>
+          <p class="status" id="pdf2jpgZipStatus" role="status"></p>
+        </div>
+      </section>
+
+      <!-- ============ PANEL: COMPRESS IMAGE ============ -->
+      <section class="panel hidden" id="panel-compressimg" role="tabpanel" aria-labelledby="tab-compressimg">
+        <h2>Compress Image</h2>
+        <p class="sub">Shrink a JPG or PNG photo so it fits a form's upload limit — without making it blurry.</p>
+
+        <div class="drop" id="cimgDrop" role="button" tabindex="0">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+          <span class="big">Tap to choose a photo</span>
+          <span class="small">JPG, PNG or HEIC from your gallery</span>
+          <input type="file" id="cimgInput" accept="image/*" />
+        </div>
+
+        <div class="preview-box" id="cimgPreview">
+          <div class="preview-flex">
+            <img id="cimgPreviewImg" alt="Your selected photo" />
+            <div class="meta">
+              <div><span class="k">File:</span> <span id="cimgMetaName"></span></div>
+              <div><span class="k">Size now:</span> <span id="cimgMetaSize"></span></div>
+              <div><span class="k">Dimensions:</span> <span id="cimgMetaDims"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <span class="field-label">How small?</span>
+        <div class="chips" role="group" aria-label="Compression level">
+          <button class="chip" data-cimg-level="light" aria-pressed="false">Light — still sharp</button>
+          <button class="chip" data-cimg-level="balanced" aria-pressed="true">Balanced — best for forms</button>
+          <button class="chip" data-cimg-level="small" aria-pressed="false">Smallest — under limits</button>
+        </div>
+        <p class="hint">The photo is re-saved as a JPG. PNG photos with transparency get a white background, which is what forms expect.</p>
+
+        <button class="btn primary" id="cimgGo" disabled>Compress Image</button>
+        <p class="status" id="cimgStatus" role="status"></p>
+
+        <div class="result" id="cimgResult">
+          <h3>Your smaller photo is ready</h3>
+          <div class="preview-flex" style="margin-bottom:14px">
+            <img id="cimgResultImg" alt="Compressed photo" style="max-width:180px;max-height:220px;border-radius:10px;border:1px solid var(--line);background:#fff" />
+          </div>
+          <div class="size-compare">
+            <div class="size-card"><div class="k">Before</div><div class="v" id="cimgBeforeSize">—</div></div>
+            <div class="size-card after"><div class="k">After</div><div class="v" id="cimgAfterSize">—</div></div>
+          </div>
+          <p class="saved-note" id="cimgSaved"></p>
+          <span class="field-label">File name</span>
+          <input type="text" id="cimgDocName" value="compressed" autocomplete="off" />
+          <div class="actions">
+            <button class="btn ghost" id="cimgDownload">Download</button>
+            <button class="btn share" id="cimgShare">Share — WhatsApp / Email</button>
+          </div>
+          <p class="status" id="cimgShareStatus" role="status"></p>
+        </div>
+      </section>
+
+      <!-- ============ PANEL: CONVERT FORMAT ============ -->
+      <section class="panel hidden" id="panel-convertimg" role="tabpanel" aria-labelledby="tab-convertimg">
+        <h2>Convert Format</h2>
+        <p class="sub">Change a photo from PNG to JPG, or JPG to PNG. Forms often accept only one format — this makes your photo fit.</p>
+
+        <div class="drop" id="cvimgDrop" role="button" tabindex="0">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+          <span class="big">Tap to choose a photo</span>
+          <span class="small">JPG, PNG, WEBP or HEIC from your gallery</span>
+          <input type="file" id="cvimgInput" accept="image/*" />
+        </div>
+
+        <div class="preview-box" id="cvimgPreview">
+          <div class="preview-flex">
+            <img id="cvimgPreviewImg" alt="Your selected photo" />
+            <div class="meta">
+              <div><span class="k">File:</span> <span id="cvimgMetaName"></span></div>
+              <div><span class="k">Size now:</span> <span id="cvimgMetaSize"></span></div>
+              <div><span class="k">Format:</span> <span id="cvimgMetaFormat"></span></div>
+              <div><span class="k">Dimensions:</span> <span id="cvimgMetaDims"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <span class="field-label">Convert to</span>
+        <div class="chips" role="group" aria-label="Target format">
+          <button class="chip" data-cvimg-format="jpg" aria-pressed="true">JPG — for most forms</button>
+          <button class="chip" data-cvimg-format="png" aria-pressed="false">PNG — keeps transparency</button>
+        </div>
+        <p class="hint">JPG is smaller and accepted by almost every form. PNG can keep a transparent background, but the file is larger.</p>
+
+        <button class="btn primary" id="cvimgGo" disabled>Convert Format</button>
+        <p class="status" id="cvimgStatus" role="status"></p>
+
+        <div class="result" id="cvimgResult">
+          <h3>Your converted photo is ready</h3>
+          <div class="preview-flex" style="margin-bottom:14px">
+            <img id="cvimgResultImg" alt="Converted photo" style="max-width:180px;max-height:220px;border-radius:10px;border:1px solid var(--line);background:#fff" />
+          </div>
+          <div class="size-compare">
+            <div class="size-card"><div class="k">Before</div><div class="v" id="cvimgBeforeSize">—</div></div>
+            <div class="size-card after"><div class="k">After</div><div class="v" id="cvimgAfterSize">—</div></div>
+          </div>
+          <p class="saved-note" id="cvimgNote"></p>
+          <span class="field-label">File name</span>
+          <input type="text" id="cvimgDocName" value="converted" autocomplete="off" />
+          <div class="actions">
+            <button class="btn ghost" id="cvimgDownload">Download</button>
+            <button class="btn share" id="cvimgShare">Share — WhatsApp / Email</button>
+          </div>
+          <p class="status" id="cvimgShareStatus" role="status"></p>
+        </div>
+      </section>
+
+      <!-- ============ PANEL: ROTATE PDF / PHOTO ============ -->
+      <section class="panel hidden" id="panel-rotate" role="tabpanel" aria-labelledby="tab-rotate">
+        <h2>Rotate PDF / Photo</h2>
+        <p class="sub">Straighten a scanned document or a photo that came out sideways. Works on PDF pages and on JPG/PNG photos.</p>
+
+        <span class="field-label" style="margin-top:0">1. What are you rotating?</span>
+        <div class="chips" role="group" aria-label="File type">
+          <button class="chip" data-rotate-type="pdf" aria-pressed="true">PDF file</button>
+          <button class="chip" data-rotate-type="img" aria-pressed="false">Photo (JPG / PNG)</button>
+        </div>
+
+        <div class="drop" id="rotDrop" role="button" tabindex="0">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+          <span class="big" id="rotDropBig">Tap to choose a PDF</span>
+          <span class="small" id="rotDropSmall">PDF files only</span>
+          <input type="file" id="rotInput" accept="application/pdf,.pdf" />
+        </div>
+        <p class="status" id="rotStatus" role="status"></p>
+
+        <div class="preview-box" id="rotPreview">
+          <div class="preview-flex">
+            <img id="rotPreviewImg" alt="Your file" />
+            <div class="meta">
+              <div><span class="k">File:</span> <span id="rotMetaName"></span></div>
+              <div><span class="k">Size:</span> <span id="rotMetaSize"></span></div>
+              <div id="rotMetaPagesRow"><span class="k">Pages:</span> <span id="rotMetaPages"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <span class="field-label">2. Rotate by</span>
+        <div class="chips" role="group" aria-label="Rotation angle">
+          <button class="chip" data-rot-angle="90" aria-pressed="true">90° right</button>
+          <button class="chip" data-rot-angle="180" aria-pressed="false">180°</button>
+          <button class="chip" data-rot-angle="270" aria-pressed="false">90° left</button>
+        </div>
+        <p class="hint">All pages of a PDF are rotated together. Photos keep their full quality.</p>
+
+        <button class="btn primary" id="rotGo" disabled>Rotate</button>
+        <p class="status" id="rotGoStatus" role="status"></p>
+
+        <div class="result" id="rotResult">
+          <h3>Your rotated file is ready</h3>
+          <div class="preview-flex" style="margin-bottom:14px">
+            <img id="rotResultImg" alt="Rotated result" style="max-width:180px;max-height:220px;border-radius:10px;border:1px solid var(--line);background:#fff" />
+          </div>
+          <div class="size-compare">
+            <div class="size-card"><div class="k">Before</div><div class="v" id="rotBeforeSize">—</div></div>
+            <div class="size-card after"><div class="k">After</div><div class="v" id="rotAfterSize">—</div></div>
+          </div>
+          <span class="field-label">File name</span>
+          <input type="text" id="rotDocName" value="rotated" autocomplete="off" />
+          <div class="actions">
+            <button class="btn ghost" id="rotDownload">Download</button>
+            <button class="btn share" id="rotShare">Share — WhatsApp / Email</button>
+          </div>
+          <p class="status" id="rotShareStatus" role="status"></p>
+        </div>
+      </section>
+
+      <!-- ============ PANEL: ID CARD MERGE ============ -->
+      <section class="panel hidden" id="panel-idmerge" role="tabpanel" aria-labelledby="tab-idmerge">
+        <h2>ID Card Merge</h2>
+        <p class="sub">Put the front and back of an Aadhaar, PAN or any ID card on one A4 page — the layout KYC forms expect.</p>
+
+        <span class="field-label" style="margin-top:0">1. Front side</span>
+        <div class="drop" id="idmFrontDrop" role="button" tabindex="0">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+          <span class="big">Tap to choose the front photo</span>
+          <span class="small">JPG, PNG or HEIC</span>
+          <input type="file" id="idmFrontInput" accept="image/*" />
+        </div>
+        <div class="preview-box" id="idmFrontPreview">
+          <div class="preview-flex">
+            <img id="idmFrontImg" alt="Front side" />
+            <div class="meta">
+              <div><span class="k">File:</span> <span id="idmFrontName"></span></div>
+              <div><span class="k">Size:</span> <span id="idmFrontSize"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <span class="field-label">2. Back side</span>
+        <div class="drop" id="idmBackDrop" role="button" tabindex="0">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+          <span class="big">Tap to choose the back photo</span>
+          <span class="small">JPG, PNG or HEIC</span>
+          <input type="file" id="idmBackInput" accept="image/*" />
+        </div>
+        <div class="preview-box" id="idmBackPreview">
+          <div class="preview-flex">
+            <img id="idmBackImg" alt="Back side" />
+            <div class="meta">
+              <div><span class="k">File:</span> <span id="idmBackName"></span></div>
+              <div><span class="k">Size:</span> <span id="idmBackSize"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <span class="field-label">3. Layout</span>
+        <div class="chips" role="group" aria-label="Layout">
+          <button class="chip" data-idm-layout="stack" aria-pressed="true">Front on top, back below</button>
+          <button class="chip" data-idm-layout="side" aria-pressed="false">Side by side</button>
+        </div>
+        <p class="hint">Both photos are scaled to fit one A4 page with a small margin. The PDF is ready to upload.</p>
+
+        <button class="btn primary" id="idmGo" disabled>Make ID PDF</button>
+        <p class="status" id="idmStatus" role="status"></p>
+
+        <div class="result" id="idmResult">
+          <h3>Your ID PDF is ready</h3>
+          <div class="size-compare">
+            <div class="size-card"><div class="k">Pages</div><div class="v">1 A4</div></div>
+            <div class="size-card after"><div class="k">PDF size</div><div class="v" id="idmPdfSize">—</div></div>
+          </div>
+          <span class="field-label">File name</span>
+          <input type="text" id="idmDocName" value="id-card" autocomplete="off" />
+          <div class="actions">
+            <button class="btn ghost" id="idmDownload">Download</button>
+            <button class="btn share" id="idmShare">Share — WhatsApp / Email</button>
+          </div>
+          <p class="status" id="idmShareStatus" role="status"></p>
+        </div>
+      </section>
+
+      <!-- ============ PANEL: SPLIT PDF ============ -->
+      <section class="panel hidden" id="panel-pdfsplit" role="tabpanel" aria-labelledby="tab-pdfsplit">
+        <h2>Split PDF</h2>
+        <p class="sub">Take the pages you need out of a PDF — or split every page into its own file.</p>
+
+        <div class="drop" id="splitDrop" role="button" tabindex="0">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+          <span class="big">Tap to choose a PDF</span>
+          <span class="small" id="splitMeta">PDF files only</span>
+          <input type="file" id="splitInput" accept="application/pdf,.pdf" />
+        </div>
+        <p class="status" id="splitStatus" role="status"></p>
+
+        <div class="result show" id="splitInfo" style="display:none">
+          <div class="size-compare">
+            <div class="size-card"><div class="k">File</div><div class="v" id="splitFileName" style="font-size:15px">—</div></div>
+            <div class="size-card after"><div class="k">Pages</div><div class="v" id="splitPageCount">—</div></div>
+          </div>
+        </div>
+
+        <span class="field-label">Mode</span>
+        <div class="chips" role="group" aria-label="Split mode">
+          <button class="chip" data-split-mode="range" aria-pressed="true">Pick pages</button>
+          <button class="chip" data-split-mode="all" aria-pressed="false">Every page separately</button>
+        </div>
+
+        <div id="splitRangeBox">
+          <span class="field-label">Pages to keep</span>
+          <input type="text" id="splitRange" placeholder="e.g. 1-3, 5, 8-10" autocomplete="off" />
+          <p class="hint">Use commas for separate pages and a dash for a range. Example: <b>1-3, 5, 8-10</b> keeps pages 1, 2, 3, 5, 8, 9, 10.</p>
+        </div>
+
+        <button class="btn primary" id="splitGo" disabled>Split PDF</button>
+        <p class="status" id="splitGoStatus" role="status"></p>
+
+        <div class="result" id="splitResult">
+          <h3 id="splitResultTitle">Your new PDF is ready</h3>
+          <div class="size-compare">
+            <div class="size-card"><div class="k">Output</div><div class="v" id="splitOutCount">—</div></div>
+            <div class="size-card after"><div class="k">Total size</div><div class="v" id="splitOutSize">—</div></div>
+          </div>
+          <ul class="file-list show" id="splitList"></ul>
+          <div class="actions" style="margin-top:14px">
+            <button class="btn ghost" id="splitDownloadAll">Download all as ZIP</button>
+          </div>
+          <p class="status" id="splitZipStatus" role="status"></p>
+        </div>
+      </section>
+
+      <!-- ============ PANEL: PASSPORT PHOTO SHEET ============ -->
+      <section class="panel hidden" id="panel-passportsheet" role="tabpanel" aria-labelledby="tab-passportsheet">
+        <h2>Passport Photo Sheet</h2>
+        <p class="sub">Put several copies of your passport photo on one 4×6 inch sheet — print it at any photo shop and cut them out.</p>
+
+        <div class="drop" id="psDrop" role="button" tabindex="0">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+          <span class="big">Tap to choose your passport photo</span>
+          <span class="small">JPG, PNG or HEIC — a clean face photo works best</span>
+          <input type="file" id="psInput" accept="image/*" />
+        </div>
+
+        <div class="preview-box" id="psPreview">
+          <div class="preview-flex">
+            <img id="psPreviewImg" alt="Your passport photo" />
+            <div class="meta">
+              <div><span class="k">File:</span> <span id="psMetaName"></span></div>
+              <div><span class="k">Size:</span> <span id="psMetaSize"></span></div>
+              <div><span class="k">Dimensions:</span> <span id="psMetaDims"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <span class="field-label">Sheet layout</span>
+        <div class="chips" role="group" aria-label="Sheet layout">
+          <button class="chip" data-ps-layout="6" aria-pressed="true">6 photos (3 × 2)</button>
+          <button class="chip" data-ps-layout="8" aria-pressed="false">8 photos (4 × 2)</button>
+        </div>
+        <p class="hint">Each photo is the Indian passport size, 35 × 45 mm. The sheet is 4 × 6 inches (152 × 102 mm). Print it at "Actual size" or "100%" — not "Fit to page".</p>
+
+        <button class="btn primary" id="psGo" disabled>Make Sheet</button>
+        <p class="status" id="psStatus" role="status"></p>
+
+        <div class="result" id="psResult">
+          <h3>Your print sheet is ready</h3>
+          <div class="preview-flex" style="margin-bottom:14px">
+            <img id="psResultImg" alt="Photo sheet preview" style="max-width:260px;max-height:320px;border-radius:10px;border:1px solid var(--line);background:#fff" />
+          </div>
+          <div class="size-compare">
+            <div class="size-card"><div class="k">Photos</div><div class="v" id="psCount">—</div></div>
+            <div class="size-card after"><div class="k">File size</div><div class="v" id="psFileSize">—</div></div>
+          </div>
+          <ul class="checklist" id="psChecklist"></ul>
+          <span class="field-label">File name</span>
+          <input type="text" id="psDocName" value="passport-sheet" autocomplete="off" />
+          <div class="actions">
+            <button class="btn ghost" id="psDownloadJpg">Download JPG</button>
+            <button class="btn share" id="psDownloadPdf">Download PDF</button>
+          </div>
+          <p class="status" id="psShareStatus" role="status"></p>
+        </div>
+      </section>
+
+      <div id="pwaInstallBox" style="display:none; margin-top:20px; text-align:center">
+        <button class="btn primary" id="pwaInstallBtn" style="max-width:320px">Install as App</button>
+        <p class="hint" style="margin-top:8px">Add Formwala to your home screen — works offline too.</p>
+      </div>
+
       <footer class="note">Everything runs inside your browser. Your photos and PDFs are never uploaded anywhere.<br /><a href="/about.html">About</a> &nbsp;·&nbsp; <a href="/photo-resize-guide.html">Photo Resize Guide</a> &nbsp;·&nbsp; <a href="/privacy.html">Privacy Policy</a><br />Made by Preet Gupta</footer>
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" integrity="sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk" crossorigin="anonymous"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" integrity="sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI" crossorigin="anonymous"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" integrity="sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" integrity="sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG" crossorigin="anonymous"></script>
     <script>
       "use strict";
       if (window.pdfjsLib) {
@@ -964,7 +1384,7 @@
       function openToolTab(name) {
         tabs.forEach(function (t) { t.setAttribute("aria-selected", t.dataset.tab === name ? "true" : "false"); });
         if (name !== "scan") stopScanCamera();
-        ["photo", "topdf", "compress", "merge", "crop", "protect", "datestamp", "checker", "scan"].forEach(function (n) {
+        ["photo", "topdf", "compress", "merge", "crop", "protect", "datestamp", "checker", "scan", "pdf2jpg", "compressimg", "convertimg", "rotate", "idmerge", "pdfsplit", "passportsheet"].forEach(function (n) {
           $("panel-" + n).classList.toggle("hidden", n !== name);
         });
         /* Tab dabate hi uska panel saamne aa jaye — jaise option dabate hi upload box aata hai. */
@@ -1118,7 +1538,7 @@
         }).catch(function () { setStatus($("photoStatus"), isHeicFile(f) ? "This HEIC photo could not be converted. Please choose a JPG photo." : "Could not read that photo. Try another one.", true); });
       });
 
-      function setImgSrc(el, blob) { var old = el.getAttribute("src"); if (old && old.indexOf("blob:") === 0) URL.revokeObjectURL(old); el.src = URL.createObjectURL(blob); }
+      function setImgSrc(el, blob) { var old = el.getAttribute("src"); if (old && old.indexOf("blob:") === 0) URL.revokeObjectURL(old); if (!blob) { el.removeAttribute("src"); return; } el.src = URL.createObjectURL(blob); }
       function presetRange() {
         if (currentPreset.id === "custom") {
           var min = parseInt($("customMin").value, 10); if (isNaN(min) || min < 0) min = 0;
@@ -2281,6 +2701,917 @@
       });
       $("scanDownload").addEventListener("click", function () { if (scanBlob) downloadBlob(scanBlob, scanFileName()); });
       $("scanShare").addEventListener("click", function () { if (scanBlob) shareBlob(scanBlob, scanFileName(), $("scanShareStatus")); });
+
+      /* ================================================================
+         10) PDF TO JPG — turn every PDF page into a JPG image
+      ================================================================ */
+      var pdf2jpgFile = null, pdf2jpgPages = [], pdf2jpgQuality = "medium";
+      var PDF2JPG_SCALES = { low: 1.0, medium: 1.5, high: 2.0 };
+      var PDF2JPG_QUALITY = { low: 0.65, medium: 0.82, high: 0.92 };
+
+      document.querySelectorAll("[data-pdf2jpg-quality]").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          pdf2jpgQuality = chip.dataset.pdf2jpgQuality;
+          document.querySelectorAll("[data-pdf2jpg-quality]").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+          chip.setAttribute("aria-pressed", "true");
+        });
+      });
+
+      wireDrop($("pdf2jpgDrop"), $("pdf2jpgInput"));
+      $("pdf2jpgInput").addEventListener("change", function () {
+        var f = this.files && this.files[0];
+        if (!f) return;
+        if (!isPdfFile(f)) { setStatus($("pdf2jpgStatus"), "Choose a PDF file only — this is not a PDF.", true); this.value = ""; return; }
+        pdf2jpgFile = f;
+        $("pdf2jpgMeta").textContent = f.name + " · " + fmtBytes(f.size);
+        $("pdf2jpgGo").disabled = false;
+        $("pdf2jpgResult").classList.remove("show");
+        pdf2jpgPages = [];
+        setStatus($("pdf2jpgStatus"), "");
+      });
+
+      $("pdf2jpgGo").addEventListener("click", function () {
+        if (!pdf2jpgFile) return;
+        if (!window.pdfjsLib || !window.JSZip) { setStatus($("pdf2jpgStatus"), "PDF libraries are still loading. Check your connection and try again.", true); return; }
+        var btn = $("pdf2jpgGo"); btn.disabled = true;
+        pdf2jpgPages = [];
+        (async function () {
+          try {
+            var buf = await pdf2jpgFile.arrayBuffer();
+            var pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+            var scale = PDF2JPG_SCALES[pdf2jpgQuality];
+            var q = PDF2JPG_QUALITY[pdf2jpgQuality];
+            var baseName = (pdf2jpgFile.name || "document").replace(/\.[^.]+$/, "");
+            for (var p = 1; p <= pdf.numPages; p++) {
+              setStatus($("pdf2jpgStatus"), "Working on page " + p + " of " + pdf.numPages + "…" + (pdf.numPages > 30 ? " This is a big PDF, it will take some time." : ""));
+              var page = await pdf.getPage(p);
+              var viewport = page.getViewport({ scale: scale });
+              var canvas = document.createElement("canvas");
+              canvas.width = Math.round(viewport.width);
+              canvas.height = Math.round(viewport.height);
+              var ctx = canvas.getContext("2d");
+              ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+              await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+              var blob = await new Promise(function (res) { canvas.toBlob(res, "image/jpeg", q); });
+              if (!blob) throw new Error("Could not make an image for page " + p);
+              var fname = baseName + "-page-" + (p < 10 ? "0" + p : p) + ".jpg";
+              pdf2jpgPages.push({ blob: blob, name: fname, w: canvas.width, h: canvas.height });
+            }
+            renderPdf2jpgList();
+            var total = pdf2jpgPages.reduce(function (s, x) { return s + x.blob.size; }, 0);
+            $("pdf2jpgCount").textContent = pdf2jpgPages.length + (pdf2jpgPages.length === 1 ? " page" : " pages");
+            $("pdf2jpgSize").textContent = fmtBytes(total);
+            $("pdf2jpgResult").classList.add("show");
+            setStatus($("pdf2jpgStatus"), "");
+            $("pdf2jpgResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
+          } catch (e) {
+            setStatus($("pdf2jpgStatus"), "Could not convert this PDF. It may be password-protected or damaged.", true);
+          } finally { btn.disabled = false; }
+        })();
+      });
+
+      function renderPdf2jpgList() {
+        var list = $("pdf2jpgList");
+        list.querySelectorAll("img").forEach(function (oldImg) {
+          if (oldImg.src && oldImg.src.indexOf("blob:") === 0) URL.revokeObjectURL(oldImg.src);
+        });
+        list.innerHTML = "";
+        pdf2jpgPages.forEach(function (pg, idx) {
+          var li = document.createElement("li");
+          var img = document.createElement("img");
+          img.src = URL.createObjectURL(pg.blob); img.alt = "";
+          var name = document.createElement("span");
+          name.className = "fname"; name.textContent = pg.name;
+          var size = document.createElement("span");
+          size.className = "fsize"; size.textContent = fmtBytes(pg.blob.size);
+          var dl = document.createElement("button");
+          dl.className = "cropbtn"; dl.textContent = "Download"; dl.setAttribute("aria-label", "Download " + pg.name);
+          dl.addEventListener("click", function () { downloadBlob(pg.blob, pg.name); });
+          li.appendChild(img); li.appendChild(name); li.appendChild(size); li.appendChild(dl);
+          list.appendChild(li);
+        });
+      }
+
+      $("pdf2jpgDownloadAll").addEventListener("click", function () {
+        if (!pdf2jpgPages.length) return;
+        if (!window.JSZip) { setStatus($("pdf2jpgZipStatus"), "ZIP library is still loading. Check your connection and try again.", true); return; }
+        var btn = $("pdf2jpgDownloadAll"); btn.disabled = true;
+        setStatus($("pdf2jpgZipStatus"), "Making ZIP…");
+        var zip = new JSZip();
+        pdf2jpgPages.forEach(function (pg) { zip.file(pg.name, pg.blob); });
+        zip.generateAsync({ type: "blob" }).then(function (blob) {
+          var baseName = (pdf2jpgFile.name || "document").replace(/\.[^.]+$/, "");
+          downloadBlob(blob, baseName + "-jpg.zip");
+          setStatus($("pdf2jpgZipStatus"), "ZIP downloaded.");
+        }).catch(function () {
+          setStatus($("pdf2jpgZipStatus"), "Could not make the ZIP. Download images one by one instead.", true);
+        }).finally(function () { btn.disabled = false; });
+      });
+
+      /* ================================================================
+         11) COMPRESS IMAGE — shrink a JPG/PNG photo to a smaller size
+      ================================================================ */
+      var cimgFile = null, cimgImg = null, cimgBlob = null, cimgName = "compressed.jpg";
+      var cimgLevel = "balanced";
+      var CIMG_SETTINGS = {
+        light:    { maxSide: 2000, quality: 0.88 },
+        balanced: { maxSide: 1600, quality: 0.78 },
+        small:    { maxSide: 1200, quality: 0.62 }
+      };
+
+      document.querySelectorAll("[data-cimg-level]").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          cimgLevel = chip.dataset.cimgLevel;
+          document.querySelectorAll("[data-cimg-level]").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+          chip.setAttribute("aria-pressed", "true");
+          $("cimgResult").classList.remove("show"); cimgBlob = null;
+        });
+      });
+
+      wireDrop($("cimgDrop"), $("cimgInput"));
+      $("cimgInput").addEventListener("change", function () {
+        var f = this.files && this.files[0];
+        if (!f) return;
+        if (!isImageFile(f)) { setStatus($("cimgStatus"), "That is not an image file. Please choose a JPG, PNG or HEIC photo.", true); return; }
+        cimgFile = f;
+        var oldPrev = $("cimgPreviewImg").getAttribute("src");
+        if (oldPrev && oldPrev.indexOf("blob:") === 0) URL.revokeObjectURL(oldPrev);
+        if (isHeicFile(f)) setStatus($("cimgStatus"), "Converting HEIC photo…");
+        loadUsableImage(f).then(function (loaded) {
+          var img = loaded.img, url = loaded.url;
+          cimgImg = img;
+          $("cimgPreviewImg").src = url;
+          $("cimgMetaName").textContent = f.name;
+          $("cimgMetaSize").textContent = fmtBytes(f.size);
+          $("cimgMetaDims").textContent = img.naturalWidth + " × " + img.naturalHeight + " px";
+          $("cimgPreview").classList.add("show");
+          $("cimgGo").disabled = false;
+          $("cimgResult").classList.remove("show"); cimgBlob = null;
+          setStatus($("cimgStatus"), "");
+        }).catch(function () { setStatus($("cimgStatus"), isHeicFile(f) ? "This HEIC photo could not be converted. Please choose a JPG photo." : "Could not read that photo. Try another one.", true); });
+      });
+
+      $("cimgGo").addEventListener("click", function () {
+        if (!cimgImg || !cimgFile) return;
+        var btn = $("cimgGo"); btn.disabled = true;
+        setStatus($("cimgStatus"), "Compressing…");
+        var cfg = CIMG_SETTINGS[cimgLevel];
+        (async function () {
+          try {
+            var sw = cimgImg.naturalWidth, sh = cimgImg.naturalHeight;
+            var r = Math.min(1, cfg.maxSide / Math.max(sw, sh));
+            var w = Math.max(1, Math.round(sw * r)), h = Math.max(1, Math.round(sh * r));
+            var canvas = document.createElement("canvas");
+            canvas.width = w; canvas.height = h;
+            var ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(cimgImg, 0, 0, w, h);
+            var blob = await canvasBlob(canvas, cfg.quality);
+            if (!blob) throw new Error("Could not compress this photo. Try again.");
+            cimgBlob = blob;
+            var base = (cimgFile.name || "photo").replace(/\.[^.]+$/, "");
+            cimgName = base + "-compressed.jpg";
+            $("cimgDocName").value = cimgName.replace(/\.jpg$/i, "");
+            setImgSrc($("cimgResultImg"), blob);
+            $("cimgBeforeSize").textContent = fmtBytes(cimgFile.size);
+            $("cimgAfterSize").textContent = fmtBytes(blob.size);
+            var savedPct = Math.max(0, Math.round((1 - blob.size / cimgFile.size) * 100));
+            $("cimgSaved").textContent = blob.size < cimgFile.size
+              ? "Saved " + savedPct + "% — " + fmtBytes(cimgFile.size - blob.size) + " smaller."
+              : "This photo was already small, so the compressed copy is about the same size.";
+            $("cimgResult").classList.add("show");
+            setStatus($("cimgStatus"), "");
+            $("cimgResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
+          } catch (e) {
+            setStatus($("cimgStatus"), e.message || "Something went wrong with this photo.", true);
+          } finally { btn.disabled = false; }
+        })();
+      });
+
+      $("cimgDownload").addEventListener("click", function () { if (cimgBlob) downloadBlob(cimgBlob, renamedFile("cimgDocName", cimgName)); });
+      $("cimgShare").addEventListener("click", function () { if (cimgBlob) shareBlob(cimgBlob, renamedFile("cimgDocName", cimgName), $("cimgShareStatus")); });
+
+      /* ================================================================
+         12) CONVERT FORMAT — PNG to JPG or JPG to PNG
+      ================================================================ */
+      var cvimgFile = null, cvimgImg = null, cvimgBlob = null, cvimgName = "converted.jpg";
+      var cvimgFormat = "jpg";
+
+      document.querySelectorAll("[data-cvimg-format]").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          cvimgFormat = chip.dataset.cvimgFormat;
+          document.querySelectorAll("[data-cvimg-format]").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+          chip.setAttribute("aria-pressed", "true");
+          $("cvimgResult").classList.remove("show"); cvimgBlob = null;
+        });
+      });
+
+      function cvimgFormatName(f) {
+        if (f.type === "image/jpeg") return "JPG";
+        if (f.type === "image/png") return "PNG";
+        if (f.type === "image/webp") return "WEBP";
+        if (f.type === "image/gif") return "GIF";
+        if (f.type === "image/bmp") return "BMP";
+        if (f.type === "image/heic" || f.type === "image/heif") return "HEIC";
+        var m = /\.([a-z0-9]+)$/i.exec(f.name || "");
+        var ext = m ? m[1].toUpperCase() : "Unknown";
+        if (ext === "HEIC" || ext === "HEIF") return "HEIC";
+        return ext;
+      }
+
+      wireDrop($("cvimgDrop"), $("cvimgInput"));
+      $("cvimgInput").addEventListener("change", function () {
+        var f = this.files && this.files[0];
+        if (!f) return;
+        if (!isImageFile(f)) { setStatus($("cvimgStatus"), "That is not an image file. Please choose a JPG, PNG or HEIC photo.", true); return; }
+        cvimgFile = f;
+        var oldPrev = $("cvimgPreviewImg").getAttribute("src");
+        if (oldPrev && oldPrev.indexOf("blob:") === 0) URL.revokeObjectURL(oldPrev);
+        if (isHeicFile(f)) setStatus($("cvimgStatus"), "Converting HEIC photo…");
+        loadUsableImage(f).then(function (loaded) {
+          var img = loaded.img, url = loaded.url;
+          cvimgImg = img;
+          $("cvimgPreviewImg").src = url;
+          $("cvimgMetaName").textContent = f.name;
+          $("cvimgMetaSize").textContent = fmtBytes(f.size);
+          $("cvimgMetaFormat").textContent = cvimgFormatName(f);
+          $("cvimgMetaDims").textContent = img.naturalWidth + " × " + img.naturalHeight + " px";
+          $("cvimgPreview").classList.add("show");
+          $("cvimgGo").disabled = false;
+          $("cvimgResult").classList.remove("show"); cvimgBlob = null;
+          setStatus($("cvimgStatus"), "");
+        }).catch(function () { setStatus($("cvimgStatus"), isHeicFile(f) ? "This HEIC photo could not be converted. Please choose a JPG photo." : "Could not read that photo. Try another one.", true); });
+      });
+
+      $("cvimgGo").addEventListener("click", function () {
+        if (!cvimgImg || !cvimgFile) return;
+        var btn = $("cvimgGo"); btn.disabled = true;
+        setStatus($("cvimgStatus"), "Converting…");
+        var targetMime = cvimgFormat === "png" ? "image/png" : "image/jpeg";
+        (async function () {
+          try {
+            var canvas = document.createElement("canvas");
+            canvas.width = cvimgImg.naturalWidth;
+            canvas.height = cvimgImg.naturalHeight;
+            var ctx = canvas.getContext("2d");
+            /* PNG keeps transparency; JPG needs a white background. */
+            if (targetMime === "image/jpeg") {
+              ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+            }
+            ctx.drawImage(cvimgImg, 0, 0);
+            var blob = await new Promise(function (res) { canvas.toBlob(res, targetMime, targetMime === "image/jpeg" ? 0.9 : undefined); });
+            if (!blob) throw new Error("Could not convert this photo. Try again.");
+            cvimgBlob = blob;
+            var ext = cvimgFormat === "png" ? ".png" : ".jpg";
+            var base = (cvimgFile.name || "photo").replace(/\.[^.]+$/, "");
+            cvimgName = base + "-converted" + ext;
+            $("cvimgDocName").value = cvimgName.replace(/\.[^.]+$/, "");
+            setImgSrc($("cvimgResultImg"), blob);
+            $("cvimgBeforeSize").textContent = fmtBytes(cvimgFile.size);
+            $("cvimgAfterSize").textContent = fmtBytes(blob.size);
+            $("cvimgNote").textContent = "Converted to " + (cvimgFormat === "png" ? "PNG" : "JPG") + ". " +
+              (cvimgFormat === "png"
+                ? "PNG keeps transparency but is usually bigger."
+                : "JPG is smaller and accepted by most forms.");
+            $("cvimgResult").classList.add("show");
+            setStatus($("cvimgStatus"), "");
+            $("cvimgResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
+          } catch (e) {
+            setStatus($("cvimgStatus"), e.message || "Something went wrong with this photo.", true);
+          } finally { btn.disabled = false; }
+        })();
+      });
+
+      $("cvimgDownload").addEventListener("click", function () { if (cvimgBlob) downloadBlob(cvimgBlob, renamedFile("cvimgDocName", cvimgName)); });
+      $("cvimgShare").addEventListener("click", function () { if (cvimgBlob) shareBlob(cvimgBlob, renamedFile("cvimgDocName", cvimgName), $("cvimgShareStatus")); });
+
+      /* ================================================================
+         13) ROTATE PDF / PHOTO — rotate all PDF pages or a single photo
+      ================================================================ */
+      var rotType = "pdf";
+      var rotFile = null, rotBlob = null, rotName = "rotated.pdf";
+      var rotAngle = 90;
+      var rotPdfDoc = null, rotImg = null;
+
+      document.querySelectorAll("[data-rotate-type]").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          rotType = chip.dataset.rotateType;
+          document.querySelectorAll("[data-rotate-type]").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+          chip.setAttribute("aria-pressed", "true");
+          var isPdf = rotType === "pdf";
+          $("rotDropBig").textContent = isPdf ? "Tap to choose a PDF" : "Tap to choose a photo";
+          $("rotDropSmall").textContent = isPdf ? "PDF files only" : "JPG, PNG or HEIC from your gallery";
+          $("rotInput").accept = isPdf ? "application/pdf,.pdf" : "image/*";
+          rotFile = null; rotBlob = null; rotPdfDoc = null; rotImg = null;
+          $("rotPreview").classList.remove("show");
+          $("rotResult").classList.remove("show");
+          $("rotGo").disabled = true;
+          $("rotMetaPagesRow").style.display = isPdf ? "" : "none";
+          setStatus($("rotStatus"), "");
+          setStatus($("rotGoStatus"), "");
+        });
+      });
+      $("rotMetaPagesRow").style.display = "";
+
+      document.querySelectorAll("[data-rot-angle]").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          rotAngle = parseInt(chip.dataset.rotAngle, 10);
+          document.querySelectorAll("[data-rot-angle]").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+          chip.setAttribute("aria-pressed", "true");
+          $("rotResult").classList.remove("show"); rotBlob = null;
+        });
+      });
+
+      wireDrop($("rotDrop"), $("rotInput"));
+      $("rotInput").addEventListener("change", function () {
+        var f = this.files && this.files[0];
+        if (!f) return;
+        var isPdf = rotType === "pdf";
+        if (isPdf && !isPdfFile(f)) { setStatus($("rotStatus"), "Choose a PDF file only — this is not a PDF.", true); this.value = ""; return; }
+        if (!isPdf && !isImageFile(f)) { setStatus($("rotStatus"), "That is not an image file. Please choose a JPG, PNG or HEIC photo.", true); this.value = ""; return; }
+        rotFile = f;
+        rotBlob = null;
+        $("rotResult").classList.remove("show");
+        $("rotMetaName").textContent = f.name;
+        $("rotMetaSize").textContent = fmtBytes(f.size);
+
+        if (isPdf) {
+          if (!window.pdfjsLib) { setStatus($("rotStatus"), "PDF library is still loading. Try again in a moment.", true); return; }
+          setStatus($("rotStatus"), "Reading PDF…");
+          (async function () {
+            try {
+              var buf = await f.arrayBuffer();
+              rotPdfDoc = await pdfjsLib.getDocument({ data: buf }).promise;
+              var page = await rotPdfDoc.getPage(1);
+              var vp = page.getViewport({ scale: 1 });
+              var scale = Math.min(1, 240 / Math.max(vp.width, vp.height));
+              var view = page.getViewport({ scale: scale });
+              var canvas = document.createElement("canvas");
+              canvas.width = Math.round(view.width); canvas.height = Math.round(view.height);
+              var ctx = canvas.getContext("2d");
+              ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+              await page.render({ canvasContext: ctx, viewport: view }).promise;
+              var old = $("rotPreviewImg").getAttribute("src");
+              if (old && old.indexOf("blob:") === 0) URL.revokeObjectURL(old);
+              $("rotPreviewImg").src = canvas.toDataURL("image/jpeg", 0.85);
+              $("rotMetaPages").textContent = rotPdfDoc.numPages + (rotPdfDoc.numPages === 1 ? " page" : " pages");
+              $("rotMetaPagesRow").style.display = "";
+              $("rotPreview").classList.add("show");
+              $("rotGo").disabled = false;
+              setStatus($("rotStatus"), "");
+            } catch (e) {
+              rotPdfDoc = null;
+              setStatus($("rotStatus"), "Could not open this PDF. It may be password-protected or damaged.", true);
+            }
+          })();
+        } else {
+          if (isHeicFile(f)) setStatus($("rotStatus"), "Converting HEIC photo…");
+          loadUsableImage(f).then(function (loaded) {
+            rotImg = loaded.img;
+            var old = $("rotPreviewImg").getAttribute("src");
+            if (old && old.indexOf("blob:") === 0) URL.revokeObjectURL(old);
+            $("rotPreviewImg").src = loaded.url;
+            $("rotPreview").classList.add("show");
+            $("rotGo").disabled = false;
+            setStatus($("rotStatus"), "");
+          }).catch(function () {
+            rotImg = null;
+            setStatus($("rotStatus"), isHeicFile(f) ? "This HEIC photo could not be converted. Please choose a JPG photo." : "Could not read that photo. Try another one.", true);
+          });
+        }
+      });
+
+      $("rotGo").addEventListener("click", function () {
+        if (!rotFile) return;
+        var btn = $("rotGo"); btn.disabled = true;
+        setStatus($("rotGoStatus"), "Rotating…");
+        var base = (rotFile.name || "file").replace(/\.[^.]+$/, "");
+
+        if (rotType === "pdf") {
+          if (!rotPdfDoc || !window.jspdf) { setStatus($("rotGoStatus"), "PDF library is not ready. Try again.", true); btn.disabled = false; return; }
+          (async function () {
+            try {
+              var jsPDF = window.jspdf.jsPDF;
+              var doc = null;
+              for (var p = 1; p <= rotPdfDoc.numPages; p++) {
+                setStatus($("rotGoStatus"), "Rotating page " + p + " of " + rotPdfDoc.numPages + "…" + (rotPdfDoc.numPages > 40 ? " This is a big PDF, it will take some time." : ""));
+                var page = await rotPdfDoc.getPage(p);
+                var vp = page.getViewport({ scale: 2 });
+                var canvas = document.createElement("canvas");
+                canvas.width = Math.round(vp.width);
+                canvas.height = Math.round(vp.height);
+                var ctx = canvas.getContext("2d");
+                ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+                await page.render({ canvasContext: ctx, viewport: vp }).promise;
+                var srcW = canvas.width, srcH = canvas.height;
+                var isSide = rotAngle === 90 || rotAngle === 270;
+                var out = document.createElement("canvas");
+                out.width = isSide ? srcH : srcW;
+                out.height = isSide ? srcW : srcH;
+                var octx = out.getContext("2d");
+                octx.fillStyle = "#ffffff"; octx.fillRect(0, 0, out.width, out.height);
+                octx.translate(out.width / 2, out.height / 2);
+                octx.rotate(rotAngle * Math.PI / 180);
+                octx.drawImage(canvas, -srcW / 2, -srcH / 2);
+                var dataUrl = out.toDataURL("image/jpeg", 0.85);
+                var orient = out.width >= out.height ? "landscape" : "portrait";
+                var wmm = 210, hmm = 210 * out.height / out.width;
+                if (orient === "landscape") { hmm = 210; wmm = 210 * out.width / out.height; }
+                if (!doc) doc = new jsPDF({ unit: "mm", format: [wmm, hmm], orientation: orient });
+                else doc.addPage([wmm, hmm], orient);
+                doc.addImage(dataUrl, "JPEG", 0, 0, wmm, hmm);
+              }
+              rotBlob = doc.output("blob");
+              rotName = base + "-rotated.pdf";
+              $("rotDocName").value = base + "-rotated";
+              var oldImg = $("rotResultImg").getAttribute("src");
+              if (oldImg && oldImg.indexOf("blob:") === 0) URL.revokeObjectURL(oldImg);
+              $("rotResultImg").style.display = "none";
+              $("rotBeforeSize").textContent = fmtBytes(rotFile.size);
+              $("rotAfterSize").textContent = fmtBytes(rotBlob.size);
+              $("rotResult").classList.add("show");
+              setStatus($("rotGoStatus"), "");
+              $("rotResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
+            } catch (e) {
+              setStatus($("rotGoStatus"), "Could not rotate this PDF. It may be password-protected or damaged.", true);
+            } finally { btn.disabled = false; }
+          })();
+        } else {
+          if (!rotImg) { setStatus($("rotGoStatus"), "Choose a photo first.", true); btn.disabled = false; return; }
+          (async function () {
+            try {
+              var sw = rotImg.naturalWidth, sh = rotImg.naturalHeight;
+              var isSide = rotAngle === 90 || rotAngle === 270;
+              var canvas = document.createElement("canvas");
+              canvas.width = isSide ? sh : sw;
+              canvas.height = isSide ? sw : sh;
+              var ctx = canvas.getContext("2d");
+              ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+              ctx.translate(canvas.width / 2, canvas.height / 2);
+              ctx.rotate(rotAngle * Math.PI / 180);
+              ctx.drawImage(rotImg, -sw / 2, -sh / 2);
+              var blob = await canvasBlob(canvas, 0.92);
+              if (!blob) throw new Error("Could not rotate this photo. Try again.");
+              rotBlob = blob;
+              rotName = base + "-rotated.jpg";
+              $("rotDocName").value = base + "-rotated";
+              setImgSrc($("rotResultImg"), blob);
+              $("rotResultImg").style.display = "";
+              $("rotBeforeSize").textContent = fmtBytes(rotFile.size);
+              $("rotAfterSize").textContent = fmtBytes(blob.size);
+              $("rotResult").classList.add("show");
+              setStatus($("rotGoStatus"), "");
+              $("rotResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
+            } catch (e) {
+              setStatus($("rotGoStatus"), e.message || "Something went wrong rotating this photo.", true);
+            } finally { btn.disabled = false; }
+          })();
+        }
+      });
+
+      $("rotDownload").addEventListener("click", function () { if (rotBlob) downloadBlob(rotBlob, renamedFile("rotDocName", rotName)); });
+      $("rotShare").addEventListener("click", function () { if (rotBlob) shareBlob(rotBlob, renamedFile("rotDocName", rotName), $("rotShareStatus")); });
+
+      /* ================================================================
+         14) ID CARD MERGE — front + back of an ID on one A4 PDF
+      ================================================================ */
+      var idmFrontFile = null, idmFrontImg = null;
+      var idmBackFile = null, idmBackImg = null;
+      var idmLayout = "stack";
+      var idmBlob = null;
+
+      document.querySelectorAll("[data-idm-layout]").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          idmLayout = chip.dataset.idmLayout;
+          document.querySelectorAll("[data-idm-layout]").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+          chip.setAttribute("aria-pressed", "true");
+          $("idmResult").classList.remove("show"); idmBlob = null;
+        });
+      });
+
+      function idmWireSide(dropId, inputId, previewId, imgId, nameId, sizeId, setFile, setImg) {
+        wireDrop($(dropId), $(inputId));
+        $(inputId).addEventListener("change", function () {
+          var f = this.files && this.files[0];
+          if (!f) return;
+          if (!isImageFile(f)) { setStatus($("idmStatus"), "That is not an image file. Please choose a JPG, PNG or HEIC photo.", true); return; }
+          if (isHeicFile(f)) setStatus($("idmStatus"), "Converting HEIC photo…");
+          loadUsableImage(f).then(function (loaded) {
+            setFile(f);
+            setImg(loaded.img);
+            var old = $(imgId).getAttribute("src");
+            if (old && old.indexOf("blob:") === 0) URL.revokeObjectURL(old);
+            $(imgId).src = loaded.url;
+            $(nameId).textContent = f.name;
+            $(sizeId).textContent = fmtBytes(f.size);
+            $(previewId).classList.add("show");
+            $("idmResult").classList.remove("show"); idmBlob = null;
+            setStatus($("idmStatus"), "");
+            $("idmGo").disabled = !(idmFrontImg && idmBackImg);
+          }).catch(function () {
+            setStatus($("idmStatus"), isHeicFile(f) ? "This HEIC photo could not be converted. Please choose a JPG photo." : "Could not read that photo. Try another one.", true);
+          });
+        });
+      }
+      idmWireSide("idmFrontDrop", "idmFrontInput", "idmFrontPreview", "idmFrontImg", "idmFrontName", "idmFrontSize",
+        function (f) { idmFrontFile = f; }, function (img) { idmFrontImg = img; });
+      idmWireSide("idmBackDrop", "idmBackInput", "idmBackPreview", "idmBackImg", "idmBackName", "idmBackSize",
+        function (f) { idmBackFile = f; }, function (img) { idmBackImg = img; });
+
+      $("idmGo").addEventListener("click", function () {
+        if (!idmFrontImg || !idmBackImg) return;
+        if (!window.jspdf) { setStatus($("idmStatus"), "PDF library is still loading. Check your connection and try again.", true); return; }
+        var btn = $("idmGo"); btn.disabled = true;
+        setStatus($("idmStatus"), "Making your ID PDF…");
+        (async function () {
+          try {
+            var jsPDF = window.jspdf.jsPDF;
+            var doc = new jsPDF({ unit: "mm", format: "a4", orientation: "portrait" });
+            var pw = doc.internal.pageSize.getWidth(), ph = doc.internal.pageSize.getHeight();
+            var margin = 12, gap = 10;
+            var availW = pw - margin * 2, availH = ph - margin * 2;
+
+            function drawCard(img, x, y, w, h) {
+              var sw = img.naturalWidth, sh = img.naturalHeight;
+              var ratio = Math.min(w / sw, h / sh);
+              var dw = sw * ratio, dh = sh * ratio;
+              var dx = x + (w - dw) / 2, dy = y + (h - dh) / 2;
+              var c = document.createElement("canvas");
+              c.width = Math.round(dw * 4); c.height = Math.round(dh * 4);
+              var ctx = c.getContext("2d");
+              ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, c.width, c.height);
+              ctx.drawImage(img, 0, 0, c.width, c.height);
+              doc.addImage(c.toDataURL("image/jpeg", 0.9), "JPEG", dx, dy, dw, dh);
+            }
+
+            if (idmLayout === "stack") {
+              var cellH = (availH - gap) / 2;
+              drawCard(idmFrontImg, margin, margin, availW, cellH);
+              drawCard(idmBackImg, margin, margin + cellH + gap, availW, cellH);
+            } else {
+              var cellW = (availW - gap) / 2;
+              drawCard(idmFrontImg, margin, margin, cellW, availH);
+              drawCard(idmBackImg, margin + cellW + gap, margin, cellW, availH);
+            }
+
+            idmBlob = doc.output("blob");
+            $("idmPdfSize").textContent = fmtBytes(idmBlob.size);
+            $("idmResult").classList.add("show");
+            setStatus($("idmStatus"), "");
+            $("idmResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
+          } catch (e) {
+            setStatus($("idmStatus"), "Something went wrong making the ID PDF. Try again.", true);
+          } finally { btn.disabled = false; }
+        })();
+      });
+
+      $("idmDownload").addEventListener("click", function () { if (idmBlob) downloadBlob(idmBlob, renamedFile("idmDocName", "id-card.pdf")); });
+      $("idmShare").addEventListener("click", function () { if (idmBlob) shareBlob(idmBlob, renamedFile("idmDocName", "id-card.pdf"), $("idmShareStatus")); });
+
+      /* ================================================================
+         15) SPLIT PDF — keep only selected pages, or split every page
+      ================================================================ */
+      var splitFile = null, splitPdfBytes = null, splitNumPages = 0;
+      var splitMode = "range";
+      var splitOutputs = [];
+
+      document.querySelectorAll("[data-split-mode]").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          splitMode = chip.dataset.splitMode;
+          document.querySelectorAll("[data-split-mode]").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+          chip.setAttribute("aria-pressed", "true");
+          $("splitRangeBox").style.display = splitMode === "range" ? "" : "none";
+          $("splitResult").classList.remove("show");
+          splitOutputs = [];
+          setStatus($("splitGoStatus"), "");
+        });
+      });
+
+      function parsePageRange(text, maxPage) {
+        /* "1-3, 5, 8-10" -> [0,1,2,4,7,8,9] (0-based, unique, sorted) */
+        var out = [], seen = {};
+        var parts = (text || "").split(",");
+        for (var i = 0; i < parts.length; i++) {
+          var t = parts[i].trim();
+          if (!t) continue;
+          var m = /^(\d+)\s*-\s*(\d+)$/.exec(t);
+          if (m) {
+            var a = parseInt(m[1], 10), b = parseInt(m[2], 10);
+            if (isNaN(a) || isNaN(b)) continue;
+            if (a > b) { var tmp = a; a = b; b = tmp; }
+            for (var p = a; p <= b; p++) {
+              if (p >= 1 && p <= maxPage && !seen[p]) { seen[p] = 1; out.push(p - 1); }
+            }
+          } else {
+            var n = parseInt(t, 10);
+            if (!isNaN(n) && n >= 1 && n <= maxPage && !seen[n]) { seen[n] = 1; out.push(n - 1); }
+          }
+        }
+        out.sort(function (x, y) { return x - y; });
+        return out;
+      }
+
+      wireDrop($("splitDrop"), $("splitInput"));
+      $("splitInput").addEventListener("change", function () {
+        var f = this.files && this.files[0];
+        if (!f) return;
+        if (!isPdfFile(f)) { setStatus($("splitStatus"), "Choose a PDF file only — this is not a PDF.", true); this.value = ""; return; }
+        if (!window.PDFLib || !window.pdfjsLib) { setStatus($("splitStatus"), "PDF libraries are still loading. Try again in a moment.", true); return; }
+        splitFile = f; splitOutputs = [];
+        $("splitResult").classList.remove("show");
+        $("splitMeta").textContent = f.name + " · " + fmtBytes(f.size);
+        setStatus($("splitStatus"), "Reading PDF…");
+        (async function () {
+          try {
+            var buf = await f.arrayBuffer();
+            splitPdfBytes = new Uint8Array(buf);
+            var pdf = await pdfjsLib.getDocument({ data: splitPdfBytes.slice(0) }).promise;
+            splitNumPages = pdf.numPages;
+            $("splitFileName").textContent = f.name;
+            $("splitPageCount").textContent = splitNumPages + (splitNumPages === 1 ? " page" : " pages");
+            $("splitInfo").style.display = "";
+            $("splitRange").placeholder = "e.g. 1-" + Math.min(3, splitNumPages) + ", " + Math.min(5, splitNumPages) + " (max " + splitNumPages + ")";
+            $("splitGo").disabled = false;
+            setStatus($("splitStatus"), "");
+          } catch (e) {
+            splitPdfBytes = null; splitNumPages = 0;
+            $("splitInfo").style.display = "none";
+            $("splitGo").disabled = true;
+            setStatus($("splitStatus"), "Could not open this PDF. It may be password-protected or damaged.", true);
+          }
+        })();
+      });
+
+      $("splitGo").addEventListener("click", function () {
+        if (!splitPdfBytes || !splitNumPages) return;
+        if (!window.PDFLib) { setStatus($("splitGoStatus"), "PDF library is still loading. Check your connection and try again.", true); return; }
+
+        var job = null;
+        if (splitMode === "range") {
+          var pages = parsePageRange($("splitRange").value, splitNumPages);
+          if (!pages.length) { setStatus($("splitGoStatus"), "Type the pages you want to keep — for example 1-3, 5.", true); return; }
+          job = pages;
+        } else {
+          job = null; /* means split every page */
+        }
+
+        var btn = $("splitGo"); btn.disabled = true;
+        setStatus($("splitGoStatus"), "Splitting…");
+        (async function () {
+          try {
+            var src = await PDFLib.PDFDocument.load(splitPdfBytes);
+            var baseName = (splitFile.name || "document").replace(/\.[^.]+$/, "");
+            splitOutputs = [];
+
+            if (splitMode === "range") {
+              var out = await PDFLib.PDFDocument.create();
+              var copied = await out.copyPages(src, job);
+              copied.forEach(function (pg) { out.addPage(pg); });
+              var bytes = await out.save();
+              splitOutputs.push({ name: baseName + "-pages.pdf", blob: new Blob([bytes], { type: "application/pdf" }) });
+            } else {
+              for (var i = 0; i < src.getPageCount(); i++) {
+                setStatus($("splitGoStatus"), "Making page " + (i + 1) + " of " + src.getPageCount() + "…");
+                var one = await PDFLib.PDFDocument.create();
+                var p = await one.copyPages(src, [i]);
+                one.addPage(p[0]);
+                var b = await one.save();
+                splitOutputs.push({ name: baseName + "-page-" + (i < 9 ? "0" + (i + 1) : (i + 1)) + ".pdf", blob: new Blob([b], { type: "application/pdf" }) });
+              }
+            }
+
+            renderSplitList();
+            var total = splitOutputs.reduce(function (s, x) { return s + x.blob.size; }, 0);
+            $("splitOutCount").textContent = splitOutputs.length + (splitOutputs.length === 1 ? " PDF" : " PDFs");
+            $("splitOutSize").textContent = fmtBytes(total);
+            $("splitResultTitle").textContent = splitMode === "range"
+              ? "Your new PDF is ready"
+              : "Your " + splitOutputs.length + " PDFs are ready";
+            $("splitResult").classList.add("show");
+            setStatus($("splitGoStatus"), "");
+            $("splitResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
+          } catch (e) {
+            setStatus($("splitGoStatus"), "Could not split this PDF. It may be password-protected or damaged.", true);
+          } finally { btn.disabled = false; }
+        })();
+      });
+
+      function renderSplitList() {
+        var list = $("splitList");
+        list.innerHTML = "";
+        splitOutputs.forEach(function (o) {
+          var li = document.createElement("li");
+          var ico = document.createElement("span");
+          ico.className = "pdf-ico"; ico.textContent = "PDF";
+          var name = document.createElement("span");
+          name.className = "fname"; name.textContent = o.name;
+          var size = document.createElement("span");
+          size.className = "fsize"; size.textContent = fmtBytes(o.blob.size);
+          var dl = document.createElement("button");
+          dl.className = "cropbtn"; dl.textContent = "Download"; dl.setAttribute("aria-label", "Download " + o.name);
+          dl.addEventListener("click", function () { downloadBlob(o.blob, o.name); });
+          li.appendChild(ico); li.appendChild(name); li.appendChild(size); li.appendChild(dl);
+          list.appendChild(li);
+        });
+        list.classList.toggle("show", splitOutputs.length > 0);
+      }
+
+      $("splitDownloadAll").addEventListener("click", function () {
+        if (!splitOutputs.length) return;
+        if (!window.JSZip) { setStatus($("splitZipStatus"), "ZIP library is still loading. Check your connection and try again.", true); return; }
+        var btn = $("splitDownloadAll"); btn.disabled = true;
+        setStatus($("splitZipStatus"), "Making ZIP…");
+        var zip = new JSZip();
+        splitOutputs.forEach(function (o) { zip.file(o.name, o.blob); });
+        zip.generateAsync({ type: "blob" }).then(function (blob) {
+          var baseName = (splitFile && splitFile.name ? splitFile.name : "document").replace(/\.[^.]+$/, "");
+          downloadBlob(blob, baseName + "-split.zip");
+          setStatus($("splitZipStatus"), "ZIP downloaded.");
+        }).catch(function () {
+          setStatus($("splitZipStatus"), "Could not make the ZIP. Download files one by one instead.", true);
+        }).finally(function () { btn.disabled = false; });
+      });
+
+      /* ================================================================
+         16) PASSPORT PHOTO SHEET — several copies on a 4×6 inch print
+         Indian passport size only (35 × 45 mm). Layouts are 3 × 2 and
+         4 × 2 on a landscape 6 × 4 inch sheet — a 2 × 3 / 2 × 4 grid
+         is taller than the sheet and the photos would be cut off.
+      ================================================================ */
+      var psFile = null, psImg = null;
+      var psSize = "indian", psLayout = "6";
+      var psJpgBlob = null, psPdfBlob = null;
+
+      var PS_DEFS = {
+        indian: { label: "35 × 45 mm", wmm: 35, hmm: 45 }
+      };
+      var PS_LAYOUTS = {
+        "6": { cols: 3, rows: 2 },
+        "8": { cols: 4, rows: 2 }
+      };
+      var PS_SHEET = { wmm: 152.4, hmm: 101.6 }; /* 6 × 4 inches, landscape */
+      var PS_DPI = 300;
+
+      document.querySelectorAll("[data-ps-layout]").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          psLayout = chip.dataset.psLayout;
+          document.querySelectorAll("[data-ps-layout]").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+          chip.setAttribute("aria-pressed", "true");
+          $("psResult").classList.remove("show"); psJpgBlob = null; psPdfBlob = null;
+        });
+      });
+
+      wireDrop($("psDrop"), $("psInput"));
+      $("psInput").addEventListener("change", function () {
+        var f = this.files && this.files[0];
+        if (!f) return;
+        if (!isImageFile(f)) { setStatus($("psStatus"), "That is not an image file. Please choose a JPG, PNG or HEIC photo.", true); return; }
+        psFile = f;
+        var oldPrev = $("psPreviewImg").getAttribute("src");
+        if (oldPrev && oldPrev.indexOf("blob:") === 0) URL.revokeObjectURL(oldPrev);
+        if (isHeicFile(f)) setStatus($("psStatus"), "Converting HEIC photo…");
+        loadUsableImage(f).then(function (loaded) {
+          psImg = loaded.img;
+          $("psPreviewImg").src = loaded.url;
+          $("psMetaName").textContent = f.name;
+          $("psMetaSize").textContent = fmtBytes(f.size);
+          $("psMetaDims").textContent = loaded.img.naturalWidth + " × " + loaded.img.naturalHeight + " px";
+          $("psPreview").classList.add("show");
+          $("psGo").disabled = false;
+          $("psResult").classList.remove("show"); psJpgBlob = null; psPdfBlob = null;
+          setStatus($("psStatus"), "");
+        }).catch(function () {
+          psImg = null;
+          setStatus($("psStatus"), isHeicFile(f) ? "This HEIC photo could not be converted. Please choose a JPG photo." : "Could not read that photo. Try another one.", true);
+        });
+      });
+
+      function psMmToPx(mm) { return Math.round(mm / 25.4 * PS_DPI); }
+
+      function buildSheetCanvas() {
+        var def = PS_DEFS[psSize];
+        var layout = PS_LAYOUTS[psLayout];
+        var sheetW = psMmToPx(PS_SHEET.wmm);
+        var sheetH = psMmToPx(PS_SHEET.hmm);
+        var photoW = psMmToPx(def.wmm);
+        var photoH = psMmToPx(def.hmm);
+        var gap = Math.round(psMmToPx(4)); /* 4 mm gap between photos */
+        var gridW = layout.cols * photoW + (layout.cols - 1) * gap;
+        var gridH = layout.rows * photoH + (layout.rows - 1) * gap;
+        var offsetX = Math.round((sheetW - gridW) / 2);
+        var offsetY = Math.round((sheetH - gridH) / 2);
+
+        var canvas = document.createElement("canvas");
+        canvas.width = sheetW; canvas.height = sheetH;
+        var ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, sheetW, sheetH);
+
+        var img = psImg;
+        var iw = img.naturalWidth, ih = img.naturalHeight;
+        var scale = Math.max(photoW / iw, photoH / ih);
+        var sw = photoW / scale, sh = photoH / scale;
+        var sx = (iw - sw) / 2, sy = (ih - sh) / 2;
+
+        for (var r = 0; r < layout.rows; r++) {
+          for (var c = 0; c < layout.cols; c++) {
+            var x = offsetX + c * (photoW + gap);
+            var y = offsetY + r * (photoH + gap);
+            ctx.drawImage(img, sx, sy, sw, sh, x, y, photoW, photoH);
+            ctx.strokeStyle = "#e5e5e5"; ctx.lineWidth = 1;
+            ctx.strokeRect(x + 0.5, y + 0.5, photoW - 1, photoH - 1);
+          }
+        }
+        return { canvas: canvas, count: layout.cols * layout.rows };
+      }
+
+      $("psGo").addEventListener("click", function () {
+        if (!psImg) return;
+        var btn = $("psGo"); btn.disabled = true;
+        setStatus($("psStatus"), "Making your sheet…");
+        (async function () {
+          try {
+            var built = buildSheetCanvas();
+            var canvas = built.canvas;
+            psJpgBlob = await canvasBlob(canvas, 0.92);
+            if (!psJpgBlob) throw new Error("Could not make the sheet. Try again.");
+
+            if (window.jspdf) {
+              var jsPDF = window.jspdf.jsPDF;
+              var doc = new jsPDF({ unit: "mm", format: [PS_SHEET.wmm, PS_SHEET.hmm], orientation: "landscape" });
+              var dataUrl = canvas.toDataURL("image/jpeg", 0.92);
+              doc.addImage(dataUrl, "JPEG", 0, 0, PS_SHEET.wmm, PS_SHEET.hmm);
+              psPdfBlob = doc.output("blob");
+            }
+
+            var oldRes = $("psResultImg").getAttribute("src");
+            if (oldRes && oldRes.indexOf("blob:") === 0) URL.revokeObjectURL(oldRes);
+            $("psResultImg").src = URL.createObjectURL(psJpgBlob);
+            $("psCount").textContent = built.count + " photos";
+            $("psFileSize").textContent = fmtBytes(psJpgBlob.size) + (psPdfBlob ? " (PDF " + fmtBytes(psPdfBlob.size) + ")" : "");
+
+            var list = $("psChecklist");
+            list.innerHTML = "";
+            list.appendChild(checkItem(true, built.count + " copies of a " + PS_DEFS[psSize].label + " photo"));
+            list.appendChild(checkItem(true, "Sheet is 4 × 6 inches at " + PS_DPI + " DPI — print at 100% (actual size), not 'fit to page'"));
+            list.appendChild(checkItem(true, "Thin grey cut lines — trim with scissors after printing"));
+            list.appendChild(checkItem(!!psPdfBlob, psPdfBlob ? "PDF added for print shops that prefer PDF" : "PDF library not ready — JPG download works fine"));
+
+            $("psResult").classList.add("show");
+            setStatus($("psStatus"), "");
+            $("psResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
+          } catch (e) {
+            setStatus($("psStatus"), e.message || "Something went wrong making the sheet.", true);
+          } finally { btn.disabled = false; }
+        })();
+      });
+
+      $("psDownloadJpg").addEventListener("click", function () { if (psJpgBlob) downloadBlob(psJpgBlob, renamedFile("psDocName", "passport-sheet.jpg")); });
+      $("psDownloadPdf").addEventListener("click", function () {
+        if (!psPdfBlob) { setStatus($("psShareStatus"), "PDF is not ready for this sheet — download the JPG instead.", true); return; }
+        downloadBlob(psPdfBlob, renamedFile("psDocName", "passport-sheet.pdf"));
+      });
+
+      /* ================================================================
+         17) PWA INSTALL PROMPT — show "Install as App" when available
+      ================================================================ */
+      var pwaInstallEvent = null;
+      window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        pwaInstallEvent = e;
+        var box = $("pwaInstallBox");
+        if (box) box.style.display = "block";
+      });
+      window.addEventListener("appinstalled", function () {
+        pwaInstallEvent = null;
+        var box = $("pwaInstallBox");
+        if (box) box.style.display = "none";
+      });
+      (function () {
+        var btn = $("pwaInstallBtn");
+        if (!btn) return;
+        btn.addEventListener("click", function () {
+          if (!pwaInstallEvent) return;
+          pwaInstallEvent.prompt();
+          pwaInstallEvent.userChoice.then(function (choice) {
+            if (choice && choice.outcome === "accepted") {
+              var box = $("pwaInstallBox");
+              if (box) box.style.display = "none";
+            }
+            pwaInstallEvent = null;
+          });
+        });
+      })();
+    </script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("/sw.js").then(function (reg) {
+            console.log("Service Worker registered:", reg.scope);
+          }).catch(function (err) {
+            console.warn("Service Worker registration failed:", err);
+          });
+        });
+      }
     </script>
   </body>
 </html>
