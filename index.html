@@ -207,6 +207,14 @@
         appearance: none; border: 1px solid var(--line); background: var(--surface); color: var(--danger);
         border-radius: 9px; width: 40px; height: 40px; cursor: pointer; flex: none; font-size: 17px; line-height: 1;
       }
+      .btn:disabled { opacity: .5; cursor: not-allowed; }
+
+      /* Scan tool */
+      .scan-box { position: relative; border: 1.5px dashed var(--line); border-radius: 14px; overflow: hidden; background: #111; min-height: 220px; display: flex; align-items: center; justify-content: center; }
+      .scan-box video { width: 100%; display: none; }
+      .scan-box.on video { display: block; }
+      .scan-box.on .scan-placeholder { display: none; }
+      .scan-placeholder { color: #bbb; font-size: 14.5px; padding: 20px; text-align: center; }
       .pdf-ico {
         width: 44px; height: 44px; flex: none; border-radius: 7px; background: var(--warn-soft);
         color: var(--warn); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 11px;
@@ -331,6 +339,11 @@
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
           Photo Checker
           <small>Pass or Fail in one line</small>
+        </button>
+        <button class="tab" role="tab" id="tab-scan" aria-selected="false" aria-controls="panel-scan" data-tab="scan">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="M2 12h3"/><path d="M19 12h3"/></svg>
+          Scan Document
+          <small>Camera se scan, PDF banao</small>
         </button>
       </nav>
 
@@ -714,6 +727,42 @@
         </div>
       </section>
 
+      <!-- ============ PANEL: SCAN DOCUMENT ============ -->
+      <section class="panel hidden" id="panel-scan" role="tabpanel" aria-labelledby="tab-scan">
+        <h2>Scan Document</h2>
+        <p class="sub">Camera se document scan karo — ek ya zyada pages, ek PDF. Camera ki photo phone se bahar nahi jati.</p>
+
+        <div class="scan-box" id="scanBox">
+          <video id="scanVideo" playsinline autoplay muted></video>
+          <span class="scan-placeholder">Camera yahan dikhega — "Open Camera" dabao.</span>
+        </div>
+
+        <button class="btn primary" id="scanOpen">Open Camera</button>
+        <div class="actions" style="margin-top:12px">
+          <button class="btn ghost" id="scanCapture" disabled>Capture Page</button>
+          <button class="btn ghost" id="scanClose" disabled>Close Camera</button>
+        </div>
+        <p class="status" id="scanStatus" role="status"></p>
+
+        <ul class="file-list" id="scanList"></ul>
+
+        <button class="btn primary" id="scanGo" disabled>Make PDF</button>
+        <p class="status" id="scanPdfStatus" role="status"></p>
+
+        <div class="result" id="scanResult">
+          <h3>Your scanned PDF is ready</h3>
+          <div class="size-compare">
+            <div class="size-card"><div class="k">Pages</div><div class="v" id="scanCount">—</div></div>
+            <div class="size-card after"><div class="k">PDF size</div><div class="v" id="scanSize">—</div></div>
+          </div>
+          <div class="actions">
+            <button class="btn ghost" id="scanDownload">Download</button>
+            <button class="btn share" id="scanShare">Share — WhatsApp / Email</button>
+          </div>
+          <p class="status" id="scanShareStatus" role="status"></p>
+        </div>
+      </section>
+
       <footer class="note">Everything runs inside your browser. Your photos and PDFs are never uploaded anywhere.<br /><a href="/about.html">About</a> &nbsp;·&nbsp; <a href="/photo-resize-guide.html">Photo Resize Guide</a></footer>
     </div>
 
@@ -833,7 +882,8 @@
         tab.addEventListener("click", function () {
           tabs.forEach(function (t) { t.setAttribute("aria-selected", "false"); });
           tab.setAttribute("aria-selected", "true");
-          ["photo", "topdf", "compress", "merge", "crop", "protect", "datestamp", "checker"].forEach(function (name) {
+          if (tab.dataset.tab !== "scan") stopScanCamera();
+          ["photo", "topdf", "compress", "merge", "crop", "protect", "datestamp", "checker", "scan"].forEach(function (name) {
             $("panel-" + name).classList.toggle("hidden", name !== tab.dataset.tab);
           });
         });
@@ -1874,6 +1924,130 @@
         img.onerror = function () { setStatus($("checkerStatus"), "Could not read that photo. Try another one.", true); };
         img.src = url;
       });
+
+      /* ================================================================
+         9) SCAN DOCUMENT
+      ================================================================ */
+      var scanStream = null, scanPages = [], scanBlob = null;
+
+      function stopScanCamera() {
+        if (scanStream) { scanStream.getTracks().forEach(function (t) { t.stop(); }); scanStream = null; }
+        var v = $("scanVideo");
+        if (v) v.srcObject = null;
+        var box = $("scanBox");
+        if (box) box.classList.remove("on");
+        var cap = $("scanCapture"), clo = $("scanClose");
+        if (cap) cap.disabled = true;
+        if (clo) clo.disabled = true;
+      }
+      window.addEventListener("pagehide", stopScanCamera);
+
+      function renderScanList() {
+        var list = $("scanList");
+        list.innerHTML = "";
+        scanPages.forEach(function (p, idx) {
+          var li = document.createElement("li");
+          var img = document.createElement("img");
+          img.src = p.dataUrl; img.alt = "";
+          var name = document.createElement("span");
+          name.className = "fname"; name.textContent = "Page " + (idx + 1);
+          var size = document.createElement("span");
+          size.className = "fsize"; size.textContent = p.w + " × " + p.h + " px";
+          var rm = document.createElement("button");
+          rm.className = "rm"; rm.textContent = "×"; rm.setAttribute("aria-label", "Remove page " + (idx + 1));
+          rm.addEventListener("click", function () {
+            scanPages.splice(idx, 1);
+            renderScanList();
+            $("scanGo").disabled = scanPages.length === 0;
+            if (scanPages.length === 0) $("scanResult").classList.remove("show");
+          });
+          li.appendChild(img); li.appendChild(name); li.appendChild(size); li.appendChild(rm);
+          list.appendChild(li);
+        });
+        list.classList.toggle("show", scanPages.length > 0);
+      }
+
+      $("scanOpen").addEventListener("click", function () {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          setStatus($("scanStatus"), "Is browser me camera nahi khul sakta. Photo to PDF tool se photo daal kar PDF banao.", true);
+          return;
+        }
+        setStatus($("scanStatus"), "Camera khul raha hai…");
+        var rear = navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
+        var anyCam = function () { return navigator.mediaDevices.getUserMedia({ video: true, audio: false }); };
+        rear.catch(function (err) {
+          if (err && (err.name === "OverconstrainedError" || err.name === "NotFoundError")) return anyCam();
+          throw err;
+        }).then(function (stream) {
+          scanStream = stream;
+          var v = $("scanVideo");
+          v.srcObject = stream;
+          $("scanBox").classList.add("on");
+          $("scanCapture").disabled = false;
+          $("scanClose").disabled = false;
+          setStatus($("scanStatus"), "Camera chal raha hai — document ko frame me rakho aur Capture Page dabao.");
+        }).catch(function (err) {
+          var msg = "Camera nahi khula.";
+          if (err && err.name === "NotAllowedError") msg = "Camera ki permission nahi mili — browser settings me camera allow karo aur dobara try karo.";
+          else if (err && (err.name === "NotFoundError" || err.name === "OverconstrainedError")) msg = "Is device me camera nahi mila — Photo to PDF tool se photo daal kar PDF banao.";
+          setStatus($("scanStatus"), msg, true);
+        });
+      });
+
+      $("scanCapture").addEventListener("click", function () {
+        var v = $("scanVideo");
+        if (!scanStream || !v.videoWidth) { setStatus($("scanStatus"), "Camera abhi taiyar nahi hai — ek second ruk kar dobara dabao.", true); return; }
+        var canvas = document.createElement("canvas");
+        var maxSide = 1600, r = Math.min(1, maxSide / Math.max(v.videoWidth, v.videoHeight));
+        canvas.width = Math.round(v.videoWidth * r);
+        canvas.height = Math.round(v.videoHeight * r);
+        var ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(v, 0, 0, canvas.width, canvas.height);
+        scanPages.push({ dataUrl: canvas.toDataURL("image/jpeg", 0.85), w: canvas.width, h: canvas.height });
+        renderScanList();
+        $("scanGo").disabled = false;
+        setStatus($("scanStatus"), "Page " + scanPages.length + " capture ho gaya. Aur pages ke liye dobara Capture dabao.");
+      });
+
+      $("scanClose").addEventListener("click", function () {
+        stopScanCamera();
+        setStatus($("scanStatus"), "Camera band ho gaya.");
+      });
+
+      $("scanGo").addEventListener("click", function () {
+        if (!window.jspdf) { setStatus($("scanPdfStatus"), "PDF library is still loading. Check your connection and try again.", true); return; }
+        var btn = $("scanGo"); btn.disabled = true;
+        setStatus($("scanPdfStatus"), "Making your PDF…");
+        (async function () {
+          try {
+            var jsPDF = window.jspdf.jsPDF;
+            var doc = null;
+            for (var i = 0; i < scanPages.length; i++) {
+              var p = scanPages[i];
+              await new Promise(function (res, rej) { var im = new Image(); im.onload = function () { res(im); }; im.onerror = rej; im.src = p.dataUrl; });
+              var orient = p.w >= p.h ? "landscape" : "portrait";
+              if (!doc) doc = new jsPDF({ unit: "mm", format: "a4", orientation: orient });
+              else doc.addPage("a4", orient);
+              var pw = doc.internal.pageSize.getWidth(), ph = doc.internal.pageSize.getHeight();
+              var margin = 10, availW = pw - margin * 2, availH = ph - margin * 2;
+              var ratio = Math.min(availW / p.w, availH / p.h);
+              var wmm = p.w * ratio, hmm = p.h * ratio;
+              doc.addImage(p.dataUrl, "JPEG", (pw - wmm) / 2, (ph - hmm) / 2, wmm, hmm);
+            }
+            scanBlob = doc.output("blob");
+            $("scanCount").textContent = scanPages.length + (scanPages.length === 1 ? " page" : " pages");
+            $("scanSize").textContent = fmtBytes(scanBlob.size);
+            $("scanResult").classList.add("show");
+            setStatus($("scanPdfStatus"), "");
+            $("scanResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
+          } catch (e) {
+            setStatus($("scanPdfStatus"), "Something went wrong making the PDF. Try again.", true);
+          } finally { btn.disabled = scanPages.length === 0; }
+        })();
+      });
+      $("scanDownload").addEventListener("click", function () { if (scanBlob) downloadBlob(scanBlob, "scanned.pdf"); });
+      $("scanShare").addEventListener("click", function () { if (scanBlob) shareBlob(scanBlob, "scanned.pdf", $("scanShareStatus")); });
     </script>
   </body>
 </html>
