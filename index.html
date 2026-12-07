@@ -207,6 +207,10 @@
         appearance: none; border: 1px solid var(--line); background: var(--surface); color: var(--danger);
         border-radius: 9px; width: 40px; height: 40px; cursor: pointer; flex: none; font-size: 17px; line-height: 1;
       }
+      .file-list .cropbtn {
+        appearance: none; border: 1px solid var(--line); background: var(--surface); color: var(--text);
+        border-radius: 9px; height: 40px; padding: 0 12px; cursor: pointer; flex: none; font-size: 14px; font-weight: 600;
+      }
       .btn:disabled { opacity: .5; cursor: not-allowed; }
 
       /* Scan tool */
@@ -426,6 +430,7 @@
           <input type="file" id="topdfInput" accept="image/*" multiple />
         </div>
         <ul class="file-list" id="topdfList"></ul>
+        <p class="sub">Tap Crop on a photo to crop it before making the PDF.</p>
 
         <span class="field-label">Page size</span>
         <div class="chips" role="group" aria-label="Page size">
@@ -931,18 +936,24 @@
       }
 
       /* ---------- tabs ---------- */
+      /* When a Photo to PDF photo is sent to the Crop tool, this remembers
+         where to send the cropped photo back to. */
+      var cropReturnTo = null;
+      function openToolTab(name) {
+        tabs.forEach(function (t) { t.setAttribute("aria-selected", t.dataset.tab === name ? "true" : "false"); });
+        if (name !== "scan") stopScanCamera();
+        ["photo", "topdf", "compress", "merge", "crop", "protect", "datestamp", "checker", "scan"].forEach(function (n) {
+          $("panel-" + n).classList.toggle("hidden", n !== name);
+        });
+        /* Tab dabate hi uska panel saamne aa jaye — jaise option dabate hi upload box aata hai. */
+        var panel = $("panel-" + name);
+        if (panel && panel.scrollIntoView) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
       var tabs = document.querySelectorAll(".tab");
       tabs.forEach(function (tab) {
         tab.addEventListener("click", function () {
-          tabs.forEach(function (t) { t.setAttribute("aria-selected", "false"); });
-          tab.setAttribute("aria-selected", "true");
-          if (tab.dataset.tab !== "scan") stopScanCamera();
-          ["photo", "topdf", "compress", "merge", "crop", "protect", "datestamp", "checker", "scan"].forEach(function (name) {
-            $("panel-" + name).classList.toggle("hidden", name !== tab.dataset.tab);
-          });
-          /* Tab dabate hi uska panel saamne aa jaye — jaise option dabate hi upload box aata hai. */
-          var panel = $("panel-" + tab.dataset.tab);
-          if (panel && panel.scrollIntoView) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+          if (tab.dataset.tab !== "crop" && cropReturnTo) { cropReturnTo = null; $("cropGo").textContent = "Crop Photo"; }
+          openToolTab(tab.dataset.tab);
         });
       });
 
@@ -1281,15 +1292,28 @@
           name.className = "fname"; name.textContent = f.name;
           var size = document.createElement("span");
           size.className = "fsize"; size.textContent = fmtBytes(f.size);
+          var cr = document.createElement("button");
+          cr.className = "cropbtn"; cr.textContent = "Crop"; cr.setAttribute("aria-label", "Crop " + f.name);
+          cr.addEventListener("click", function () { startTopdfCrop(idx); });
           var rm = document.createElement("button");
           rm.className = "rm"; rm.textContent = "×"; rm.setAttribute("aria-label", "Remove " + f.name);
           rm.addEventListener("click", function () { topdfFiles.splice(idx, 1); renderTopdfList(); });
-          li.appendChild(img); li.appendChild(name); li.appendChild(size); li.appendChild(rm);
+          li.appendChild(img); li.appendChild(name); li.appendChild(size); li.appendChild(cr); li.appendChild(rm);
           list.appendChild(li);
         });
         list.classList.toggle("show", topdfFiles.length > 0);
         $("topdfGo").disabled = topdfFiles.length === 0;
         $("topdfResult").classList.remove("show"); topdfBlob = null;
+      }
+      /* Send one Photo to PDF photo to the Crop tool; after cropping it
+         comes back here in place of the original photo. */
+      function startTopdfCrop(idx) {
+        var f = topdfFiles[idx];
+        if (!f) return;
+        cropReturnTo = { index: idx, name: f.name };
+        $("cropGo").textContent = "Crop & Back to PDF";
+        loadCropFile(f);
+        openToolTab("crop");
       }
       function loadImage(file) { return loadUsableImage(file); }
       $("topdfGo").addEventListener("click", function () {
@@ -1519,10 +1543,7 @@
         });
       });
       wireDrop($("cropDrop"), $("cropInput"));
-      $("cropInput").addEventListener("change", function () {
-        var f = this.files && this.files[0];
-        if (!f) return;
-        if (!isImageFile(f)) { setStatus($("cropStatus"), "That is not an image file. Please choose a JPG, PNG or HEIC photo.", true); return; }
+      function loadCropFile(f) {
         cropFile = f;
         if (isHeicFile(f)) setStatus($("cropStatus"), "Converting HEIC photo…");
         loadUsableImage(f).then(function (loaded) {
@@ -1537,6 +1558,13 @@
           setStatus($("cropStatus"), "");
           $("cropResult").classList.remove("show"); cropBlob = null;
         }).catch(function () { setStatus($("cropStatus"), isHeicFile(f) ? "This HEIC photo could not be converted. Please choose a JPG photo." : "Could not read that photo. Try another one.", true); });
+      }
+      $("cropInput").addEventListener("change", function () {
+        var f = this.files && this.files[0];
+        if (!f) return;
+        if (!isImageFile(f)) { setStatus($("cropStatus"), "That is not an image file. Please choose a JPG, PNG or HEIC photo.", true); return; }
+        cropReturnTo = null; $("cropGo").textContent = "Crop Photo";
+        loadCropFile(f);
       });
       (function () {
         var box = $("cropBox"), handle = $("cropHandle"), stage = $("cropStage");
@@ -1607,6 +1635,15 @@
             if (!cropBlob) throw new Error("Could not crop this photo. Try again.");
             var base = (cropFile.name || "photo").replace(/\.[^.]+$/, "");
             cropName = base + "-cropped.jpg";
+            if (cropReturnTo) {
+              var ret = cropReturnTo; cropReturnTo = null;
+              topdfFiles[ret.index] = new File([cropBlob], ret.name, { type: "image/jpeg" });
+              $("cropGo").textContent = "Crop Photo";
+              renderTopdfList();
+              openToolTab("topdf");
+              setStatus($("topdfStatus"), "Photo cropped.");
+              return;
+            }
             setImgSrc($("cropResultImg"), cropBlob);
             $("cropDims").textContent = canvas.width + " × " + canvas.height + " px";
             $("cropSize").textContent = fmtBytes(cropBlob.size);
