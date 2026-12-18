@@ -14,9 +14,9 @@
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="/icon-192.png" />
     <title>Formwala.in — Free Photo & PDF Tools | Photo Resize, Photo to PDF, Compress PDF</title>
-    <meta name="description" content="Free photo and PDF tools for Indian form filling — resize photo for SSC, Railway, Banking, UPSC and Passport forms, photo to PDF, compress PDF, merge PDF, crop photo, add date on photo. No sign-up, no watermark, files never leave your phone." />
+    <meta name="description" content="Free photo and PDF tools for Indian form filling — resize photo and signature for SSC, Railway, Banking, UPSC and Passport forms, photo to PDF, compress PDF, merge PDF, crop photo, add date on photo. No sign-up, no watermark, files never leave your phone." />
     <meta property="og:title" content="Formwala.in — Free Photo & PDF Tools" />
-    <meta property="og:description" content="Resize photo for SSC, Railway, Banking, UPSC, Passport forms. Photo to PDF, compress PDF, merge PDF, crop photo, date on photo — free, no sign-up, no watermark." />
+    <meta property="og:description" content="Resize photo and signature for SSC, Railway, Banking, UPSC, Passport forms. Photo to PDF, compress PDF, merge PDF, crop photo, date on photo — free, no sign-up, no watermark." />
     <meta property="og:type" content="website" />
     <link rel="canonical" href="https://formwala.in/" />
     <meta property="og:url" content="https://formwala.in/" />
@@ -690,7 +690,7 @@
       <!-- ============ PANEL: DATE ON PHOTO ============ -->
       <section class="panel hidden" id="panel-datestamp" role="tabpanel" aria-labelledby="tab-datestamp">
         <h2>Date on Photo</h2>
-        <p class="sub">Put the date on your photo — SSC and many other forms ask for a photo with the date printed on it. The preview below updates as you type, so you see exactly what you will get.</p>
+        <p class="sub">Put the date on your photo — many forms ask for a photo with the date printed on it. The preview below updates as you type, so you see exactly what you will get.</p>
 
         <span class="field-label" style="margin-top:0">1. Choose your photo</span>
         <div class="drop" id="dsDrop" role="button" tabindex="0">
@@ -1420,8 +1420,8 @@
          1) RESIZE PHOTO
       ================================================================ */
       var PRESETS = [
-        { id: "ssc",       name: "SSC",       minKB: 20, maxKB: 50,  w: 413, h: 531, hint: "SSC photo: 20–50 KB, 3.5 × 4.5 cm. Set to the exact size SSC accepts." },
-        { id: "railway",   name: "Railway",   minKB: 20, maxKB: 50,  w: 413, h: 531, hint: "Railway (RRB) photo: 20–50 KB, passport size. Set to the exact size RRB accepts." },
+        { id: "ssc",       name: "SSC Signature", minKB: 10, maxKB: 20, w: 709, h: 236, signature: true, hint: "SSC signature: 10–20 KB, about 6 × 2 cm, JPG. SSC photo is taken live in the form — only the signature is uploaded. Background is cleaned to white automatically." },
+        { id: "railway",   name: "Railway Signature", minKB: 30, maxKB: 49, w: 413, h: 236, signature: true, hint: "Railway (RRB) signature: 30–49 KB, JPG, at least 140 × 60 px. RRB photo is taken live in the form — only the signature is uploaded. Background is cleaned to white automatically." },
         { id: "banking",   name: "Banking",   minKB: 20, maxKB: 50,  w: 200, h: 230, hint: "Bank exam photo (IBPS / SBI): 20–50 KB, 200 × 230 px, 4.5 × 3.5 cm." },
         { id: "upsc",      name: "UPSC",      minKB: 20, maxKB: 300, w: 413, h: 531, hint: "UPSC photo: 20–300 KB, JPG. Sized inside the accepted range." },
         { id: "passport",  name: "Passport",  minKB: 10, maxKB: 200, w: 600, h: 600, hint: "Passport photo: 2 × 2 inch, square, on white. Sized inside the usual accepted range." },
