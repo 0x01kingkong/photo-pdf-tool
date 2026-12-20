@@ -1,5 +1,5 @@
 /* Formwala.in Service Worker — offline support + app-like caching */
-var CACHE_NAME = "formwala-v7";
+var CACHE_NAME = "formwala-v8";
 var PRECACHE_URLS = [
   "/",
   "/index.html",
@@ -11,6 +11,7 @@ var PRECACHE_URLS = [
   "/upsc-photo-size.html",
   "/passport-photo-size.html",
   "/neet-photo-size.html",
+  "/jee-main-photo-size.html",
   "/privacy.html",
   "/manifest.json",
   "/icon-192.png",
