@@ -1,5 +1,5 @@
 /* Formwala.in Service Worker — offline support + app-like caching */
-var CACHE_NAME = "formwala-v10";
+var CACHE_NAME = "formwala-v11";
 var PRECACHE_URLS = [
   "/",
   "/index.html",
@@ -16,6 +16,12 @@ var PRECACHE_URLS = [
   "/agniveer-photo-size.html",
   "/privacy.html",
   "/manifest.json",
+  /* CDN libraries bhi precache — pehli baar offline khule toh bhi PDF tools chalein */
+  "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js",
+  "https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js",
+  "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",
+  "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js",
+  "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js",
   "/icon-192.png",
   "/icon-512.png",
   "/icon-maskable-512.png"
@@ -24,10 +30,10 @@ var PRECACHE_URLS = [
 self.addEventListener("install", function (event) {
   event.waitUntil(
     caches.open(CACHE_NAME).then(function (cache) {
-      return cache.addAll(PRECACHE_URLS).catch(function () {
-        /* Agar koi URL 404 ho toh install fail na ho */
-        return Promise.resolve();
-      });
+      /* Ek-ek karke cache karo — ek URL fail ho toh baaki na rukein */
+      return Promise.all(PRECACHE_URLS.map(function (u) {
+        return cache.add(u).catch(function () { return Promise.resolve(); });
+      }));
     }).then(function () { return self.skipWaiting(); })
   );
 });
@@ -63,8 +69,26 @@ self.addEventListener("fetch", function (event) {
     return;
   }
 
-  /* Apni site — cache first, phir network */
+  /* Apni site ke HTML pages — network first, taaki nayi site turant mile;
+     offline ho toh cache se chale. Baaki files (icon, manifest) cache first. */
   if (url.origin === location.origin) {
+    var isPage = req.mode === "navigate" || /\.html$/.test(url.pathname) || url.pathname === "/";
+    if (isPage) {
+      event.respondWith(
+        fetch(req).then(function (res) {
+          if (res && res.status === 200) {
+            var copy = res.clone();
+            caches.open(CACHE_NAME).then(function (cache) { cache.put(req, copy); });
+          }
+          return res;
+        }).catch(function () {
+          return caches.match(req).then(function (cached) {
+            return cached || caches.match("/");
+          });
+        })
+      );
+      return;
+    }
     event.respondWith(
       caches.match(req).then(function (cached) {
         if (cached) return cached;
@@ -75,7 +99,6 @@ self.addEventListener("fetch", function (event) {
           }
           return res;
         }).catch(function () {
-          /* Offline + not cached — homepage fallback */
           return caches.match("/");
         });
       })

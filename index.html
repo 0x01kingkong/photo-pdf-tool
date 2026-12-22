@@ -20,6 +20,9 @@
     <meta property="og:type" content="website" />
     <link rel="canonical" href="https://formwala.in/" />
     <meta property="og:url" content="https://formwala.in/" />
+    <meta property="og:image" content="https://formwala.in/icon-512.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:image" content="https://formwala.in/icon-512.png" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -664,6 +667,9 @@
             <input type="password" id="protectPw2" autocomplete="new-password" placeholder="Same password again" />
           </div>
         </div>
+        <label class="inline" style="display:flex;align-items:center;gap:8px;margin-top:10px;cursor:pointer">
+          <input type="checkbox" id="protectShowPw" style="width:20px;height:20px;flex:none" /> Show password
+        </label>
         <p class="hint">Write the password down somewhere safe — there is no way to recover it. If you forget it, the PDF stays locked forever. Pages are rebuilt as images while locking, so selectable text becomes a picture; scanned documents look exactly the same.</p>
 
         <button class="btn primary" id="protectGo" disabled>Lock PDF with Password</button>
@@ -802,6 +808,7 @@
           <div class="verdict" id="checkerVerdict"></div>
           <ul class="checklist" id="checkerChecklist"></ul>
           <p class="hint" id="checkerFixHint" style="margin-bottom:0"></p>
+          <button class="btn primary" id="checkerFixBtn" hidden style="display:none">Fix in Resize Photo</button>
         </div>
       </section>
 
@@ -1398,23 +1405,60 @@
       /* When a Photo to PDF photo is sent to the Crop tool, this remembers
          where to send the cropped photo back to. */
       var cropReturnTo = null;
-      function openToolTab(name) {
+      /* Friendly URL hash for each tool, so tools can be bookmarked/shared
+         (e.g. formwala.in/#merge-pdf) and the back button works. */
+      var TOOL_HASH = { photo: "photo", topdf: "photo-to-pdf", compress: "compress-pdf", merge: "merge-pdf", crop: "crop", protect: "pdf-password", datestamp: "date-on-photo", checker: "photo-checker", scan: "scan", pdf2jpg: "pdf-to-jpg", compressimg: "compress-image", convertimg: "convert", rotate: "rotate", idmerge: "id-merge", pdfsplit: "split-pdf", passportsheet: "passport-sheet" };
+      var HASH_TOOL = {};
+      Object.keys(TOOL_HASH).forEach(function (k) { HASH_TOOL[TOOL_HASH[k]] = k; HASH_TOOL[k] = k; });
+      function toolFromHash() {
+        var h = (window.location.hash || "").replace(/^#/, "").toLowerCase();
+        return HASH_TOOL[h] || null;
+      }
+      function openToolTab(name, push) {
+        if (!TOOL_HASH[name]) name = "photo";
+        /* Crop khola gaya hai seedha (Photo to PDF / Scan se nahi) toh
+           purani photo saaf — dusre ki photo nahi dikhni chahiye. */
+        if (name === "crop" && !cropReturnTo && typeof resetCropTool === "function") resetCropTool();
         tabs.forEach(function (t) { t.setAttribute("aria-selected", t.dataset.tab === name ? "true" : "false"); });
         if (name !== "scan") stopScanCamera();
         ["photo", "topdf", "compress", "merge", "crop", "protect", "datestamp", "checker", "scan", "pdf2jpg", "compressimg", "convertimg", "rotate", "idmerge", "pdfsplit", "passportsheet"].forEach(function (n) {
           $("panel-" + n).classList.toggle("hidden", n !== name);
         });
+        if (push !== false && window.history && history.pushState) {
+          var hash = "#" + TOOL_HASH[name];
+          if (window.location.hash !== hash) history.pushState(null, "", hash);
+        }
         /* Tab dabate hi uska panel saamne aa jaye — jaise option dabate hi upload box aata hai. */
         var panel = $("panel-" + name);
         if (panel && panel.scrollIntoView) panel.scrollIntoView({ behavior: "smooth", block: "start" });
       }
       var tabs = document.querySelectorAll(".tab");
+      /* Crop se bahar jaate hi return-flow aur purani photo dono saaf,
+         taaki baad me Crop seedha khule toh stale photo na mile. Aur Crop
+         tab/hash seedha khulna hamesha standalone hai — return-flow sirf
+         Photo to PDF / Scan ke Crop button (programmatic open) se aata hai. */
+      function leaveCropReset() {
+        cropReturnTo = null;
+        if (typeof resetCropTool === "function") resetCropTool();
+      }
       tabs.forEach(function (tab) {
         tab.addEventListener("click", function () {
-          if (tab.dataset.tab !== "crop" && cropReturnTo) { cropReturnTo = null; $("cropGo").textContent = "Crop Photo"; }
+          if (tab.dataset.tab === "crop") leaveCropReset();
+          else if (cropReturnTo || $("panel-crop") && !$("panel-crop").classList.contains("hidden")) leaveCropReset();
           openToolTab(tab.dataset.tab);
         });
       });
+      window.addEventListener("hashchange", function () {
+        var name = toolFromHash() || "photo";
+        leaveCropReset();
+        openToolTab(name, false);
+      });
+      /* Deep link: #merge-pdf jaisa link seedha wahi tool khole. */
+      (function () {
+        var start = toolFromHash();
+        if (start) openToolTab(start, false);
+        else if (window.history && history.replaceState) history.replaceState(null, "", "#photo");
+      })();
 
       /* ================================================================
          1) RESIZE PHOTO
@@ -1422,10 +1466,10 @@
       var PRESETS = [
         { id: "ssc",       name: "SSC Signature", minKB: 10, maxKB: 20, w: 709, h: 236, signature: true, hint: "SSC signature: 10–20 KB, about 6 × 2 cm, JPG. SSC photo is taken live in the form — only the signature is uploaded. Background is cleaned to white automatically." },
         { id: "railway",   name: "Railway Signature", minKB: 30, maxKB: 49, w: 413, h: 236, signature: true, hint: "Railway (RRB) signature: 30–49 KB, JPG, at least 140 × 60 px. RRB photo is taken live in the form — only the signature is uploaded. Background is cleaned to white automatically." },
-        { id: "banking",   name: "Banking",   minKB: 20, maxKB: 50,  w: 200, h: 230, hint: "Bank exam photo (IBPS / SBI): 20–50 KB, 200 × 230 px, 4.5 × 3.5 cm." },
-        { id: "upsc",      name: "UPSC",      minKB: 20, maxKB: 200, w: 413, h: 531, hint: "UPSC photo: 20–200 KB, JPG, plain white background, face covering most of the frame. Do not write name, date or signature on the photo." },
+        { id: "banking",   name: "Banking",   minKB: 20, maxKB: 50,  w: 200, h: 230, dimsExact: true, hint: "Bank exam photo (IBPS / SBI): 20–50 KB, 200 × 230 px, 4.5 × 3.5 cm." },
+        { id: "upsc",      name: "UPSC",      minKB: 20, maxKB: 200, w: 413, h: 531, dimsExact: true, hint: "UPSC photo: 20–200 KB, JPG, plain white background, face covering most of the frame. Do not write name, date or signature on the photo." },
         { id: "upsc-signature", name: "UPSC Signature", minKB: 20, maxKB: 100, w: 450, h: 500, signature: true, hint: "UPSC signature: sign three times, one below the other, in black ink on plain white paper. 20–100 KB, JPG. Background is cleaned to white automatically." },
-        { id: "passport",  name: "Passport",  minKB: 10, maxKB: 250, w: 630, h: 810, hint: "Indian passport photo: 35 × 45 mm (630 × 810 px), JPG up to 250 KB, plain white background. At a Passport Seva Kendra in India your photo is taken at the counter. The 2 × 2 inch square is for OCI/visa, not passport." },
+        { id: "passport",  name: "Passport",  minKB: 10, maxKB: 250, w: 630, h: 810, dimsExact: true, hint: "Indian passport photo: 35 × 45 mm (630 × 810 px), JPG up to 250 KB, plain white background. At a Passport Seva Kendra in India your photo is taken at the counter. The 2 × 2 inch square is for OCI/visa, not passport." },
         { id: "neet",      name: "NEET",      minKB: 10, maxKB: 200, w: 413, h: 531, hint: "NEET UG photo: 10\u2013200 KB, JPG, white background, face about 80% of the photo with both ears visible, no mask. Use a recent photo. NTA does not fix a pixel size \u2014 this preset uses a passport shape." },
         { id: "neet-signature", name: "NEET Signature", minKB: 10, maxKB: 100, w: 350, h: 150, signature: true, hint: "NEET UG signature: 10\u2013100 KB, JPG, clearly legible. Background is cleaned to white automatically \u2014 sign on plain white paper with a dark pen." },
         { id: "jee-main",  name: "JEE Main",  minKB: 10, maxKB: 200, w: 413, h: 531, hint: "JEE Main photo: 10–200 KB, JPG, colour, white background, face about 80% of the photo with both ears visible, no mask. Use a recent photo. NTA does not fix a pixel size — this preset uses a passport shape." },
@@ -1434,9 +1478,9 @@
         { id: "ctet-signature", name: "CTET Signature", minKB: 3, maxKB: 30, w: 413, h: 177, signature: true, hint: "CTET signature: 3–30 KB, JPG, 3.5 × 1.5 cm. Background is cleaned to white automatically — sign on plain white paper with a dark pen." },
         { id: "agniveer",  name: "Agniveer",  minKB: 10, maxKB: 20, w: 276, h: 354, hint: "Indian Army Agniveer photo: 10\u201320 KB, JPG, scanned passport size photo, recent, face clearly visible. The Army does not fix a pixel size \u2014 this preset uses a passport shape. If your form shows a different range under the upload box, use Custom size." },
         { id: "agniveer-signature", name: "Agniveer Signature", minKB: 5, maxKB: 10, w: 350, h: 150, signature: true, hint: "Indian Army Agniveer signature: 5\u201310 KB, JPG, scanned signature in your normal running handwriting. Background is cleaned to white automatically \u2014 sign on plain white paper with a black or blue pen." },
-        { id: "signature", name: "Signature", minKB: 10, maxKB: 20,  w: 140, h: 60, signature: true, hint: "Signature: 10–20 KB, 140 × 60 px. Background is cleaned to white automatically — sign on plain white paper for best results." },
-        { id: "thumb",     name: "Left Thumb Impression", minKB: 20, maxKB: 50, w: 240, h: 240, thumb: true, hint: "IBPS left thumb impression: 20–50 KB, 240 × 240 px (3 × 3 cm), JPG. Background is cleaned to white automatically." },
-        { id: "declaration", name: "Handwritten Declaration", minKB: 50, maxKB: 100, w: 800, h: 400, declaration: true, hint: "IBPS handwritten declaration: 50–100 KB, 800 × 400 px (10 × 5 cm), JPG. Background is cleaned to white automatically — write on plain white paper with black ink." },
+        { id: "signature", name: "Signature", minKB: 10, maxKB: 20,  w: 140, h: 60, dimsExact: true, signature: true, hint: "Signature: 10–20 KB, 140 × 60 px. Background is cleaned to white automatically — sign on plain white paper for best results." },
+        { id: "thumb",     name: "Left Thumb Impression", minKB: 20, maxKB: 50, w: 240, h: 240, dimsExact: true, thumb: true, hint: "IBPS left thumb impression: 20–50 KB, 240 × 240 px (3 × 3 cm), JPG. Background is cleaned to white automatically." },
+        { id: "declaration", name: "Handwritten Declaration", minKB: 50, maxKB: 100, w: 800, h: 400, dimsExact: true, declaration: true, hint: "IBPS handwritten declaration: 50–100 KB, 800 × 400 px (10 × 5 cm), JPG. Background is cleaned to white automatically — write on plain white paper with black ink." },
         { id: "custom",    name: "Custom size", minKB: 0, maxKB: 50, w: 0, h: 0, hint: "Set your own minimum and maximum size in KB below." }
       ];
       var currentPreset = PRESETS[0];
@@ -1711,7 +1755,10 @@
               (range.minKB > 0 ? "inside the " + range.minKB + "–" + range.maxKB + " KB range" : "under the " + range.maxKB + " KB limit") +
               (inRange ? "" : " (could not fit the range exactly)")));
             list.appendChild(checkItem(true, "Format JPG — accepted by every form"));
-            list.appendChild(checkItem(true, "Dimensions " + best.w + " × " + best.h + " px" + (padded ? " · file padded to reach the minimum size" : "")));
+            var dimsMatch = currentPreset.w <= 0 || (best.w === currentPreset.w && best.h === currentPreset.h);
+            list.appendChild(checkItem(dimsMatch, "Dimensions " + best.w + " × " + best.h + " px" +
+              (dimsMatch ? "" : " — smaller than the form size " + currentPreset.w + " × " + currentPreset.h + " px, a strict form may reject it") +
+              (padded ? " · file padded to reach the minimum size" : "")));
             list.appendChild(checkItem(true, "No watermark, no sign-up — ready to upload"));
             $("photoResult").classList.add("show");
             setStatus($("photoStatus"), "");
@@ -1890,6 +1937,12 @@
          3) COMPRESS PDF
       ================================================================ */
       function isPdfFile(f) { return !!f && (f.type === "application/pdf" || /\.pdf$/i.test(f.name || "")); }
+      /* Badi PDF par chetaavni — kamzor phone par tab atak/crash ho sakta hai.
+         Kaam roka nahi jaata, sirf pehle bata diya jaata hai. */
+      function bigPdfWarning(file, numPages) {
+        var big = (numPages && numPages > 50) || (file && file.size > 50 * 1024 * 1024);
+        return big ? " Warning: this is a big PDF (" + (numPages ? numPages + " pages, " : "") + fmtBytes(file ? file.size : 0) + ") — it may be slow or crash the tab on a weak phone. Keep this tab open and wait." : "";
+      }
       var compressFile = null, compressBlob = null, compressLevel = "balanced";
       document.querySelectorAll("[data-level]").forEach(function (chip) {
         chip.addEventListener("click", function () {
@@ -1923,7 +1976,7 @@
             var jsPDF = window.jspdf.jsPDF;
             var doc = null;
             for (var p = 1; p <= pdf.numPages; p++) {
-              setStatus($("compressStatus"), "Working on page " + p + " of " + pdf.numPages + "…" + (pdf.numPages > 40 ? " This is a big PDF, it will take some time." : ""));
+              setStatus($("compressStatus"), "Working on page " + p + " of " + pdf.numPages + "…" + (p === 1 ? bigPdfWarning(compressFile, pdf.numPages) : (pdf.numPages > 40 ? " This is a big PDF, it will take some time." : "")));
               var page = await pdf.getPage(p);
               var viewport = page.getViewport({ scale: scale });
               var canvas = document.createElement("canvas");
@@ -1947,7 +2000,7 @@
             $("compressSaved").textContent = compressBlob.size < compressFile.size
               ? "Saved " + savedPct + "% — " + fmtBytes(compressFile.size - compressBlob.size) + " smaller."
               : (compressBlob.size > compressFile.size
-                ? "This PDF was already small, so the compressed copy is bigger — use the original instead."
+                ? "Warning: the compressed copy (" + fmtBytes(compressBlob.size) + ") is BIGGER than your original (" + fmtBytes(compressFile.size) + ") — keep and use the original file instead. Download is still available below if you want it."
                 : "This PDF was already small, so the compressed copy is about the same size.");
             $("compressResult").classList.add("show");
             setStatus($("compressStatus"), "");
@@ -1986,10 +2039,26 @@
           name.className = "fname"; name.textContent = (idx + 1) + ". " + f.name;
           var size = document.createElement("span");
           size.className = "fsize"; size.textContent = fmtBytes(f.size);
+          var up = document.createElement("button");
+          up.className = "cropbtn"; up.textContent = "↑"; up.disabled = idx === 0;
+          up.setAttribute("aria-label", "Move " + f.name + " up");
+          up.addEventListener("click", function () {
+            if (idx === 0) return;
+            var t = mergeFiles[idx - 1]; mergeFiles[idx - 1] = mergeFiles[idx]; mergeFiles[idx] = t;
+            renderMergeList();
+          });
+          var down = document.createElement("button");
+          down.className = "cropbtn"; down.textContent = "↓"; down.disabled = idx === mergeFiles.length - 1;
+          down.setAttribute("aria-label", "Move " + f.name + " down");
+          down.addEventListener("click", function () {
+            if (idx >= mergeFiles.length - 1) return;
+            var t2 = mergeFiles[idx + 1]; mergeFiles[idx + 1] = mergeFiles[idx]; mergeFiles[idx] = t2;
+            renderMergeList();
+          });
           var rm = document.createElement("button");
           rm.className = "rm"; rm.textContent = "×"; rm.setAttribute("aria-label", "Remove " + f.name);
           rm.addEventListener("click", function () { mergeFiles.splice(idx, 1); renderMergeList(); });
-          li.appendChild(ico); li.appendChild(name); li.appendChild(size); li.appendChild(rm);
+          li.appendChild(ico); li.appendChild(name); li.appendChild(size); li.appendChild(up); li.appendChild(down); li.appendChild(rm);
           list.appendChild(li);
         });
         list.classList.toggle("show", mergeFiles.length > 0);
@@ -2028,7 +2097,23 @@
          5) CROP PHOTO
       ================================================================ */
       var cropFile = null, cropBlob = null, cropName = "cropped.jpg", cropLoadedImg = null;
+      var cropObjectUrl = null;
       var cropNatW = 0, cropNatH = 0;
+      /* Crop ka purana state poora saaf karo — nayi baar khule toh khaali
+         mile, pichli (ya kisi aur ki) photo na dikhe. */
+      function resetCropTool() {
+        cropFile = null; cropBlob = null; cropLoadedImg = null;
+        cropNatW = 0; cropNatH = 0;
+        cropRect = { x: 0.1, y: 0.1, w: 0.8, h: 0.8 };
+        if (cropObjectUrl) { URL.revokeObjectURL(cropObjectUrl); cropObjectUrl = null; }
+        $("cropImg").removeAttribute("src");
+        $("cropStage").classList.remove("show");
+        $("cropResult").classList.remove("show");
+        setStatus($("cropStatus"), "");
+        $("cropGo").disabled = true;
+        $("cropGo").textContent = "Crop Photo";
+        $("cropInput").value = "";
+      }
       var cropRatio = 413 / 531; /* width / height — passport shape by default */
       var cropRect = { x: 0.1, y: 0.1, w: 0.8, h: 0.8 };
 
@@ -2065,9 +2150,11 @@
       wireDrop($("cropDrop"), $("cropInput"));
       function loadCropFile(f) {
         cropFile = f;
+        if (cropObjectUrl) { URL.revokeObjectURL(cropObjectUrl); cropObjectUrl = null; }
         if (isHeicFile(f)) setStatus($("cropStatus"), "Converting HEIC photo…");
         loadUsableImage(f).then(function (loaded) {
           var probe = loaded.img, url = loaded.url;
+          cropObjectUrl = url;
           cropLoadedImg = probe;
           cropNatW = probe.naturalWidth; cropNatH = probe.naturalHeight;
           $("cropImg").src = url;
@@ -2168,12 +2255,14 @@
               if (ret.tool === "scan") {
                 scanPages[ret.index] = { dataUrl: canvas.toDataURL("image/jpeg", 0.85), w: canvas.width, h: canvas.height };
                 renderScanList();
+                resetCropTool();
                 openToolTab("scan");
                 setStatus($("scanStatus"), "Photo cropped.");
                 return;
               }
               topdfFiles[ret.index] = new File([cropBlob], ret.name, { type: "image/jpeg" });
               renderTopdfList();
+              resetCropTool();
               openToolTab("topdf");
               setStatus($("topdfStatus"), "Photo cropped.");
               return;
@@ -2186,7 +2275,7 @@
             $("cropResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
           } catch (e) {
             setStatus($("cropStatus"), e.message || "Something went wrong cropping this photo.", true);
-          } finally { btn.disabled = false; }
+          } finally { btn.disabled = !cropFile || !cropNatW; }
         })();
       });
       $("cropDownload").addEventListener("click", function () { if (cropBlob) downloadBlob(cropBlob, renamedFile("cropDocName", cropName)); });
@@ -2198,6 +2287,11 @@
          (verified: jsPDF 2.5.1 UMD writes /Encrypt into the output).
       ================================================================ */
       var protectFile = null, protectBlob = null;
+      $("protectShowPw").addEventListener("change", function () {
+        var t = this.checked ? "text" : "password";
+        $("protectPw").type = t;
+        $("protectPw2").type = t;
+      });
       wireDrop($("protectDrop"), $("protectInput"));
       $("protectInput").addEventListener("change", function () {
         var f = this.files && this.files[0];
@@ -2226,7 +2320,7 @@
             var jsPDF = window.jspdf.jsPDF;
             var doc = null;
             for (var p = 1; p <= pdf.numPages; p++) {
-              setStatus($("protectStatus"), "Locking page " + p + " of " + pdf.numPages + "…" + (pdf.numPages > 40 ? " This is a big PDF, it will take some time." : ""));
+              setStatus($("protectStatus"), "Locking page " + p + " of " + pdf.numPages + "…" + (p === 1 ? bigPdfWarning(protectFile, pdf.numPages) : (pdf.numPages > 40 ? " This is a big PDF, it will take some time." : "")));
               var page = await pdf.getPage(p);
               var viewport = page.getViewport({ scale: 2 });
               var canvas = document.createElement("canvas");
@@ -2258,6 +2352,9 @@
               : "Protection could not be confirmed on this file — please try again"));
             list.appendChild(checkItem(true, "Send the password separately — never in the same message as the file"));
             list.appendChild(checkItem(true, "Basic protection — not bank-level security, but an ordinary person cannot open it"));
+            if (protectBlob.size > protectFile.size) {
+              list.appendChild(checkItem(false, "Warning: the locked copy (" + fmtBytes(protectBlob.size) + ") is BIGGER than your original (" + fmtBytes(protectFile.size) + ") because pages are rebuilt as images. The locked file still works — download it below if you need the password protection."));
+            }
             $("protectResult").classList.add("show");
             setStatus($("protectStatus"), locked ? "" : "Something went wrong locking this PDF.", !locked);
             if (locked) $("protectResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -2295,6 +2392,19 @@
         if (dsFormat === "dash") return dd + "-" + mm + "-" + y;
         if (dsFormat === "text") return dd + " " + (DS_MONTHS[m - 1] || mm) + " " + y;
         return dd + "/" + mm + "/" + y;
+      }
+      /* Format chips par wahi date dikhao jo chuni hai, purani example date nahi. */
+      function updateDsChips() {
+        var v = $("dsDate").value;
+        var parts = v ? v.split("-") : [];
+        if (parts.length !== 3) return;
+        var y = parts[0], m = parseInt(parts[1], 10), d = parseInt(parts[2], 10);
+        if (isNaN(m) || isNaN(d)) return;
+        var dd = (d < 10 ? "0" : "") + d, mm = (m < 10 ? "0" : "") + m;
+        var labels = { slash: dd + "/" + mm + "/" + y, dash: dd + "-" + mm + "-" + y, text: dd + " " + (DS_MONTHS[m - 1] || mm) + " " + y };
+        document.querySelectorAll("[data-ds-format]").forEach(function (chip) {
+          if (labels[chip.dataset.dsFormat]) chip.textContent = labels[chip.dataset.dsFormat];
+        });
       }
       function dsLines() {
         var lines = [];
@@ -2391,8 +2501,9 @@
           updateDsPreview();
         });
       });
-      $("dsDate").addEventListener("input", updateDsPreview);
-      $("dsDate").addEventListener("change", updateDsPreview);
+      $("dsDate").addEventListener("input", function () { updateDsChips(); updateDsPreview(); });
+      $("dsDate").addEventListener("change", function () { updateDsChips(); updateDsPreview(); });
+      updateDsChips();
       var dsPreviewTimer = null;
       $("dsName").addEventListener("input", function () {
         clearTimeout(dsPreviewTimer);
@@ -2505,8 +2616,13 @@
         var sizeOK = checkerFile.size <= maxBytes && (minBytes === 0 || checkerFile.size >= minBytes);
         var fmt = checkerFormatName(checkerFile);
         var formatOK = fmt === "JPG";
-        var dimsChecked = checkerPreset.w > 0;
-        var dimsOK = !dimsChecked || (Math.abs(checkerImg.naturalWidth - checkerPreset.w) <= checkerPreset.w * 0.05 && Math.abs(checkerImg.naturalHeight - checkerPreset.h) <= checkerPreset.h * 0.05);
+        /* Exact dimensions sirf un form par FAIL karein jahan board pixel
+           size fix karta hai (dimsExact). NEET/JEE/CTET/Agniveer/Railway
+           Signature jaise form pixel fix nahi karte — wahan dimensions
+           sirf jaankari hai, PASS/FAIL size + format se tay hota hai. */
+        var dimsChecked = !!checkerPreset.dimsExact;
+        var dimsOK = !dimsChecked || (checkerImg.naturalWidth === checkerPreset.w && checkerImg.naturalHeight === checkerPreset.h);
+        var dimsClose = dimsChecked && !dimsOK && Math.abs(checkerImg.naturalWidth - checkerPreset.w) <= checkerPreset.w * 0.05 && Math.abs(checkerImg.naturalHeight - checkerPreset.h) <= checkerPreset.h * 0.05;
         var pass = sizeOK && formatOK && dimsOK;
 
         var verdict = $("checkerVerdict");
@@ -2533,20 +2649,52 @@
           (sizeOK ? " — correct" : " — wrong")));
         list.appendChild(checkItem(formatOK,
           "Format: " + fmt + " — forms need JPG" + (formatOK ? " — correct" : " — wrong")));
-        if (checkerPreset.w > 0) {
-          var dimsExact = Math.abs(checkerImg.naturalWidth - checkerPreset.w) <= checkerPreset.w * 0.05 && Math.abs(checkerImg.naturalHeight - checkerPreset.h) <= checkerPreset.h * 0.05;
-          list.appendChild(checkItem(dimsExact,
-            "Dimensions: " + checkerImg.naturalWidth + " × " + checkerImg.naturalHeight + " px — the form needs " + checkerPreset.w + " × " + checkerPreset.h + " px" +
-            (dimsExact ? " — correct" : " — different (you can fix it with Resize Photo)")));
+        if (dimsChecked) {
+          list.appendChild(checkItem(dimsOK,
+            "Dimensions: " + checkerImg.naturalWidth + " × " + checkerImg.naturalHeight + " px — the form needs exactly " + checkerPreset.w + " × " + checkerPreset.h + " px" +
+            (dimsOK ? " — correct" : dimsClose ? " — close, but not exact; a strict form may reject it (fix it with Resize Photo)" : " — different (you can fix it with Resize Photo)")));
+        } else if (checkerPreset.w > 0) {
+          list.appendChild(checkItem(true,
+            "Dimensions: " + checkerImg.naturalWidth + " × " + checkerImg.naturalHeight + " px — this form does not fix one exact pixel size, so dimensions are not checked (size and format decide pass/fail)"));
         } else {
           list.appendChild(checkItem(true,
             "Dimensions: " + checkerImg.naturalWidth + " × " + checkerImg.naturalHeight + " px"));
         }
         $("checkerFixHint").textContent = pass
           ? "All correct — you can upload this photo in the form as it is."
-          : "Want to fix it? Pick the same form in the Resize Photo tab and add the same photo — you will get a JPG photo of the right size.";
+          : "Want to fix it? Tap the button below — the same photo and the same form will open in Resize Photo, and you will get a JPG photo of the right size.";
+        $("checkerFixBtn").hidden = pass;
+        $("checkerFixBtn").style.display = pass ? "none" : "";
         $("checkerResult").classList.add("show");
       }
+      /* FAIL par ek tap me Resize Photo: wahi photo, wahi preset. */
+      $("checkerFixBtn").addEventListener("click", function () {
+        if (!checkerFile || !checkerImg) return;
+        currentPreset = checkerPreset;
+        chipsBox.querySelectorAll(".chip").forEach(function (c, i) {
+          c.setAttribute("aria-pressed", PRESETS[i] === checkerPreset ? "true" : "false");
+        });
+        $("presetHint").textContent = checkerPreset.hint;
+        $("customSizeRow").hidden = checkerPreset.id !== "custom";
+        if (checkerPreset.id === "custom") {
+          $("customMin").value = $("checkerCustomMin").value;
+          $("customMax").value = $("checkerCustomMax").value;
+        }
+        if (checkerPreset.signature || checkerPreset.thumb || checkerPreset.declaration) setWhiteBg(true);
+        updatePresetExtra(checkerPreset);
+        photoFile = checkerFile;
+        photoImg = checkerImg;
+        var prevSrc = $("checkerPreviewImg").getAttribute("src");
+        if (prevSrc) $("photoPreviewImg").src = prevSrc;
+        $("photoMetaName").textContent = checkerFile.name;
+        $("photoMetaSize").textContent = fmtBytes(checkerFile.size);
+        $("photoMetaDims").textContent = checkerImg.naturalWidth + " × " + checkerImg.naturalHeight + " px";
+        $("photoPreview").classList.add("show");
+        $("photoGo").disabled = false;
+        setStatus($("photoStatus"), "");
+        hidePhotoResult();
+        openToolTab("photo");
+      });
       wireDrop($("checkerDrop"), $("checkerInput"));
       $("checkerInput").addEventListener("change", function () {
         var f = this.files && this.files[0];
@@ -2769,7 +2917,7 @@
             var q = PDF2JPG_QUALITY[pdf2jpgQuality];
             var baseName = (pdf2jpgFile.name || "document").replace(/\.[^.]+$/, "");
             for (var p = 1; p <= pdf.numPages; p++) {
-              setStatus($("pdf2jpgStatus"), "Working on page " + p + " of " + pdf.numPages + "…" + (pdf.numPages > 30 ? " This is a big PDF, it will take some time." : ""));
+              setStatus($("pdf2jpgStatus"), "Working on page " + p + " of " + pdf.numPages + "…" + (p === 1 ? bigPdfWarning(pdf2jpgFile, pdf.numPages) : (pdf.numPages > 30 ? " This is a big PDF, it will take some time." : "")));
               var page = await pdf.getPage(p);
               var viewport = page.getViewport({ scale: scale });
               var canvas = document.createElement("canvas");
@@ -2996,9 +3144,11 @@
             $("cvimgBeforeSize").textContent = fmtBytes(cvimgFile.size);
             $("cvimgAfterSize").textContent = fmtBytes(blob.size);
             $("cvimgNote").textContent = "Converted to " + (cvimgFormat === "png" ? "PNG" : "JPG") + ". " +
-              (cvimgFormat === "png"
-                ? "PNG keeps transparency but is usually bigger."
-                : "JPG is smaller and accepted by most forms.");
+              (blob.size > cvimgFile.size
+                ? "Warning: the converted file (" + fmtBytes(blob.size) + ") is BIGGER than your original (" + fmtBytes(cvimgFile.size) + ") — keep and use the original instead. Download is still available below if you want it."
+                : cvimgFormat === "png"
+                  ? "PNG keeps transparency but is usually bigger."
+                  : "JPG is usually smaller and accepted by most forms.");
             $("cvimgResult").classList.add("show");
             setStatus($("cvimgStatus"), "");
             $("cvimgResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -3029,6 +3179,8 @@
           $("rotDropSmall").textContent = isPdf ? "PDF files only" : "JPG, PNG or HEIC from your gallery";
           $("rotInput").accept = isPdf ? "application/pdf,.pdf" : "image/*";
           rotFile = null; rotBlob = null; rotPdfDoc = null; rotImg = null;
+          $("rotPreviewImg").style.transform = "";
+          $("rotPreviewImg").style.margin = "";
           $("rotPreview").classList.remove("show");
           $("rotResult").classList.remove("show");
           $("rotGo").disabled = true;
@@ -3039,11 +3191,20 @@
       });
       $("rotMetaPagesRow").style.display = "";
 
+      /* Preview pehle hi ghume, taaki direction process se pehle dikhe. */
+      function updateRotPreview() {
+        var img = $("rotPreviewImg");
+        img.style.transition = "transform .25s ease";
+        img.style.transform = "rotate(" + rotAngle + "deg)";
+        var side = rotAngle === 90 || rotAngle === 270;
+        img.style.margin = side ? "28px 0" : "";
+      }
       document.querySelectorAll("[data-rot-angle]").forEach(function (chip) {
         chip.addEventListener("click", function () {
           rotAngle = parseInt(chip.dataset.rotAngle, 10);
           document.querySelectorAll("[data-rot-angle]").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
           chip.setAttribute("aria-pressed", "true");
+          updateRotPreview();
           $("rotResult").classList.remove("show"); rotBlob = null;
         });
       });
@@ -3083,8 +3244,9 @@
               $("rotMetaPages").textContent = rotPdfDoc.numPages + (rotPdfDoc.numPages === 1 ? " page" : " pages");
               $("rotMetaPagesRow").style.display = "";
               $("rotPreview").classList.add("show");
+              updateRotPreview();
               $("rotGo").disabled = false;
-              setStatus($("rotStatus"), "");
+              setStatus($("rotStatus"), bigPdfWarning(f, rotPdfDoc.numPages).trim(), bigPdfWarning(f, rotPdfDoc.numPages) !== "");
             } catch (e) {
               rotPdfDoc = null;
               setStatus($("rotStatus"), "Could not open this PDF. It may be password-protected or damaged.", true);
@@ -3098,6 +3260,7 @@
             if (old && old.indexOf("blob:") === 0) URL.revokeObjectURL(old);
             $("rotPreviewImg").src = loaded.url;
             $("rotPreview").classList.add("show");
+            updateRotPreview();
             $("rotGo").disabled = false;
             setStatus($("rotStatus"), "");
           }).catch(function () {
@@ -3120,7 +3283,7 @@
               var jsPDF = window.jspdf.jsPDF;
               var doc = null;
               for (var p = 1; p <= rotPdfDoc.numPages; p++) {
-                setStatus($("rotGoStatus"), "Rotating page " + p + " of " + rotPdfDoc.numPages + "…" + (rotPdfDoc.numPages > 40 ? " This is a big PDF, it will take some time." : ""));
+                setStatus($("rotGoStatus"), "Rotating page " + p + " of " + rotPdfDoc.numPages + "…" + (p === 1 ? bigPdfWarning(rotFile, rotPdfDoc.numPages) : (rotPdfDoc.numPages > 40 ? " This is a big PDF, it will take some time." : "")));
                 var page = await rotPdfDoc.getPage(p);
                 var vp = page.getViewport({ scale: 2 });
                 var canvas = document.createElement("canvas");
