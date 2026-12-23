@@ -93,51 +93,111 @@
       }
       .wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px 48px; }
 
-      header.top {
-        background: var(--grad);
-        border-radius: 22px;
-        padding: 24px 20px 20px;
-        margin-bottom: 20px;
-        box-shadow: 0 10px 28px rgba(11, 122, 75, .28);
-        color: #fff;
-      }
+      header.top { text-align: center; padding: 10px 4px 4px; margin-bottom: 14px; }
       header.top .eyebrow {
-        display: block; font-size: 12px; font-weight: 800; letter-spacing: .16em;
-        text-transform: uppercase; color: #c9f2dd; margin-bottom: 6px;
+        display: block; font-size: 11.5px; font-weight: 800; letter-spacing: .16em;
+        text-transform: uppercase; color: var(--accent); margin-bottom: 4px;
       }
-      header.top h1 { color: #fff; }
-      header.top .tagline { color: rgba(255,255,255,.88); }
-      header.top .trust { margin-bottom: 0; }
-      header.top .trust li { background: rgba(255,255,255,.16); color: #fff; }
-      h1 { font-size: 32px; line-height: 1.15; margin: 0 0 6px; letter-spacing: -.02em; font-weight: 800; }
-      .tagline { color: var(--muted); font-size: 16px; margin: 0 0 14px; max-width: 34em; }
-      .trust { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; padding: 0; list-style: none; }
+      h1 { font-size: 30px; line-height: 1.15; margin: 0 0 6px; letter-spacing: -.02em; font-weight: 800; }
+      h1 .dotin { color: var(--accent); }
+      .tagline { color: var(--muted); font-size: 15.5px; margin: 0 auto 12px; max-width: 34em; }
+      .trust { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; justify-content: center; }
       .trust li {
         background: var(--accent-soft); color: var(--accent-dark);
-        font-size: 13.5px; font-weight: 600;
-        padding: 7px 12px; border-radius: 999px;
-        display: inline-flex; align-items: center; gap: 6px;
+        font-size: 12.5px; font-weight: 600;
+        padding: 5px 10px; border-radius: 999px;
+        display: inline-flex; align-items: center; gap: 5px;
       }
       .trust svg { flex: none; }
 
-      /* Task tabs */
-      .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
-      @media (min-width: 640px) { .tabs { grid-template-columns: repeat(3, 1fr); } }
-      .tab {
-        appearance: none; border: 1.5px solid var(--line); background: var(--surface);
-        color: var(--ink); border-radius: 14px; padding: 14px 10px 12px;
-        font: inherit; font-weight: 700; font-size: 15px; cursor: pointer;
-        display: flex; flex-direction: column; align-items: center; gap: 8px;
-        min-height: 84px; box-shadow: var(--shadow);
+      /* Tool search box */
+      .tool-search {
+        display: flex; align-items: center; gap: 9px;
+        max-width: 520px; margin: 0 auto 12px;
+        background: var(--surface); border: 1.5px solid var(--line);
+        border-radius: 999px; padding: 0 16px; min-height: 46px;
+        box-shadow: var(--shadow);
       }
-      .tab small { font-weight: 500; color: var(--muted); font-size: 12.5px; line-height: 1.3; text-align: center; }
-      .tab svg { color: var(--accent); }
-      .tab { transition: transform .15s ease, box-shadow .15s ease; }
-      .tab:hover { transform: translateY(-2px); }
-      .tab[aria-selected="true"] { border-color: var(--accent); background: var(--grad); color: #fff; box-shadow: 0 8px 20px rgba(11, 122, 75, .30); }
-      .tab[aria-selected="true"] small { color: rgba(255,255,255,.85); }
-      .tab[aria-selected="true"] svg { color: #fff; }
+      .tool-search svg { flex: none; color: var(--muted); }
+      .tool-search input {
+        flex: 1; min-width: 0; border: 0; background: transparent;
+        color: var(--ink); font: inherit; font-size: 15px; outline: none;
+        min-height: 44px; padding: 0;
+      }
+      .tool-search input::placeholder { color: var(--muted); }
+      .tool-search:focus-within { border-color: var(--accent); outline: 3px solid var(--accent-soft); }
+      .no-result { text-align: center; color: var(--muted); font-size: 14.5px; margin: 4px 0 16px; }
+
+      /* Har tool card ka apna halka rang (dark mode me gehra dabba, halka icon) */
+      .tab .ico-green  { background: #e2f2e8; color: #0b7a4b; }
+      .tab .ico-teal   { background: #dcf2ef; color: #0f766e; }
+      .tab .ico-red    { background: #fde8e4; color: #c2410c; }
+      .tab .ico-blue   { background: #e3ecfd; color: #1d4ed8; }
+      .tab .ico-purple { background: #eee7fd; color: #6d28d9; }
+      .tab .ico-amber  { background: #fdf0d8; color: #9a6206; }
+      .tab .ico-pink   { background: #fde7f1; color: #be185d; }
+      .tab .ico-sky    { background: #e0f2fe; color: #0369a1; }
+      @media (prefers-color-scheme: dark) {
+        .tab .ico-green  { background: #173528; color: #4cc38a; }
+        .tab .ico-teal   { background: #123330; color: #2dd4bf; }
+        .tab .ico-red    { background: #3a2018; color: #fb923c; }
+        .tab .ico-blue   { background: #1a2745; color: #93c5fd; }
+        .tab .ico-purple { background: #2a1e47; color: #c4b5fd; }
+        .tab .ico-amber  { background: #3a2d10; color: #e0a83c; }
+        .tab .ico-pink   { background: #3d1a2b; color: #f9a8d4; }
+        .tab .ico-sky    { background: #12303f; color: #7dd3fc; }
+      }
+
+      /* Category pills + tool cards (simple list, iLovePDF-style layout, own colours) */
+      .cats { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 14px; }
+      .cat {
+        appearance: none; font: inherit; cursor: pointer;
+        border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 999px; padding: 7px 16px; font-size: 14px; font-weight: 600; min-height: 38px;
+      }
+      .cat[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+      .cat:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+      /* Mobile par ek line me 2 card, badi screen par 4 card */
+      .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 16px; }
+      @media (min-width: 900px) { .tabs { grid-template-columns: repeat(4, 1fr); gap: 10px; } }
+      .tab {
+        appearance: none; border: 1px solid var(--line); background: var(--surface);
+        color: var(--ink); border-radius: 14px; padding: 12px 12px 11px;
+        font: inherit; font-weight: 700; font-size: 14.5px; cursor: pointer; text-align: left;
+        display: block; position: relative; min-height: 104px; box-shadow: var(--shadow);
+        transition: border-color .15s ease, transform .15s ease;
+      }
+      .tab:hover { border-color: var(--accent); transform: translateY(-1px); }
+      .tab .ico {
+        width: 36px; height: 36px; border-radius: 10px; background: var(--accent-soft);
+        color: var(--accent); display: inline-flex; align-items: center; justify-content: center;
+        margin-bottom: 7px;
+      }
+      .tab .tname { display: block; line-height: 1.25; overflow-wrap: break-word; }
+      .tab small { display: block; font-weight: 500; color: var(--muted); font-size: 12px; line-height: 1.3; margin-top: 2px; }
+      .tab .chev { position: absolute; top: 10px; right: 10px; color: var(--muted); font-size: 18px; font-weight: 400; line-height: 1; }
+      .tab[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); }
+      .tab[aria-selected="true"] .chev { color: var(--accent); }
       .tab:focus-visible, .btn:focus-visible, .chip:focus-visible, .drop:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+      .guides { margin: 18px 0 4px; }
+      .guides h2 { font-size: 16.5px; margin: 0 0 2px; }
+      .guides .gsub { color: var(--muted); font-size: 13px; margin: 0 0 9px; }
+      .guide-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      @media (min-width: 640px) { .guide-grid { grid-template-columns: 1fr 1fr 1fr; } }
+      .guide-card {
+        display: grid; grid-template-columns: 32px 1fr auto; align-items: center; column-gap: 9px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 11px; padding: 8px 10px; text-decoration: none; box-shadow: var(--shadow);
+        font-weight: 700; font-size: 13px; line-height: 1.3; min-height: 50px;
+      }
+      .guide-card:hover { border-color: var(--accent); }
+      .guide-card .ico {
+        width: 32px; height: 32px; border-radius: 9px; background: var(--warn-soft);
+        color: var(--warn); display: inline-flex; align-items: center; justify-content: center;
+        font-weight: 800; font-size: 9.5px; text-align: center;
+      }
+      .guide-card small { display: block; font-weight: 500; color: var(--muted); font-size: 11px; line-height: 1.3; margin-top: 1px; }
+      .guide-card .chev { color: var(--muted); font-size: 16px; font-weight: 400; }
 
       .panel {
         background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
@@ -320,7 +380,7 @@
     <div class="wrap">
       <header class="top">
         <span class="eyebrow">Photo PDF Tool</span>
-        <h1>Formwala.in</h1>
+        <h1>Formwala<span class="dotin">.in</span></h1>
         <p class="tagline">Resize photos for online forms, make PDFs, and shrink big files — right on your phone.</p>
         <ul class="trust">
           <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 100% Free</li>
@@ -330,88 +390,102 @@
         </ul>
       </header>
 
+      <div class="tool-search">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" id="toolSearch" placeholder="Search tools… e.g. merge, signature, photo size" aria-label="Search tools" autocomplete="off" />
+      </div>
+
+      <div class="cats" role="group" aria-label="Tool category">
+        <button class="cat" type="button" data-cat="all" aria-pressed="true">All</button>
+        <button class="cat" type="button" data-cat="photo" aria-pressed="false">Photo</button>
+        <button class="cat" type="button" data-cat="signature" aria-pressed="false">Signature</button>
+        <button class="cat" type="button" data-cat="pdf" aria-pressed="false">PDF</button>
+        <button class="cat" type="button" data-cat="guide" aria-pressed="false">Form Guide</button>
+      </div>
+
       <nav class="tabs" role="tablist" aria-label="Choose a task">
-        <button class="tab" role="tab" id="tab-photo" aria-selected="true" aria-controls="panel-photo" data-tab="photo">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>
-          Resize Photo
-          <small>Exact KB size for forms</small>
+        <button class="tab" role="tab" id="tab-photo" aria-selected="true" aria-controls="panel-photo" data-tab="photo" data-cat="photo signature" data-search="signature resize kb size form ssc railway banking upsc passport thumb declaration">
+          <span class="ico ico-green"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></span>
+          <span><span class="tname">Resize Photo</span><small>Exact KB size for forms</small></span>
+          <span class="chev" aria-hidden="true">›</span>
         </button>
-        <button class="tab" role="tab" id="tab-topdf" aria-selected="false" aria-controls="panel-topdf" data-tab="topdf">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
-          Photo to PDF
-          <small>Many photos, one PDF</small>
+        <button class="tab" role="tab" id="tab-checker" aria-selected="false" aria-controls="panel-checker" data-tab="checker" data-cat="photo signature" data-search="signature check pass fail size verify">
+          <span class="ico ico-teal"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+          <span><span class="tname">Photo Checker</span><small>Pass or Fail in one line</small></span>
+          <span class="chev" aria-hidden="true">›</span>
         </button>
-        <button class="tab" role="tab" id="tab-compress" aria-selected="false" aria-controls="panel-compress" data-tab="compress">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.3-4.3"/><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/></svg>
-          Compress PDF
-          <small>Make a PDF smaller</small>
+        <button class="tab" role="tab" id="tab-merge" aria-selected="false" aria-controls="panel-merge" data-tab="merge" data-cat="pdf" data-search="join combine pdf ek karo">
+          <span class="ico ico-red"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M9 9h6v6H9z"/></svg></span>
+          <span><span class="tname">Merge PDF</span><small>Join PDFs into one</small></span>
+          <span class="chev" aria-hidden="true">›</span>
         </button>
-        <button class="tab" role="tab" id="tab-merge" aria-selected="false" aria-controls="panel-merge" data-tab="merge">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M9 9h6v6H9z"/></svg>
-          Merge PDF
-          <small>Join PDFs into one</small>
+        <button class="tab" role="tab" id="tab-topdf" aria-selected="false" aria-controls="panel-topdf" data-tab="topdf" data-cat="pdf" data-search="images jpg png pdf banao">
+          <span class="ico ico-red"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></span>
+          <span><span class="tname">Photo to PDF</span><small>Many photos, one PDF</small></span>
+          <span class="chev" aria-hidden="true">›</span>
         </button>
-        <button class="tab" role="tab" id="tab-crop" aria-selected="false" aria-controls="panel-crop" data-tab="crop">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg>
-          Crop Photo
-          <small>Cut a photo to shape</small>
+        <button class="tab" role="tab" id="tab-compress" aria-selected="false" aria-controls="panel-compress" data-tab="compress" data-cat="pdf" data-search="pdf size kam chhota shrink kb">
+          <span class="ico ico-purple"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.3-4.3"/><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/></svg></span>
+          <span><span class="tname">Compress PDF</span><small>Make a PDF smaller</small></span>
+          <span class="chev" aria-hidden="true">›</span>
         </button>
-        <button class="tab" role="tab" id="tab-protect" aria-selected="false" aria-controls="panel-protect" data-tab="protect">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          PDF Password
-          <small>Lock a PDF</small>
+        <button class="tab" role="tab" id="tab-crop" aria-selected="false" aria-controls="panel-crop" data-tab="crop" data-cat="photo" data-search="photo kaato shape passport">
+          <span class="ico ico-blue"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg></span>
+          <span><span class="tname">Crop Photo</span><small>Cut a photo to shape</small></span>
+          <span class="chev" aria-hidden="true">›</span>
         </button>
-        <button class="tab" role="tab" id="tab-datestamp" aria-selected="false" aria-controls="panel-datestamp" data-tab="datestamp">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
-          Date on Photo
-          <small>Stamp a date on it</small>
+        <button class="tab" role="tab" id="tab-protect" aria-selected="false" aria-controls="panel-protect" data-tab="protect" data-cat="pdf" data-search="password lock pdf suraksha">
+          <span class="ico ico-purple"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+          <span><span class="tname">PDF Password</span><small>Lock a PDF</small></span>
+          <span class="chev" aria-hidden="true">›</span>
         </button>
-        <button class="tab" role="tab" id="tab-checker" aria-selected="false" aria-controls="panel-checker" data-tab="checker">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-          Photo Checker
-          <small>Pass or Fail in one line</small>
+        <button class="tab" role="tab" id="tab-datestamp" aria-selected="false" aria-controls="panel-datestamp" data-tab="datestamp" data-cat="photo" data-search="date tarikh photo naam">
+          <span class="ico ico-amber"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg></span>
+          <span><span class="tname">Date on Photo</span><small>Stamp a date on it</small></span>
+          <span class="chev" aria-hidden="true">›</span>
         </button>
-        <button class="tab" role="tab" id="tab-scan" aria-selected="false" aria-controls="panel-scan" data-tab="scan">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="M2 12h3"/><path d="M19 12h3"/></svg>
-          Scan Document
-          <small>Scan with camera, make a PDF</small>
+        <button class="tab" role="tab" id="tab-scan" aria-selected="false" aria-controls="panel-scan" data-tab="scan" data-cat="pdf" data-search="camera document pdf scan">
+          <span class="ico ico-sky"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="M2 12h3"/><path d="M19 12h3"/></svg></span>
+          <span><span class="tname">Scan Document</span><small>Scan with camera, make a PDF</small></span>
+          <span class="chev" aria-hidden="true">›</span>
         </button>
-        <button class="tab" role="tab" id="tab-pdf2jpg" aria-selected="false" aria-controls="panel-pdf2jpg" data-tab="pdf2jpg">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><circle cx="10" cy="13" r="2"/><path d="m20 17-2.5-2.5a2 2 0 0 0-2.8 0L9 20"/></svg>
-          PDF to JPG
-          <small>Turn PDF pages into images</small>
+        <button class="tab" role="tab" id="tab-pdf2jpg" aria-selected="false" aria-controls="panel-pdf2jpg" data-tab="pdf2jpg" data-cat="pdf" data-search="pdf image jpg photo nikalo">
+          <span class="ico ico-pink"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><circle cx="10" cy="13" r="2"/><path d="m20 17-2.5-2.5a2 2 0 0 0-2.8 0L9 20"/></svg></span>
+          <span><span class="tname">PDF to JPG</span><small>Turn PDF pages into images</small></span>
+          <span class="chev" aria-hidden="true">›</span>
         </button>
-        <button class="tab" role="tab" id="tab-compressimg" aria-selected="false" aria-controls="panel-compressimg" data-tab="compressimg">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
-          Compress Image
-          <small>Make a photo smaller</small>
+        <button class="tab" role="tab" id="tab-compressimg" aria-selected="false" aria-controls="panel-compressimg" data-tab="compressimg" data-cat="photo" data-search="image photo size kam kb shrink">
+          <span class="ico ico-green"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/><path d="M8 12h8"/><path d="M12 8v8"/></svg></span>
+          <span><span class="tname">Compress Image</span><small>Make a photo smaller</small></span>
+          <span class="chev" aria-hidden="true">›</span>
         </button>
-        <button class="tab" role="tab" id="tab-convertimg" aria-selected="false" aria-controls="panel-convertimg" data-tab="convertimg">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13l-3-3"/><path d="M20 17H7l3 3"/><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
-          Convert Format
-          <small>PNG to JPG or JPG to PNG</small>
+        <button class="tab" role="tab" id="tab-convertimg" aria-selected="false" aria-controls="panel-convertimg" data-tab="convertimg" data-cat="photo" data-search="png jpg format badlo convert">
+          <span class="ico ico-purple"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13l-3-3"/><path d="M20 17H7l3 3"/><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg></span>
+          <span><span class="tname">Convert Format</span><small>PNG to JPG or JPG to PNG</small></span>
+          <span class="chev" aria-hidden="true">›</span>
         </button>
-        <button class="tab" role="tab" id="tab-rotate" aria-selected="false" aria-controls="panel-rotate" data-tab="rotate">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.5 0 4.8 1 6.5 2.7L21 8"/><path d="M21 3v5h-5"/></svg>
-          Rotate
-          <small>Straighten a PDF or photo</small>
+        <button class="tab" role="tab" id="tab-rotate" aria-selected="false" aria-controls="panel-rotate" data-tab="rotate" data-cat="pdf photo" data-search="ghumao seedha pdf photo">
+          <span class="ico ico-sky"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.5 0 4.8 1 6.5 2.7L21 8"/><path d="M21 3v5h-5"/></svg></span>
+          <span><span class="tname">Rotate</span><small>Straighten a PDF or photo</small></span>
+          <span class="chev" aria-hidden="true">›</span>
         </button>
-        <button class="tab" role="tab" id="tab-idmerge" aria-selected="false" aria-controls="panel-idmerge" data-tab="idmerge">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M14 9h4"/><path d="M14 13h4"/><path d="M6 16h6"/></svg>
-          ID Card Merge
-          <small>Aadhaar / PAN front + back</small>
+        <button class="tab" role="tab" id="tab-idmerge" aria-selected="false" aria-controls="panel-idmerge" data-tab="idmerge" data-cat="pdf" data-search="aadhaar aadhar pan card front back">
+          <span class="ico ico-amber"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M14 9h4"/><path d="M14 13h4"/><path d="M6 16h6"/></svg></span>
+          <span><span class="tname">ID Card Merge</span><small>Aadhaar / PAN front + back</small></span>
+          <span class="chev" aria-hidden="true">›</span>
         </button>
-        <button class="tab" role="tab" id="tab-pdfsplit" aria-selected="false" aria-controls="panel-pdfsplit" data-tab="pdfsplit">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6"/><path d="M12 10v6"/></svg>
-          Split PDF
-          <small>Pick pages, get a new PDF</small>
+        <button class="tab" role="tab" id="tab-pdfsplit" aria-selected="false" aria-controls="panel-pdfsplit" data-tab="pdfsplit" data-cat="pdf" data-search="pdf pages alag todo split">
+          <span class="ico ico-red"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6"/><path d="M12 10v6"/></svg></span>
+          <span><span class="tname">Split PDF</span><small>Pick pages, get a new PDF</small></span>
+          <span class="chev" aria-hidden="true">›</span>
         </button>
-        <button class="tab" role="tab" id="tab-passportsheet" aria-selected="false" aria-controls="panel-passportsheet" data-tab="passportsheet">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="8" rx="1"/><rect x="14" y="3" width="7" height="8" rx="1"/><rect x="3" y="13" width="7" height="8" rx="1"/><rect x="14" y="13" width="7" height="8" rx="1"/></svg>
-          Passport Sheet
-          <small>6 photos on one 4×6 print</small>
+        <button class="tab" role="tab" id="tab-passportsheet" aria-selected="false" aria-controls="panel-passportsheet" data-tab="passportsheet" data-cat="photo" data-search="passport photo print sheet 4x6">
+          <span class="ico ico-blue"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="8" rx="1"/><rect x="14" y="3" width="7" height="8" rx="1"/><rect x="3" y="13" width="7" height="8" rx="1"/><rect x="14" y="13" width="7" height="8" rx="1"/></svg></span>
+          <span><span class="tname">Passport Sheet</span><small>6 photos on one 4×6 print</small></span>
+          <span class="chev" aria-hidden="true">›</span>
         </button>
       </nav>
+      <p class="no-result" id="toolNoResult" hidden aria-live="polite">No tool found. Try &ldquo;photo&rdquo;, &ldquo;signature&rdquo; or &ldquo;PDF&rdquo;.</p>
 
       <!-- ============ PANEL: RESIZE PHOTO ============ -->
       <section class="panel" id="panel-photo" role="tabpanel" aria-labelledby="tab-photo">
@@ -1225,6 +1299,24 @@
         </div>
       </section>
 
+      <section class="guides" id="guideSection" aria-label="Form guides">
+        <h2>Form Guide</h2>
+        <p class="gsub">Photo aur signature ka sahi size, har form ke liye — pehle guide padho, phir tool use karo.</p>
+        <div class="guide-grid">
+          <a class="guide-card" href="/ssc-photo-size.html"><span class="ico">SSC</span><span>SSC Photo &amp; Signature Size<small>Signature 10–20 KB, photo live in form</small></span><span class="chev" aria-hidden="true">›</span></a>
+          <a class="guide-card" href="/railway-photo-size.html"><span class="ico">RRB</span><span>Railway Photo &amp; Signature Size<small>Signature 30–49 KB, photo live in form</small></span><span class="chev" aria-hidden="true">›</span></a>
+          <a class="guide-card" href="/banking-photo-size.html"><span class="ico">IBPS</span><span>Banking Photo Size<small>IBPS / SBI photo 20–50 KB, 200 × 230 px</small></span><span class="chev" aria-hidden="true">›</span></a>
+          <a class="guide-card" href="/upsc-photo-size.html"><span class="ico">UPSC</span><span>UPSC Photo &amp; Signature Size<small>Photo 20–200 KB, signature teen baar</small></span><span class="chev" aria-hidden="true">›</span></a>
+          <a class="guide-card" href="/neet-photo-size.html"><span class="ico">NEET</span><span>NEET Photo &amp; Signature Size<small>Photo 10–200 KB, signature 10–100 KB</small></span><span class="chev" aria-hidden="true">›</span></a>
+          <a class="guide-card" href="/jee-main-photo-size.html"><span class="ico">JEE</span><span>JEE Main Photo &amp; Signature Size<small>Photo 10–200 KB, signature 10–100 KB</small></span><span class="chev" aria-hidden="true">›</span></a>
+          <a class="guide-card" href="/ctet-photo-size.html"><span class="ico">CTET</span><span>CTET Photo &amp; Signature Size<small>Photo 10–100 KB, signature 3–30 KB</small></span><span class="chev" aria-hidden="true">›</span></a>
+          <a class="guide-card" href="/agniveer-photo-size.html"><span class="ico">AGN</span><span>Agniveer Photo Size<small>Army Agniveer form photo size</small></span><span class="chev" aria-hidden="true">›</span></a>
+          <a class="guide-card" href="/up-police-photo-size.html"><span class="ico">UPP</span><span>UP Police Photo &amp; Signature Size<small>Signature 140 × 60, 30–50 KB</small></span><span class="chev" aria-hidden="true">›</span></a>
+          <a class="guide-card" href="/passport-photo-size.html"><span class="ico">PSP</span><span>Passport Photo Size<small>35 × 45 mm, 630 × 810 px</small></span><span class="chev" aria-hidden="true">›</span></a>
+          <a class="guide-card" href="/photo-resize-guide.html"><span class="ico">GUIDE</span><span>Photo Resize Guide<small>Form photo resize kaise karein, step by step</small></span><span class="chev" aria-hidden="true">›</span></a>
+        </div>
+      </section>
+
       <div id="pwaInstallBox" style="display:none; margin-top:20px; text-align:center">
         <button class="btn primary" id="pwaInstallBtn" style="max-width:320px">Install as App</button>
         <p class="hint" style="margin-top:8px">Add Formwala to your home screen — works offline too.</p>
@@ -1410,17 +1502,9 @@
       var TOOL_HASH = { photo: "photo", topdf: "photo-to-pdf", compress: "compress-pdf", merge: "merge-pdf", crop: "crop", protect: "pdf-password", datestamp: "date-on-photo", checker: "photo-checker", scan: "scan", pdf2jpg: "pdf-to-jpg", compressimg: "compress-image", convertimg: "convert", rotate: "rotate", idmerge: "id-merge", pdfsplit: "split-pdf", passportsheet: "passport-sheet" };
       var HASH_TOOL = {};
       Object.keys(TOOL_HASH).forEach(function (k) { HASH_TOOL[TOOL_HASH[k]] = k; HASH_TOOL[k] = k; });
-      function hashParts() {
-        return (window.location.hash || "").replace(/^#/, "").toLowerCase().split("/");
-      }
       function toolFromHash() {
-        return HASH_TOOL[hashParts()[0]] || null;
-      }
-      /* Deep link me preset bhi aa sakta hai: #photo/ssc, #photo-checker/banking,
-         ya KB wala #photo/custom-20. Purane #merge-pdf jaise link waise hi chalte hain. */
-      function presetFromHash() {
-        var parts = hashParts();
-        return parts.length > 1 && parts[1] ? parts[1] : null;
+        var h = (window.location.hash || "").replace(/^#/, "").toLowerCase();
+        return HASH_TOOL[h] || null;
       }
       function openToolTab(name, push) {
         if (!TOOL_HASH[name]) name = "photo";
@@ -1460,7 +1544,6 @@
         var name = toolFromHash() || "photo";
         leaveCropReset();
         openToolTab(name, false);
-        if (typeof applyHashPreset === "function") applyHashPreset();
       });
       /* Deep link: #merge-pdf jaisa link seedha wahi tool khole. */
       (function () {
@@ -1475,10 +1558,10 @@
       var PRESETS = [
         { id: "ssc",       name: "SSC Signature", minKB: 10, maxKB: 20, w: 709, h: 236, signature: true, hint: "SSC signature: 10–20 KB, about 6 × 2 cm, JPG. SSC photo is taken live in the form — only the signature is uploaded. Background is cleaned to white automatically." },
         { id: "railway",   name: "Railway Signature", minKB: 30, maxKB: 49, w: 413, h: 236, signature: true, hint: "Railway (RRB) signature: 30–49 KB, JPG, at least 140 × 60 px. RRB photo is taken live in the form — only the signature is uploaded. Background is cleaned to white automatically." },
-        { id: "banking",   name: "Banking",   minKB: 20, maxKB: 50,  w: 200, h: 230, hint: "Bank exam photo (IBPS / SBI): 20–50 KB, 200 × 230 px preferred, 4.5 × 3.5 cm." },
-        { id: "upsc",      name: "UPSC",      minKB: 20, maxKB: 200, w: 413, h: 531, hint: "UPSC photo: 20–200 KB, JPG, plain white background, face covering most of the frame. Do not write name, date or signature on the photo." },
+        { id: "banking",   name: "Banking",   minKB: 20, maxKB: 50,  w: 200, h: 230, dimsExact: true, hint: "Bank exam photo (IBPS / SBI): 20–50 KB, 200 × 230 px, 4.5 × 3.5 cm." },
+        { id: "upsc",      name: "UPSC",      minKB: 20, maxKB: 200, w: 413, h: 531, dimsExact: true, hint: "UPSC photo: 20–200 KB, JPG, plain white background, face covering most of the frame. Do not write name, date or signature on the photo." },
         { id: "upsc-signature", name: "UPSC Signature", minKB: 20, maxKB: 100, w: 450, h: 500, signature: true, hint: "UPSC signature: sign three times, one below the other, in black ink on plain white paper. 20–100 KB, JPG. Background is cleaned to white automatically." },
-        { id: "passport",  name: "Passport",  minKB: 10, maxKB: 250, w: 630, h: 810, hint: "Indian passport photo: 35 × 45 mm, online ICAO size 630 × 810 px, plain white background. At a Passport Seva Kendra in India your photo is taken at the counter. The 2 × 2 inch square is for OCI/visa, not passport." },
+        { id: "passport",  name: "Passport",  minKB: 10, maxKB: 250, w: 630, h: 810, dimsExact: true, hint: "Indian passport photo: 35 × 45 mm (630 × 810 px), JPG up to 250 KB, plain white background. At a Passport Seva Kendra in India your photo is taken at the counter. The 2 × 2 inch square is for OCI/visa, not passport." },
         { id: "neet",      name: "NEET",      minKB: 10, maxKB: 200, w: 413, h: 531, hint: "NEET UG photo: 10\u2013200 KB, JPG, white background, face about 80% of the photo with both ears visible, no mask. Use a recent photo. NTA does not fix a pixel size \u2014 this preset uses a passport shape." },
         { id: "neet-signature", name: "NEET Signature", minKB: 10, maxKB: 100, w: 350, h: 150, signature: true, hint: "NEET UG signature: 10\u2013100 KB, JPG, clearly legible. Background is cleaned to white automatically \u2014 sign on plain white paper with a dark pen." },
         { id: "jee-main",  name: "JEE Main",  minKB: 10, maxKB: 200, w: 413, h: 531, hint: "JEE Main photo: 10–200 KB, JPG, colour, white background, face about 80% of the photo with both ears visible, no mask. Use a recent photo. NTA does not fix a pixel size — this preset uses a passport shape." },
@@ -1487,7 +1570,7 @@
         { id: "ctet-signature", name: "CTET Signature", minKB: 3, maxKB: 30, w: 413, h: 177, signature: true, hint: "CTET signature: 3–30 KB, JPG, 3.5 × 1.5 cm. Background is cleaned to white automatically — sign on plain white paper with a dark pen." },
         { id: "agniveer",  name: "Agniveer",  minKB: 10, maxKB: 20, w: 276, h: 354, hint: "Indian Army Agniveer photo: 10\u201320 KB, JPG, scanned passport size photo, recent, face clearly visible. The Army does not fix a pixel size \u2014 this preset uses a passport shape. If your form shows a different range under the upload box, use Custom size." },
         { id: "agniveer-signature", name: "Agniveer Signature", minKB: 5, maxKB: 10, w: 350, h: 150, signature: true, hint: "Indian Army Agniveer signature: 5\u201310 KB, JPG, scanned signature in your normal running handwriting. Background is cleaned to white automatically \u2014 sign on plain white paper with a black or blue pen." },
-        { id: "signature", name: "Signature", minKB: 10, maxKB: 20,  w: 140, h: 60, signature: true, hint: "Signature: 10–20 KB, 140 × 60 px preferred. Background is cleaned to white automatically — sign on plain white paper for best results." },
+        { id: "signature", name: "Signature", minKB: 10, maxKB: 20,  w: 140, h: 60, dimsExact: true, signature: true, hint: "Signature: 10–20 KB, 140 × 60 px. Background is cleaned to white automatically — sign on plain white paper for best results." },
         { id: "thumb",     name: "Left Thumb Impression", minKB: 20, maxKB: 50, w: 240, h: 240, dimsExact: true, thumb: true, hint: "IBPS left thumb impression: 20–50 KB, 240 × 240 px (3 × 3 cm), JPG. Background is cleaned to white automatically." },
         { id: "declaration", name: "Handwritten Declaration", minKB: 50, maxKB: 100, w: 800, h: 400, dimsExact: true, declaration: true, hint: "IBPS handwritten declaration: 50–100 KB, 800 × 400 px (10 × 5 cm), JPG. Background is cleaned to white automatically — write on plain white paper with black ink." },
         { id: "custom",    name: "Custom size", minKB: 0, maxKB: 50, w: 0, h: 0, hint: "Set your own minimum and maximum size in KB below." }
@@ -1581,42 +1664,6 @@
       }
       $("presetHint").textContent = currentPreset.hint;
       updatePresetExtra(currentPreset);
-
-      /* Hash wala preset chuno (SEO page se aane par tool pehle se set mile).
-         Bina scroll kiye, taaki page khulte hi jhatka na lage. */
-      function applyHashPreset() {
-        var tool = toolFromHash();
-        var wanted = presetFromHash();
-        if (!wanted || (tool !== "photo" && tool !== "checker")) return;
-        var customMax = null;
-        var m = /^custom-(\d+)$/.exec(wanted);
-        if (m) { customMax = parseInt(m[1], 10); wanted = "custom"; }
-        var p = null;
-        PRESETS.forEach(function (x) { if (x.id === wanted) p = x; });
-        if (!p) return;
-        if (tool === "photo") {
-          currentPreset = p;
-          chipsBox.querySelectorAll(".chip").forEach(function (c, i) {
-            c.setAttribute("aria-pressed", PRESETS[i] === p ? "true" : "false");
-          });
-          $("presetHint").textContent = p.hint;
-          $("customSizeRow").hidden = p.id !== "custom";
-          if (p.id === "custom" && customMax) { $("customMin").value = "0"; $("customMax").value = String(customMax); }
-          if (p.signature || p.thumb || p.declaration) setWhiteBg(true);
-          updatePresetExtra(p);
-          hidePhotoResult();
-        } else if (typeof checkerChipsBox !== "undefined" && checkerChipsBox) {
-          checkerPreset = p;
-          checkerChipsBox.querySelectorAll(".chip").forEach(function (c, i) {
-            c.setAttribute("aria-pressed", PRESETS[i] === p ? "true" : "false");
-          });
-          $("checkerPresetHint").textContent = p.hint;
-          $("checkerCustomRow").hidden = p.id !== "custom";
-          if (p.id === "custom" && customMax) { $("checkerCustomMin").value = "0"; $("checkerCustomMax").value = String(customMax); }
-          if (typeof runChecker === "function") runChecker();
-        }
-      }
-      applyHashPreset();
 
       function setWhiteBg(on) {
         whiteBg = on;
@@ -1800,7 +1847,7 @@
               (range.minKB > 0 ? "inside the " + range.minKB + "–" + range.maxKB + " KB range" : "under the " + range.maxKB + " KB limit") +
               (inRange ? "" : " (could not fit the range exactly)")));
             list.appendChild(checkItem(true, "Format JPG — accepted by every form"));
-            var dimsMatch = !currentPreset.dimsExact || (best.w === currentPreset.w && best.h === currentPreset.h);
+            var dimsMatch = currentPreset.w <= 0 || (best.w === currentPreset.w && best.h === currentPreset.h);
             list.appendChild(checkItem(dimsMatch, "Dimensions " + best.w + " × " + best.h + " px" +
               (dimsMatch ? "" : " — smaller than the form size " + currentPreset.w + " × " + currentPreset.h + " px, a strict form may reject it") +
               (padded ? " · file padded to reach the minimum size" : "")));
@@ -2630,7 +2677,6 @@
         checkerChipsBox.appendChild(b);
       });
       $("checkerPresetHint").textContent = checkerPreset.hint;
-      applyHashPreset();
       $("checkerCustomMin").addEventListener("input", runChecker);
       $("checkerCustomMax").addEventListener("input", runChecker);
 
@@ -3847,6 +3893,54 @@
           });
         });
       }
+    </script>
+    <script>
+      /* Category pills + search box filter.
+         Tool ka kaam purana wala hi hai, ye sirf card dikhata-chhupata hai. */
+      (function () {
+        var cats = document.querySelectorAll(".cat");
+        var cards = document.querySelectorAll(".tab");
+        var guides = document.getElementById("guideSection");
+        var guideCards = document.querySelectorAll(".guide-card");
+        var search = document.getElementById("toolSearch");
+        var noResult = document.getElementById("toolNoResult");
+        var cat = "all";
+
+        function applyFilter() {
+          var q = search ? search.value.trim().toLowerCase() : "";
+          var anyCard = false;
+          cards.forEach(function (card) {
+            var inCat = cat === "all" || (card.dataset.cat || "").split(" ").indexOf(cat) !== -1;
+            var text = (card.textContent + " " + (card.dataset.search || "")).toLowerCase();
+            var show = inCat && (!q || text.indexOf(q) !== -1);
+            card.style.display = show ? "" : "none";
+            if (show) anyCard = true;
+          });
+          var anyGuide = false;
+          guideCards.forEach(function (g) {
+            var show = !q || g.textContent.toLowerCase().indexOf(q) !== -1;
+            g.style.display = show ? "" : "none";
+            if (show) anyGuide = true;
+          });
+          var guidesShown = !!guides && (cat === "all" || cat === "guide") && anyGuide;
+          if (guides) guides.style.display = guidesShown ? "" : "none";
+          if (noResult) noResult.hidden = anyCard || guidesShown;
+        }
+
+        cats.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            cat = btn.dataset.cat;
+            cats.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+            applyFilter();
+            if (cat === "guide" && guides && guides.scrollIntoView) guides.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        });
+        if (search) {
+          search.addEventListener("input", applyFilter);
+          search.addEventListener("search", applyFilter);
+        }
+        applyFilter();
+      })();
     </script>
   </body>
 </html>
