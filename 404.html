@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page nahi mila — Formwala.in</title>
+    <meta name="robots" content="noindex" />
+    <script>
+      /* Saaf URL (/ssc-signature-resize/ ya /merge-pdf) ko asli .html page par bhejo. */
+      (function () {
+        var path = window.location.pathname.replace(/\/+$/, "");
+        if (path && path !== "/" && !/\.html$/i.test(path)) {
+          window.location.replace(path + ".html" + window.location.search + window.location.hash);
+        }
+      })();
+    </script>
+  </head>
+  <body style="font-family:system-ui,sans-serif;text-align:center;padding:48px 16px;color:#15211b">
+    <h1>Ye page nahi mila</h1>
+    <p>Photo aur PDF ke free tool yahan hain:</p>
+    <p><a href="/" style="font-weight:700">Formwala.in kholo</a></p>
+  </body>
+</html>
