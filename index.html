@@ -92,6 +92,13 @@
         line-height: 1.5;
       }
       .wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px 48px; }
+      /* Laptop/computer par chauda content, side ka khali hissa kam */
+      @media (min-width: 900px) {
+        .wrap { max-width: 1180px; padding: 28px 32px 56px; }
+        .tool-search { max-width: 640px; }
+        .guide-grid { grid-template-columns: repeat(4, 1fr); }
+        .panel { max-width: 840px; margin-left: auto; margin-right: auto; }
+      }
 
       header.top { text-align: center; padding: 10px 4px 4px; margin-bottom: 14px; }
       header.top .eyebrow {
