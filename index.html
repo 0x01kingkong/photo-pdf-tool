@@ -1502,9 +1502,15 @@
       var TOOL_HASH = { photo: "photo", topdf: "photo-to-pdf", compress: "compress-pdf", merge: "merge-pdf", crop: "crop", protect: "pdf-password", datestamp: "date-on-photo", checker: "photo-checker", scan: "scan", pdf2jpg: "pdf-to-jpg", compressimg: "compress-image", convertimg: "convert", rotate: "rotate", idmerge: "id-merge", pdfsplit: "split-pdf", passportsheet: "passport-sheet" };
       var HASH_TOOL = {};
       Object.keys(TOOL_HASH).forEach(function (k) { HASH_TOOL[TOOL_HASH[k]] = k; HASH_TOOL[k] = k; });
+      function hashParts() {
+        return (window.location.hash || "").replace(/^#/, "").toLowerCase().split("/");
+      }
       function toolFromHash() {
-        var h = (window.location.hash || "").replace(/^#/, "").toLowerCase();
-        return HASH_TOOL[h] || null;
+        return HASH_TOOL[hashParts()[0]] || null;
+      }
+      function presetFromHash() {
+        var parts = hashParts();
+        return parts.length > 1 && parts[1] ? parts[1] : null;
       }
       function openToolTab(name, push) {
         if (!TOOL_HASH[name]) name = "photo";
@@ -1544,11 +1550,12 @@
         var name = toolFromHash() || "photo";
         leaveCropReset();
         openToolTab(name, false);
+        if (typeof applyHashPreset === "function") applyHashPreset();
       });
       /* Deep link: #merge-pdf jaisa link seedha wahi tool khole. */
       (function () {
         var start = toolFromHash();
-        if (start) openToolTab(start, false);
+        if (start) { openToolTab(start, false); if (typeof applyHashPreset === "function") setTimeout(applyHashPreset, 0); }
         else if (window.history && history.replaceState) history.replaceState(null, "", "#photo");
       })();
 
@@ -1558,10 +1565,10 @@
       var PRESETS = [
         { id: "ssc",       name: "SSC Signature", minKB: 10, maxKB: 20, w: 709, h: 236, signature: true, hint: "SSC signature: 10–20 KB, about 6 × 2 cm, JPG. SSC photo is taken live in the form — only the signature is uploaded. Background is cleaned to white automatically." },
         { id: "railway",   name: "Railway Signature", minKB: 30, maxKB: 49, w: 413, h: 236, signature: true, hint: "Railway (RRB) signature: 30–49 KB, JPG, at least 140 × 60 px. RRB photo is taken live in the form — only the signature is uploaded. Background is cleaned to white automatically." },
-        { id: "banking",   name: "Banking",   minKB: 20, maxKB: 50,  w: 200, h: 230, dimsExact: true, hint: "Bank exam photo (IBPS / SBI): 20–50 KB, 200 × 230 px, 4.5 × 3.5 cm." },
-        { id: "upsc",      name: "UPSC",      minKB: 20, maxKB: 200, w: 413, h: 531, dimsExact: true, hint: "UPSC photo: 20–200 KB, JPG, plain white background, face covering most of the frame. Do not write name, date or signature on the photo." },
+        { id: "banking",   name: "Banking",   minKB: 20, maxKB: 50,  w: 200, h: 230, hint: "Bank exam photo (IBPS / SBI): 20–50 KB, 200 × 230 px preferred, 4.5 × 3.5 cm." },
+        { id: "upsc",      name: "UPSC",      minKB: 20, maxKB: 200, w: 413, h: 531, hint: "UPSC photo: 20–200 KB, JPG, plain white background, face covering most of the frame. Do not write name, date or signature on the photo." },
         { id: "upsc-signature", name: "UPSC Signature", minKB: 20, maxKB: 100, w: 450, h: 500, signature: true, hint: "UPSC signature: sign three times, one below the other, in black ink on plain white paper. 20–100 KB, JPG. Background is cleaned to white automatically." },
-        { id: "passport",  name: "Passport",  minKB: 10, maxKB: 250, w: 630, h: 810, dimsExact: true, hint: "Indian passport photo: 35 × 45 mm (630 × 810 px), JPG up to 250 KB, plain white background. At a Passport Seva Kendra in India your photo is taken at the counter. The 2 × 2 inch square is for OCI/visa, not passport." },
+        { id: "passport",  name: "Passport",  minKB: 10, maxKB: 250, w: 630, h: 810, hint: "Indian passport photo: 35 × 45 mm, online ICAO size 630 × 810 px, plain white background. At a Passport Seva Kendra in India your photo is taken at the counter. The 2 × 2 inch square is for OCI/visa, not passport." },
         { id: "neet",      name: "NEET",      minKB: 10, maxKB: 200, w: 413, h: 531, hint: "NEET UG photo: 10\u2013200 KB, JPG, white background, face about 80% of the photo with both ears visible, no mask. Use a recent photo. NTA does not fix a pixel size \u2014 this preset uses a passport shape." },
         { id: "neet-signature", name: "NEET Signature", minKB: 10, maxKB: 100, w: 350, h: 150, signature: true, hint: "NEET UG signature: 10\u2013100 KB, JPG, clearly legible. Background is cleaned to white automatically \u2014 sign on plain white paper with a dark pen." },
         { id: "jee-main",  name: "JEE Main",  minKB: 10, maxKB: 200, w: 413, h: 531, hint: "JEE Main photo: 10–200 KB, JPG, colour, white background, face about 80% of the photo with both ears visible, no mask. Use a recent photo. NTA does not fix a pixel size — this preset uses a passport shape." },
@@ -1570,7 +1577,7 @@
         { id: "ctet-signature", name: "CTET Signature", minKB: 3, maxKB: 30, w: 413, h: 177, signature: true, hint: "CTET signature: 3–30 KB, JPG, 3.5 × 1.5 cm. Background is cleaned to white automatically — sign on plain white paper with a dark pen." },
         { id: "agniveer",  name: "Agniveer",  minKB: 10, maxKB: 20, w: 276, h: 354, hint: "Indian Army Agniveer photo: 10\u201320 KB, JPG, scanned passport size photo, recent, face clearly visible. The Army does not fix a pixel size \u2014 this preset uses a passport shape. If your form shows a different range under the upload box, use Custom size." },
         { id: "agniveer-signature", name: "Agniveer Signature", minKB: 5, maxKB: 10, w: 350, h: 150, signature: true, hint: "Indian Army Agniveer signature: 5\u201310 KB, JPG, scanned signature in your normal running handwriting. Background is cleaned to white automatically \u2014 sign on plain white paper with a black or blue pen." },
-        { id: "signature", name: "Signature", minKB: 10, maxKB: 20,  w: 140, h: 60, dimsExact: true, signature: true, hint: "Signature: 10–20 KB, 140 × 60 px. Background is cleaned to white automatically — sign on plain white paper for best results." },
+        { id: "signature", name: "Signature", minKB: 10, maxKB: 20,  w: 140, h: 60, signature: true, hint: "Signature: 10–20 KB, 140 × 60 px preferred. Background is cleaned to white automatically — sign on plain white paper for best results." },
         { id: "thumb",     name: "Left Thumb Impression", minKB: 20, maxKB: 50, w: 240, h: 240, dimsExact: true, thumb: true, hint: "IBPS left thumb impression: 20–50 KB, 240 × 240 px (3 × 3 cm), JPG. Background is cleaned to white automatically." },
         { id: "declaration", name: "Handwritten Declaration", minKB: 50, maxKB: 100, w: 800, h: 400, dimsExact: true, declaration: true, hint: "IBPS handwritten declaration: 50–100 KB, 800 × 400 px (10 × 5 cm), JPG. Background is cleaned to white automatically — write on plain white paper with black ink." },
         { id: "custom",    name: "Custom size", minKB: 0, maxKB: 50, w: 0, h: 0, hint: "Set your own minimum and maximum size in KB below." }
@@ -1664,6 +1671,34 @@
       }
       $("presetHint").textContent = currentPreset.hint;
       updatePresetExtra(currentPreset);
+      /* Deep link preset: #photo/ssc, #photo/custom-50, #photo-checker/banking.
+         Landing page ke button seedha sahi preset par tool kholte hain. */
+      function applyHashPreset() {
+        var slug = presetFromHash();
+        if (!slug) return;
+        var tool = toolFromHash();
+        var customMatch = slug.match(/^custom-(\d+)$/);
+        var targetId = customMatch ? "custom" : slug;
+        var idx = -1;
+        PRESETS.forEach(function (p, i) { if (p.id === targetId) idx = i; });
+        if (idx < 0) return;
+        var p = PRESETS[idx];
+        if (tool === "checker") {
+          checkerPreset = p;
+          checkerChipsBox.querySelectorAll(".chip").forEach(function (c, i) { c.setAttribute("aria-pressed", i === idx ? "true" : "false"); });
+          $("checkerPresetHint").textContent = p.hint;
+          $("checkerCustomRow").hidden = p.id !== "custom";
+          if (customMatch) { $("checkerCustomMin").value = 0; $("checkerCustomMax").value = customMatch[1]; }
+        } else {
+          currentPreset = p;
+          chipsBox.querySelectorAll(".chip").forEach(function (c, i) { c.setAttribute("aria-pressed", i === idx ? "true" : "false"); });
+          $("presetHint").textContent = p.hint;
+          $("customSizeRow").hidden = p.id !== "custom";
+          if (customMatch) { $("customMin").value = 0; $("customMax").value = customMatch[1]; }
+          if (p.signature || p.thumb || p.declaration) setWhiteBg(true);
+          updatePresetExtra(p);
+        }
+      }
 
       function setWhiteBg(on) {
         whiteBg = on;
@@ -1847,7 +1882,7 @@
               (range.minKB > 0 ? "inside the " + range.minKB + "–" + range.maxKB + " KB range" : "under the " + range.maxKB + " KB limit") +
               (inRange ? "" : " (could not fit the range exactly)")));
             list.appendChild(checkItem(true, "Format JPG — accepted by every form"));
-            var dimsMatch = currentPreset.w <= 0 || (best.w === currentPreset.w && best.h === currentPreset.h);
+            var dimsMatch = !currentPreset.dimsExact || (best.w === currentPreset.w && best.h === currentPreset.h);
             list.appendChild(checkItem(dimsMatch, "Dimensions " + best.w + " × " + best.h + " px" +
               (dimsMatch ? "" : " — smaller than the form size " + currentPreset.w + " × " + currentPreset.h + " px, a strict form may reject it") +
               (padded ? " · file padded to reach the minimum size" : "")));
