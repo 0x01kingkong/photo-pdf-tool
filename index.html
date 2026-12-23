@@ -399,10 +399,36 @@
       .tab:hover { transform: translateY(-2px); }
       .panel { box-shadow: 0 18px 42px rgba(5,46,34,.14); border-radius: 20px; }
       .btn.primary { font-size: 17px; padding: 15px; border-radius: 999px; }
+      /* Redesign v26: nav, colourful cards, how-it-works */
+      .topnav { display: flex; justify-content: space-between; align-items: center; background: #ffffff; border-radius: 16px; padding: 12px 16px; margin-bottom: 14px; box-shadow: 0 8px 22px rgba(5,46,34,.10); }
+      .brand { font-weight: 900; font-size: 21px; display: flex; align-items: center; gap: 9px; }
+      .brand .dotin { color: #0b7a4b; }
+      .brand-mark { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg,#0a6b43,#0d9488); color: #fff; text-align: center; line-height: 34px; font-size: 18px; }
+      .free-badge { background: #e5322d; color: #fff; border-radius: 999px; padding: 7px 15px; font-weight: 900; font-size: 12px; }
+      .tabs .tab:nth-child(4n+1) { border-top-color: #e5322d; }
+      .tabs .tab:nth-child(4n+2) { border-top-color: #2563eb; }
+      .tabs .tab:nth-child(4n+3) { border-top-color: #059669; }
+      .tabs .tab:nth-child(4n) { border-top-color: #d97706; }
+      .guide-card { border-radius: 14px; }
+      .guide-grid .guide-card:nth-child(3n+1) { background: linear-gradient(135deg,#e7f8ee,#ffffff); }
+      .guide-grid .guide-card:nth-child(3n+2) { background: linear-gradient(135deg,#e3f0ff,#ffffff); }
+      .guide-grid .guide-card:nth-child(3n) { background: linear-gradient(135deg,#f3e8ff,#ffffff); }
+      .how { background: linear-gradient(135deg,#04231a,#0b5c43); color: #fff; border-radius: 20px; padding: 24px 18px; margin: 22px 0; }
+      .how h2 { margin: 0 0 4px; }
+      .how .gsub { color: #bfe3d2; }
+      .how-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 14px; }
+      @media (max-width: 640px) { .how-grid { grid-template-columns: 1fr; } }
+      .how-step { background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.22); border-radius: 14px; padding: 16px; }
+      .how-step b { display: block; font-size: 26px; color: #5eead4; margin-bottom: 6px; }
+      .how-step strong { display: block; font-size: 15px; }
+      .how-step small { display: block; color: #bfe3d2; margin-top: 4px; }
+      .panel { overflow: hidden; }
+      .panel input, .panel select { max-width: 100%; }
     </style>
   </head>
   <body>
     <div class="wrap">
+      <nav class="topnav"><span class="brand"><span class="brand-mark">F</span>Formwala<span class="dotin">.in</span></span><span class="free-badge">100% FREE</span></nav>
       <header class="top">
         <span class="eyebrow">★ India's Form Toolkit</span>
         <h1>Form photo. <span class="dotin">Perfect size.</span> In seconds.</h1>
@@ -1325,6 +1351,15 @@
         </div>
       </section>
 
+      <section class="how" aria-label="How it works">
+        <h2>How it works</h2>
+        <p class="gsub">Three simple steps. No account needed.</p>
+        <div class="how-grid">
+          <div class="how-step"><b>1</b><strong>Pick your exam</strong><small>SSC, NEET, UPSC, Banking and more</small></div>
+          <div class="how-step"><b>2</b><strong>Drop your photo</strong><small>Size and KB set automatically</small></div>
+          <div class="how-step"><b>3</b><strong>Download &amp; upload</strong><small>Ready for the form, first try</small></div>
+        </div>
+      </section>
       <section class="guides" id="guideSection" aria-label="Form guides">
         <h2>Form Guide</h2>
         <p class="gsub">The right photo and signature size for every form — read the guide first, then use the tool.</p>
