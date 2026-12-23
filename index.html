@@ -431,6 +431,18 @@
       header.top .tagline { margin-left: auto; margin-right: auto; max-width: 640px; }
       .hero-proof { margin: 20px 0 16px; }
       header.top .trust { justify-content: center; }
+      /* Tool cards v30: colourful gradients */
+      .tabs .tab { border: none; }
+      .tabs .tab:nth-child(4n+1) { background: linear-gradient(135deg,#ffe1e0,#fff5f5); }
+      .tabs .tab:nth-child(4n+2) { background: linear-gradient(135deg,#dbeafe,#f5f9ff); }
+      .tabs .tab:nth-child(4n+3) { background: linear-gradient(135deg,#d1fae5,#f3fff9); }
+      .tabs .tab:nth-child(4n) { background: linear-gradient(135deg,#fef3c7,#fffaf0); }
+      .tabs .tab .ico { color: #ffffff; box-shadow: 0 8px 18px rgba(0,0,0,.18); }
+      .tabs .tab:nth-child(4n+1) .ico { background: linear-gradient(135deg,#e5322d,#f97316); }
+      .tabs .tab:nth-child(4n+2) .ico { background: linear-gradient(135deg,#2563eb,#38bdf8); }
+      .tabs .tab:nth-child(4n+3) .ico { background: linear-gradient(135deg,#059669,#2dd4bf); }
+      .tabs .tab:nth-child(4n) .ico { background: linear-gradient(135deg,#d97706,#facc15); }
+      .tabs .tab[aria-selected="true"] { outline: 3px solid #0b7a4b; outline-offset: 2px; }
     </style>
   </head>
   <body>
