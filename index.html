@@ -43,8 +43,8 @@
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
 
       :root {
-        --bg: #f3faf5;
-        --page-grad: radial-gradient(900px 420px at 50% -120px, #c9f0d8 0%, rgba(201,240,216,0) 70%), linear-gradient(180deg, #e7f7ec 0%, #f3faf5 380px, #ffffff 100%);
+        --bg: #e9f6ee;
+        --page-grad: radial-gradient(900px 480px at 15% -80px, rgba(45,212,191,.45) 0%, rgba(45,212,191,0) 65%), radial-gradient(820px 460px at 90% 0%, rgba(96,165,250,.40) 0%, rgba(96,165,250,0) 65%), radial-gradient(760px 520px at 50% 110%, rgba(251,191,36,.28) 0%, rgba(251,191,36,0) 65%), linear-gradient(180deg, #dcf5e6 0%, #e9f6ee 420px, #fdf6e9 100%);
         --grad: linear-gradient(135deg, #0a6b43 0%, #0d9488 100%);
         --surface: #ffffff;
         --surface-2: #f3f6f3;
@@ -86,6 +86,7 @@
         margin: 0;
         background-color: var(--bg);
         background-image: var(--page-grad);
+        background-attachment: fixed;
         color: var(--ink);
         font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
         line-height: 1.5;
