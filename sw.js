@@ -1,5 +1,5 @@
 /* Formwala.in Service Worker — offline support + app-like caching */
-var CACHE_NAME = "formwala-v37";
+var CACHE_NAME = "formwala-v38";
 var PRECACHE_URLS = [
   "/",
   "/index.html",
@@ -34,6 +34,10 @@ var PRECACHE_URLS = [
   "/icon-192.png",
   "/icon-512.png",
   "/icon-maskable-512.png"
+  "/split-pdf.html",
+  "/rotate-pdf.html",
+  "/pdf-to-jpg.html",
+  "/llms.txt",
 ];
 
 self.addEventListener("install", function (event) {

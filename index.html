@@ -450,7 +450,8 @@
       #scanOpen { background: linear-gradient(135deg,#0a6b43,#0d9488); box-shadow: 0 12px 26px rgba(11,122,75,.35); }
       #scanPickBtn { background: linear-gradient(135deg,#f97316,#e5322d); box-shadow: 0 12px 26px rgba(229,50,45,.32); margin-top: 12px; }
     </style>
-  </head>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Formwala.in — Free Photo & PDF Tools", "url": "https://formwala.in/", "description": "Free photo and PDF tools for Indian form filling — resize photo and signature for SSC, Railway, Banking, UPSC, NEET, JEE Main, CTET, Agniveer and Passport forms, photo to PDF, compress PDF, merge PDF, crop photo, add date on photo. No sign-up, no watermark, files never leave your phone.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+</head>
   <body>
     <div class="wrap">
       <header class="top">
@@ -628,6 +629,13 @@
             <button class="btn share" id="photoShare">Share — WhatsApp / Email</button>
           </div>
           <p class="status" id="photoShareStatus" role="status"></p>
+        </div>
+        <div class="result" id="batchBox" style="display:block">
+          <h3>Batch resize — many photos at once</h3>
+          <p class="hint">For cyber cafes and form filling: pick the preset above, then choose many photos. Each photo is resized to the same size, one download link per photo. Files never leave your phone.</p>
+          <input type="file" id="batchInput" accept="image/*" multiple />
+          <p class="status" id="batchStatus" role="status"></p>
+          <ul class="file-list" id="batchList"></ul>
         </div>
       </section>
 
@@ -4059,6 +4067,56 @@
           search.addEventListener("search", applyFilter);
         }
         applyFilter();
+      /* Batch resize: many photos, same preset, one download link each. */
+      (function () {
+        var input = $("batchInput"); if (!input) return;
+        input.addEventListener("change", async function () {
+          var files = Array.prototype.slice.call(input.files || []);
+          var list = $("batchList"); list.innerHTML = "";
+          if (!files.length) return;
+          var range = presetRange();
+          var maxBytes = range.maxKB * 1024, minBytes = range.minKB * 1024;
+          setStatus($("batchStatus"), "Working on " + files.length + " photo(s)…");
+          var done = 0;
+          for (var i = 0; i < files.length; i++) {
+            var f = files[i];
+            try {
+              var loaded = await loadUsableImage(f); var img = loaded.img;
+              var tw, th;
+              if (currentPreset.w > 0) { tw = currentPreset.w; th = currentPreset.h; }
+              else { var cap = 2000, r = Math.min(1, cap / Math.max(img.naturalWidth, img.naturalHeight)); tw = Math.round(img.naturalWidth * r); th = Math.round(img.naturalHeight * r); }
+              var scale = Math.max(tw / img.naturalWidth, th / img.naturalHeight);
+              var cw = Math.round(tw / scale), ch = Math.round(th / scale);
+              var sx = Math.round((img.naturalWidth - cw) / 2), sy = Math.round((img.naturalHeight - ch) / 2);
+              var c = document.createElement("canvas"); c.width = tw; c.height = th;
+              var ctx = c.getContext("2d"); ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, tw, th);
+              ctx.drawImage(img, sx, sy, cw, ch, 0, 0, tw, th);
+              if (whiteBg) whitenCanvas(ctx, tw, th);
+              var lo = 0.05, hi = 0.95, cand = null;
+              for (var q = 0; q < 9; q++) { var qq = (lo + hi) / 2; var b = await canvasBlob(c, qq); if (!b) break; if (b.size <= maxBytes) { cand = b; lo = qq; } else hi = qq; }
+              if (!cand) { var tiny = await canvasBlob(c, 0.05); if (tiny && tiny.size <= maxBytes) cand = tiny; }
+              if (!cand) throw new Error("too big");
+              var finalBlob = cand;
+              if (minBytes > 0 && finalBlob.size < minBytes) {
+                var buf = await finalBlob.arrayBuffer();
+                finalBlob = new Blob([padJpeg(buf, minBytes + 40)], { type: "image/jpeg" });
+              }
+              var name = (f.name || "photo").replace(/\.[^.]+$/, "") + "-" + currentPreset.id + ".jpg";
+              var li = document.createElement("li");
+              var a = document.createElement("a");
+              a.href = URL.createObjectURL(finalBlob); a.download = name;
+              a.textContent = "Download " + name + " (" + fmtBytes(f.size) + " → " + fmtBytes(finalBlob.size) + ")";
+              li.appendChild(a); list.appendChild(li); done++;
+            } catch (e) {
+              var li2 = document.createElement("li");
+              li2.textContent = (f.name || "photo") + " — could not resize, try it one by one above.";
+              list.appendChild(li2);
+            }
+          }
+          setStatus($("batchStatus"), done + " of " + files.length + " photo(s) ready. Tap each link to download.");
+          input.value = "";
+        });
+      })();
       })();
     </script>
   </body>

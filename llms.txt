@@ -1,0 +1,34 @@
+# Formwala.in
+
+> Free photo and PDF tools for Indian exam and job forms. No sign-up, no watermark, no ads. Files are processed inside the user's browser and never uploaded to a server.
+
+## Tools
+- [Resize Photo](https://formwala.in/#photo): Resize photo and signature to exact KB and pixel size for SSC, Railway, Banking, UPSC, NEET, JEE, CTET, Agniveer, UP Police and Passport forms. Batch resize for many photos at once.
+- [Photo Checker](https://formwala.in/#photo-checker): Check if a photo matches a form's size and format before uploading.
+- [Photo to PDF](https://formwala.in/#photo-to-pdf): Make one PDF from photos.
+- [Merge PDF](https://formwala.in/merge-pdf.html): Join PDF files into one.
+- [Compress PDF](https://formwala.in/compress-pdf.html): Reduce PDF file size for form uploads.
+- [Split PDF](https://formwala.in/split-pdf.html): Take out selected pages from a PDF.
+- [Rotate PDF](https://formwala.in/rotate-pdf.html): Turn sideways pages straight.
+- [PDF to JPG](https://formwala.in/pdf-to-jpg.html): Convert PDF pages to JPG images.
+- [Photo Resize 20 KB](https://formwala.in/photo-resize-20kb.html)
+- [Photo Resize 50 KB](https://formwala.in/photo-resize-50kb.html)
+- [Signature Resize 20 KB](https://formwala.in/signature-resize-20kb.html)
+- [SSC Signature Resize](https://formwala.in/ssc-signature-resize.html)
+
+## Form guides
+- [SSC Photo & Signature Size](https://formwala.in/ssc-photo-size.html)
+- [Railway Photo & Signature Size](https://formwala.in/railway-photo-size.html)
+- [Banking Photo Size](https://formwala.in/banking-photo-size.html)
+- [UPSC Photo & Signature Size](https://formwala.in/upsc-photo-size.html)
+- [NEET Photo & Signature Size](https://formwala.in/neet-photo-size.html)
+- [JEE Main Photo & Signature Size](https://formwala.in/jee-main-photo-size.html)
+- [CTET Photo & Signature Size](https://formwala.in/ctet-photo-size.html)
+- [Agniveer Photo Size](https://formwala.in/agniveer-photo-size.html)
+- [UP Police Photo & Signature Size](https://formwala.in/up-police-photo-size.html)
+- [Passport Photo Size](https://formwala.in/passport-photo-size.html)
+
+## About
+- [About](https://formwala.in/about.html)
+- [Privacy Policy](https://formwala.in/privacy.html)
+- [Terms & Conditions](https://formwala.in/terms.html)
