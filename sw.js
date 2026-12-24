@@ -1,5 +1,5 @@
 /* Formwala.in Service Worker — offline support + app-like caching */
-var CACHE_NAME = "formwala-v35";
+var CACHE_NAME = "formwala-v36";
 var PRECACHE_URLS = [
   "/",
   "/index.html",
@@ -15,6 +15,7 @@ var PRECACHE_URLS = [
   "/ctet-photo-size.html",
   "/agniveer-photo-size.html",
   "/privacy.html",
+  "/terms.html",
   "/merge-pdf.html",
   "/compress-pdf.html",
   "/signature-resize-20kb.html",
@@ -29,6 +30,7 @@ var PRECACHE_URLS = [
   "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",
   "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js",
   "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js",
+  "/og-banner.png",
   "/icon-192.png",
   "/icon-512.png",
   "/icon-maskable-512.png"
