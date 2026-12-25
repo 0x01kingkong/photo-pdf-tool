@@ -21,6 +21,10 @@
 - [Signature Resize 20 KB](https://formwala.in/signature-resize-20kb.html)
 - [SSC Signature Resize](https://formwala.in/ssc-signature-resize.html)
 
+- [Scan Enhance](https://formwala.in/scan-enhance.html): Clean a grey or dark document photo — whiten paper, contrast, black and white mode, download JPG or PDF.
+- [ID Card Front & Back](https://formwala.in/id-card-collage.html): Put Aadhaar, PAN or voter ID front and back photos on one A4 page, download PDF.
+- [Batch Scan](https://formwala.in/batch-scan.html): Scan many pages with camera or gallery photos into one PDF.
+
 ## Form guides
 - [SSC Photo & Signature Size](https://formwala.in/ssc-photo-size.html)
 - [Railway Photo & Signature Size](https://formwala.in/railway-photo-size.html)
