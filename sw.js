@@ -37,6 +37,9 @@ var PRECACHE_URLS = [
   "/bihar-ssc-photo-size.html",
   "/mp-police-photo-size.html",
   "/rajasthan-police-photo-size.html",
+  "/uptet-photo-size.html",
+  "/bihar-stet-photo-size.html",
+  "/haryana-police-photo-size.html",
   "/manifest.json",
   /* CDN libraries bhi precache — pehli baar offline khule toh bhi PDF tools chalein */
   "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js",

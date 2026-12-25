@@ -460,25 +460,13 @@
       #scanOpen, #scanPickBtn { width: 100%; padding: 16px; font-size: 17px; font-weight: 900; border-radius: 999px; border: none; color: #ffffff; }
       #scanOpen { background: linear-gradient(135deg,#0a6b43,#0d9488); box-shadow: 0 12px 26px rgba(11,122,75,.35); }
       #scanPickBtn { background: linear-gradient(135deg,#f97316,#e5322d); box-shadow: 0 12px 26px rgba(229,50,45,.32); margin-top: 12px; }
-
-      /* Gemini batch: slim home, big result, preset toggle */
-      .size-compare .size-card .v{font-size:30px;font-weight:900}
-      .result .actions{display:flex;flex-direction:column;gap:10px}
-      .result .actions .btn[id$="Download"],.result .actions .btn[id$="DownloadAll"]{width:100%;min-height:52px;font-size:18px;font-weight:900;background:linear-gradient(135deg,#0a6b43,#0d9488);color:#fff;border:none}
-      .result .actions .btn.share{width:100%;min-height:48px}
-      .preset-toggle{display:flex;gap:8px;margin:0 0 10px}
-      .preset-toggle button{flex:1;min-height:48px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:800;font-size:16px;cursor:pointer}
-      .preset-toggle button[aria-pressed="true"]{background:#0a6b43;color:#fff;border-color:#0a6b43}
-      #presetOther{width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);padding:10px;font-size:16px;margin-top:10px;background:#fff}
-      #viewAllTools{width:100%;min-height:52px;border-radius:14px;border:2px solid #0a6b43;background:#fff;color:#0a6b43;font-weight:900;font-size:17px;margin:6px 0 16px;cursor:pointer}
-      .next-resize{width:100%;min-height:52px;margin:12px 0}
     </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Formwala.in — Free Photo & PDF Tools", "url": "https://formwala.in/", "description": "Free photo and PDF tools for Indian form filling — resize photo and signature for SSC, Railway, Banking, UPSC, NEET, JEE Main, CTET, Agniveer and Passport forms, photo to PDF, compress PDF, merge PDF, crop photo, add date on photo. No sign-up, no watermark, files never leave your phone.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
 </head>
   <body>
     <div class="wrap">
       <header class="top">
-        <span class="eyebrow">★ India's Form Toolkit</span>
+        <span class="eyebrow">★ India's Form Toolkit</span> <span class="free-badge">100% FREE</span>
         <h1>Formwala<span class="dotin">.in</span></h1>
         <p class="tagline">Pick your exam, drop your photo — exact size, exact KB, ready to upload. No rejection for wrong size.</p>
         <ul class="trust">
@@ -620,7 +608,6 @@
           <span class="chev" aria-hidden="true">›</span>
         </button>
       </nav>
-      <button id="viewAllTools" type="button">View all tools</button>
       <p class="no-result" id="toolNoResult" hidden aria-live="polite">No tool found. Try &ldquo;photo&rdquo;, &ldquo;signature&rdquo; or &ldquo;PDF&rdquo;.</p>
 
       <!-- ============ PANEL: RESIZE PHOTO ============ -->
@@ -629,7 +616,7 @@
         <p class="sub">Pick a form, pick your photo — you get the exact size that form accepts.</p>
 
         <span class="field-label" style="margin-top:0">1. Which form is this for?</span>
-        <div class="preset-toggle" role="group" aria-label="Photo or signature"><button type="button" id="presetModePhoto" aria-pressed="false">Photo</button><button type="button" id="presetModeSig" aria-pressed="true">Signature / Thumb</button></div><div class="chips" id="presetChips" role="group" aria-label="Form presets"></div><select id="presetOther" aria-label="Other exams"><option value="">Other exams…</option></select>
+        <div class="chips" id="presetChips" role="group" aria-label="Form presets"></div>
         <p class="hint" id="presetHint"></p>
         <div class="preset-extra" id="presetExtra" hidden></div>
 
@@ -692,7 +679,7 @@
         </div>
         <div class="result" id="batchBox" style="display:block">
           <h3>Batch resize — many photos at once</h3>
-          <p class="hint">Many photos, same preset, one download link each.</p>
+          <p class="hint">For cyber cafes and form filling: pick the preset above, then choose many photos. Each photo is resized to the same size, one download link per photo. Files never leave your phone.</p>
           <label class="btn primary" for="batchInput" style="display:block;width:100%;max-width:100%;box-sizing:border-box;margin-left:0;margin-right:0;text-align:center;cursor:pointer">Choose Photos</label><input type="file" id="batchInput" accept="image/*" multiple />
           <p class="status" id="batchStatus" role="status"></p>
           <ul class="file-list" id="batchList"></ul>
@@ -850,7 +837,7 @@
             <div class="size-card"><div class="k">Dimensions</div><div class="v" id="cropDims" style="font-size:17px">—</div></div>
             <div class="size-card after"><div class="k">File size</div><div class="v" id="cropSize">—</div></div>
           </div>
-          <button class="btn primary next-resize" id="cropNextResize" type="button">Next: Resize to Exact KB →</button>
+          <p class="hint" style="margin-bottom:14px">Need an exact KB size for a form? Save this photo, then use it in the Resize Photo tab.</p>
           <span class="field-label">File name</span>
           <input type="text" id="cropDocName" value="cropped" autocomplete="off" />
           <div class="actions">
@@ -864,7 +851,7 @@
       <!-- ============ PANEL: PDF PASSWORD ============ -->
       <section class="panel hidden" id="panel-protect" role="tabpanel" aria-labelledby="tab-protect">
         <h2>PDF Password</h2>
-        <p class="sub">Lock a PDF with a password.</p>
+        <p class="sub">Lock a PDF with a password, so only someone who knows the password can open it.</p>
 
         <div class="drop" id="protectDrop" role="button" tabindex="0">
           <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
@@ -1039,7 +1026,7 @@
             <div class="size-card after"><div class="k">File size</div><div class="v" id="dsSize">—</div></div>
           </div>
           <ul class="checklist" id="dsChecklist"></ul>
-          <button class="btn primary next-resize" id="dsNextResize" type="button">Next: Resize to Exact KB →</button>
+          <p class="hint" style="margin-bottom:14px">Form needs an exact KB size too? Save this photo, then run it through the Resize Photo tab.</p>
           <span class="field-label">File name</span>
           <input type="text" id="dsDocName" value="photo-with-date" autocomplete="off" />
           <div class="actions">
@@ -1053,7 +1040,7 @@
       <!-- ============ PANEL: PHOTO CHECKER ============ -->
       <section class="panel hidden" id="panel-checker" role="tabpanel" aria-labelledby="tab-checker">
         <h2>Photo Checker</h2>
-        <p class="sub">Pass or Fail in one line.</p>
+        <p class="sub">Upload a photo and check it before you submit the form — is the size right, is the format right? Pass or Fail in one line.</p>
 
         <span class="field-label" style="margin-top:0">1. Which form is this for?</span>
         <div class="chips" id="checkerPresetChips" role="group" aria-label="Form presets for checker"></div>
@@ -1750,7 +1737,7 @@
 
       <section class="how" aria-label="How it works">
         <h2>How it works</h2>
-        <p class="gsub">Three simple steps.</p>
+        <p class="gsub">Three simple steps. No account needed.</p>
         <div class="how-grid">
           <div class="how-step"><b>1</b><strong>Pick your exam</strong><small>SSC, NEET, UPSC, Banking and more</small></div>
           <div class="how-step"><b>2</b><strong>Drop your photo</strong><small>Size and KB set automatically</small></div>
@@ -1759,7 +1746,7 @@
       </section>
       <section class="guides" id="guideSection" aria-label="Form guides">
         <h2>Form Guide</h2>
-        <p class="gsub">Right photo and signature size for every form.</p>
+        <p class="gsub">The right photo and signature size for every form — read the guide first, then use the tool.</p>
         <div class="guide-grid">
           <a class="guide-card" href="/ssc-photo-size.html"><span class="ico">SSC</span><span>SSC Photo &amp; Signature Size<small>Signature 10–20 KB, photo live in form</small></span><span class="chev" aria-hidden="true">›</span></a>
           <a class="guide-card" href="/railway-photo-size.html"><span class="ico">RRB</span><span>Railway Photo &amp; Signature Size<small>Signature 30–49 KB, photo live in form</small></span><span class="chev" aria-hidden="true">›</span></a>
@@ -1777,6 +1764,9 @@
           <a class="guide-card" href="/bihar-ssc-photo-size.html"><span class="ico">BSSC</span><span>Bihar SSC Photo &amp; Signature Size<small>Photo 20–50 KB, signature 10–20 KB</small></span><span class="chev" aria-hidden="true">›</span></a>
           <a class="guide-card" href="/mp-police-photo-size.html"><span class="ico">MPP</span><span>MP Police Photo &amp; Signature<small>One scanned sheet, no KB size in rule book</small></span><span class="chev" aria-hidden="true">›</span></a>
           <a class="guide-card" href="/rajasthan-police-photo-size.html"><span class="ico">RJP</span><span>Rajasthan Police Photo &amp; Signature<small>Details from OTR/CET, notice gives no size</small></span><span class="chev" aria-hidden="true">›</span></a>
+          <a class="guide-card" href="/uptet-photo-size.html"><span class="ico">UPTET</span><span>UP TET Photo, Signature &amp; Declaration<small>All three JPG 10–100 KB</small></span><span class="chev" aria-hidden="true">›</span></a>
+          <a class="guide-card" href="/bihar-stet-photo-size.html"><span class="ico">STET</span><span>Bihar STET Photo &amp; Signature Size<small>Photo 80–200 KB, signature 50–200 KB</small></span><span class="chev" aria-hidden="true">›</span></a>
+          <a class="guide-card" href="/haryana-police-photo-size.html"><span class="ico">HRP</span><span>Haryana Police Photo &amp; Signature<small>Name and date on photo, notice gives no size</small></span><span class="chev" aria-hidden="true">›</span></a>
           <a class="guide-card" href="/photo-resize-guide.html"><span class="ico">GUIDE</span><span>Photo Resize Guide<small>How to resize a form photo, step by step</small></span><span class="chev" aria-hidden="true">›</span></a>
         </div>
       </section>
@@ -2051,50 +2041,25 @@
       var whiteBg = false;
 
       var chipsBox = $("presetChips");
-      var presetMode = "signature";
-      var TOP_PHOTO = ["upsc","neet","jee-main","banking","custom"];
-      var TOP_SIG = ["ssc","railway","upsc-signature","neet-signature","custom"];
-      function isSigPreset(p){return !!(p.signature||p.thumb||p.declaration);}
-      function selectPreset(p, scroll){
-        currentPreset = p;
-        presetMode = isSigPreset(p) ? "signature" : "photo";
-        renderPresetUI();
-        $("presetHint").textContent = p.hint;
-        $("customSizeRow").hidden = p.id !== "custom";
-        if (isSigPreset(p)) setWhiteBg(true);
-        updatePresetExtra(p); hidePhotoResult();
-        if (scroll !== false) { var drop=$("photoDrop"); if(drop&&drop.scrollIntoView) drop.scrollIntoView({behavior:"smooth",block:"center"}); }
-      }
-      function renderPresetUI(){
-        $("presetModePhoto").setAttribute("aria-pressed", presetMode==="photo"?"true":"false");
-        $("presetModeSig").setAttribute("aria-pressed", presetMode==="signature"?"true":"false");
-        var top = presetMode==="photo" ? TOP_PHOTO : TOP_SIG;
-        chipsBox.innerHTML="";
-        top.forEach(function(id){
-          var p=null; PRESETS.forEach(function(x){if(x.id===id)p=x;}); if(!p)return;
-          var b=document.createElement("button"); b.className="chip"; b.type="button";
-          b.textContent=p.name.replace(" Signature","");
-          b.setAttribute("aria-pressed", currentPreset.id===p.id?"true":"false");
-          b.addEventListener("click",function(){selectPreset(p);});
-          chipsBox.appendChild(b);
+      PRESETS.forEach(function (p, idx) {
+        var b = document.createElement("button");
+        b.className = "chip"; b.textContent = p.name;
+        b.setAttribute("aria-pressed", idx === 0 ? "true" : "false");
+        b.addEventListener("click", function () {
+          currentPreset = p;
+          chipsBox.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+          b.setAttribute("aria-pressed", "true");
+          $("presetHint").textContent = p.hint;
+          $("customSizeRow").hidden = p.id !== "custom";
+          if (p.signature || p.thumb || p.declaration) { setWhiteBg(true); }
+          updatePresetExtra(p);
+          hidePhotoResult();
+          /* When an option is tapped, bring the upload box into view — no need to scroll down to find it. */
+          var drop = $("photoDrop");
+          if (drop && drop.scrollIntoView) drop.scrollIntoView({ behavior: "smooth", block: "center" });
         });
-        var sel=$("presetOther"); sel.innerHTML='<option value="">Other exams…</option>';
-        PRESETS.forEach(function(p){
-          if(top.indexOf(p.id)!==-1) return;
-          if(presetMode==="photo" && isSigPreset(p)) return;
-          if(presetMode==="signature" && !isSigPreset(p) && p.id!=="custom") return;
-          var o=document.createElement("option"); o.value=p.id; o.textContent=p.name;
-          if(currentPreset.id===p.id) o.selected=true;
-          sel.appendChild(o);
-        });
-      }
-      $("presetModePhoto").addEventListener("click",function(){presetMode="photo";renderPresetUI();});
-      $("presetModeSig").addEventListener("click",function(){presetMode="signature";renderPresetUI();});
-      $("presetOther").addEventListener("change",function(){
-        var id=this.value; if(!id)return;
-        PRESETS.forEach(function(p){if(p.id===id)selectPreset(p);});
+        chipsBox.appendChild(b);
       });
-      renderPresetUI();
       var IBPS_DECLARATION_TEXT = "\u201CI, ______ (Name of the candidate), hereby declare that all the information submitted by me in the application form is correct, true and valid. I will present the supporting documents as and when required.\u201D";
       function updatePresetExtra(p) {
         var box = $("presetExtra");
@@ -2180,7 +2145,7 @@
           if (customMatch) { $("checkerCustomMin").value = 0; $("checkerCustomMax").value = customMatch[1]; }
         } else {
           currentPreset = p;
-          presetMode = isSigPreset(p) ? "signature" : "photo"; renderPresetUI();
+          chipsBox.querySelectorAll(".chip").forEach(function (c, i) { c.setAttribute("aria-pressed", i === idx ? "true" : "false"); });
           $("presetHint").textContent = p.hint;
           $("customSizeRow").hidden = p.id !== "custom";
           if (customMatch) { $("customMin").value = 0; $("customMax").value = customMatch[1]; }
@@ -2894,23 +2859,6 @@
           } finally { btn.disabled = !cropFile || !cropNatW; }
         })();
       });
-      function sendBlobToResize(blob, name){
-        if(!blob) return;
-        var f=new File([blob], name||"photo.jpg", {type:"image/jpeg"});
-        openToolTab("photo");
-        loadUsableImage(f).then(function(loaded){
-          photoFile=f; photoImg=loaded.img;
-          $("photoPreviewImg").src=loaded.url;
-          $("photoMetaName").textContent=f.name;
-          $("photoMetaSize").textContent=fmtBytes(f.size);
-          $("photoMetaDims").textContent=loaded.img.naturalWidth+" × "+loaded.img.naturalHeight+" px";
-          $("photoPreview").classList.add("show");
-          $("photoGo").disabled=false; hidePhotoResult();
-          setStatus($("photoStatus"),"Photo received. Pick your exam above, then tap Resize Photo.");
-          var drop=$("photoDrop"); if(drop&&drop.scrollIntoView) drop.scrollIntoView({behavior:"smooth",block:"center"});
-        }).catch(function(){ setStatus($("photoStatus"),"Could not read that photo. Try again.",true); });
-      }
-      $("cropNextResize").addEventListener("click",function(){sendBlobToResize(cropBlob, renamedFile("cropDocName",cropName));});
       $("cropDownload").addEventListener("click", function () { if (cropBlob) downloadBlob(cropBlob, renamedFile("cropDocName", cropName)); });
       $("cropShare").addEventListener("click", function () { if (cropBlob) shareBlob(cropBlob, renamedFile("cropDocName", cropName), $("cropShareStatus")); });
 
@@ -3409,7 +3357,6 @@
           } finally { btn.disabled = false; }
         })();
       });
-      $("dsNextResize").addEventListener("click",function(){sendBlobToResize(dsBlob, renamedFile("dsDocName",dsResultName));});
       $("dsDownload").addEventListener("click", function () { if (dsBlob) downloadBlob(dsBlob, renamedFile("dsDocName", dsResultName)); });
       $("dsShare").addEventListener("click", function () { if (dsBlob) shareBlob(dsBlob, renamedFile("dsDocName", dsResultName), $("dsShareStatus")); });
 
@@ -4944,18 +4891,15 @@
         var guideCards = document.querySelectorAll(".guide-card");
         var search = document.getElementById("toolSearch");
         var noResult = document.getElementById("toolNoResult");
-        var cat = "all"; var expanded=false; var viewAll=document.getElementById("viewAllTools");
+        var cat = "all";
 
         function applyFilter() {
           var q = search ? search.value.trim().toLowerCase() : "";
           var anyCard = false;
-          var cardIdx=0;
           cards.forEach(function (card) {
             var inCat = cat === "all" || (card.dataset.cat || "").split(" ").indexOf(cat) !== -1;
             var text = (card.textContent + " " + (card.dataset.search || "")).toLowerCase();
             var show = inCat && (!q || text.indexOf(q) !== -1);
-            if(show && cat==="all" && !q && !expanded && cardIdx>=6) show=false;
-            if(inCat && (!q || text.indexOf(q) !== -1)) cardIdx++;
             card.style.display = show ? "" : "none";
             if (show) anyCard = true;
           });
@@ -4968,7 +4912,6 @@
           var guidesShown = !!guides && (cat === "all" || cat === "guide") && anyGuide;
           if (guides) guides.style.display = guidesShown ? "" : "none";
           if (noResult) noResult.hidden = anyCard || guidesShown;
-          if (viewAll) { viewAll.style.display = (cat==="all" && !q) ? "" : "none"; viewAll.textContent = expanded ? "Show fewer tools" : "View all tools"; }
         }
 
         cats.forEach(function (btn) {
@@ -4983,7 +4926,6 @@
           search.addEventListener("input", applyFilter);
           search.addEventListener("search", applyFilter);
         }
-        if(viewAll) viewAll.addEventListener("click",function(){expanded=!expanded;applyFilter();});
         applyFilter();
       /* Batch resize: many photos, same preset, one download link each. */
       (function () {
