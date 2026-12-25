@@ -132,11 +132,16 @@ cv.addEventListener('pointerdown',e=>{if(!img)return;cv.setPointerCapture(e.poin
 cv.addEventListener('pointermove',e=>{if(!drag)return;const p=pos(e);drag.x=Math.min(drag.sx,p.x);drag.y=Math.min(drag.sy,p.y);drag.w=Math.abs(p.x-drag.sx);drag.h=Math.abs(p.y-drag.sy);render();});
 cv.addEventListener('pointerup',()=>{
   if(!drag)return;
-  if(drag.w>8&&drag.h>8){boxes.push({x:drag.x,y:drag.y,w:drag.w,h:drag.h});$('status').textContent=boxes.length+' black box'+(boxes.length>1?'es':'')+' drawn. Download, then check only the last 4 digits are visible.';}
+  if(drag.w>8&&drag.h>8){boxes.push({x:drag.x,y:drag.y,w:drag.w,h:drag.h});boxStatus();}
   drag=null;render();
 });
-$('undo').addEventListener('click',()=>{boxes.pop();render();});
-$('clear').addEventListener('click',()=>{boxes=[];render();});
+function boxStatus(){
+  $('status').textContent=boxes.length
+    ?boxes.length+' black box'+(boxes.length>1?'es':'')+' drawn. Download, then check only the last 4 digits are visible.'
+    :'No black box drawn. Drag your finger over the first 8 digits to cover them.';
+}
+$('undo').addEventListener('click',()=>{boxes.pop();render();boxStatus();});
+$('clear').addEventListener('click',()=>{boxes=[];render();boxStatus();});
 $('dlJpg').addEventListener('click',async()=>{render();const j=await canvasJpeg(cv);download(j.blob,'masked-aadhaar.jpg');});
 $('dlPdf').addEventListener('click',async()=>{render();const j=await canvasJpeg(cv);download(jpegToPdf([j]),'masked-aadhaar.pdf');});
 </script>

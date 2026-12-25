@@ -82,20 +82,45 @@ const $=id=>document.getElementById(id);
 let found=[]; // {blob,url,name,w,h,page}
 function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
 function imgToBlob(img){
-  return new Promise(res=>{
-    const c=document.createElement('canvas');c.width=img.width;c.height=img.height;
-    const ctx=c.getContext('2d');
-    const data=img.data,kind=img.kind;
-    const out=ctx.createImageData(img.width,img.height);
-    if(kind===pdfjsLib.ImageKind.RGBA_32BPP||data.length===img.width*img.height*4){
-      out.data.set(data);
-    }else if(data.length===img.width*img.height*3){
-      for(let i=0,j=0;i<data.length;i+=3,j+=4){out.data[j]=data[i];out.data[j+1]=data[i+1];out.data[j+2]=data[i+2];out.data[j+3]=255;}
-    }else if(data.length===img.width*img.height){
-      for(let i=0,j=0;i<data.length;i++,j+=4){out.data[j]=out.data[j+1]=out.data[j+2]=data[i];out.data[j+3]=255;}
-    }else{res(null);return;}
-    ctx.putImageData(out,0,0);
-    c.toBlob(b=>res(b),'image/jpeg',0.92);
+  return new Promise(async res=>{
+    try{
+      const w=img.width||(img.bitmap&&img.bitmap.width),h=img.height||(img.bitmap&&img.bitmap.height);
+      if(!w||!h){res(null);return;}
+      const data=img.data;
+      if(data&&data.length>2&&data[0]===0xFF&&data[1]===0xD8){ // stored JPEG bytes
+        res(new Blob([data],{type:'image/jpeg'}));return;
+      }
+      const c=document.createElement('canvas');c.width=w;c.height=h;
+      const ctx=c.getContext('2d');
+      // JPEG photos: pdf.js may hand back a ready bitmap instead of pixel data
+      if(img.bitmap){ctx.drawImage(img.bitmap,0,0,w,h);c.toBlob(b=>res(b),'image/jpeg',0.92);return;}
+      if(!data){res(null);return;}
+      const out=ctx.createImageData(w,h);
+      if(data.length===w*h*4){
+        out.data.set(data);
+      }else if(data.length===w*h*3){
+        for(let i=0,j=0;i<data.length;i+=3,j+=4){out.data[j]=data[i];out.data[j+1]=data[i+1];out.data[j+2]=data[i+2];out.data[j+3]=255;}
+      }else if(data.length===w*h){
+        for(let i=0,j=0;i<data.length;i++,j+=4){out.data[j]=out.data[j+1]=out.data[j+2]=data[i];out.data[j+3]=255;}
+      }else if(data.length===Math.ceil(w/8)*h){ // 1-bit packed rows
+        const row=Math.ceil(w/8);
+        for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+          const bit=(data[y*row+(x>>3)]>>(7-(x&7)))&1,v=bit?255:0,j=(y*w+x)*4;
+          out.data[j]=out.data[j+1]=out.data[j+2]=v;out.data[j+3]=255;
+        }
+      }else{res(null);return;}
+      ctx.putImageData(out,0,0);
+      c.toBlob(b=>res(b),'image/jpeg',0.92);
+    }catch(_){res(null);}
+  });
+}
+function resolveImg(page,arg){
+  // Shared images (key starts with g_) live in commonObjs, page images in objs
+  const store=(typeof arg==='string'&&arg.startsWith('g_'))?page.commonObjs:page.objs;
+  return new Promise(r=>{
+    let done=false;const fin=v=>{if(!done){done=true;r(v);}};
+    try{store.get(arg,fin);}catch(_){fin(null);}
+    setTimeout(()=>fin(null),15000);
   });
 }
 $('pdf').addEventListener('change',async e=>{
@@ -110,19 +135,23 @@ $('pdf').addEventListener('change',async e=>{
       $('status').textContent='Checking page '+p+' of '+pdf.numPages+'…';
       const page=await pdf.getPage(p);
       const ops=await page.getOperatorList();
+      const IMG_OPS=[pdfjsLib.OPS.paintImageXObject,pdfjsLib.OPS.paintJpegXObject,
+        pdfjsLib.OPS.paintInlineImageXObject,pdfjsLib.OPS.paintImageXObjectRepeat];
       for(let i=0;i<ops.fnArray.length;i++){
         const fn=ops.fnArray[i];
-        if(fn!==pdfjsLib.OPS.paintImageXObject&&fn!==pdfjsLib.OPS.paintInlineImageXObject)continue;
+        if(!IMG_OPS.includes(fn))continue;
         const arg=ops.argsArray[i][0];
         let img=null,key=null;
-        if(typeof arg==='string'){key=p+':'+arg;if(seen.has(key))continue;seen.add(key);
-          img=await new Promise(r=>{try{page.objs.get(arg,r);}catch(_){r(null);}});
+        if(typeof arg==='string'){key=arg;if(seen.has(key))continue;seen.add(key);
+          img=await resolveImg(page,arg);
         }else{img=arg;}
-        if(!img||!img.width||!img.height||!img.data)continue;
-        if(img.width<40||img.height<40)continue; // skip tiny logos and lines
+        if(!img)continue;
+        const iw=img.width||(img.bitmap&&img.bitmap.width),ih=img.height||(img.bitmap&&img.bitmap.height);
+        if(!iw||!ih||(!img.data&&!img.bitmap))continue;
+        if(iw<40||ih<40)continue; // skip tiny logos and lines
         const blob=await imgToBlob(img);
         if(!blob)continue;
-        const item={blob,url:URL.createObjectURL(blob),name:'image-'+(found.length+1)+'.jpg',w:img.width,h:img.height,page:p};
+        const item={blob,url:URL.createObjectURL(blob),name:'image-'+(found.length+1)+'.jpg',w:iw,h:ih,page:p};
         found.push(item);
         const fig=document.createElement('figure');
         fig.innerHTML='<img alt="Extracted image '+(found.length)+'" src="'+item.url+'"><figcaption>Page '+p+' · '+item.w+'×'+item.h+'</figcaption><a class="dl" href="'+item.url+'" download="'+item.name+'">Download JPG</a>';
