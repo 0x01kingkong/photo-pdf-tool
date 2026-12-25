@@ -112,6 +112,10 @@
       #sigStatus { font-weight: 600; }
       .size-choice { text-align: left; margin: 0 auto 12px; max-width: 520px; }
       .size-choice label { display: block; margin-bottom: 8px; }
+      #preview { max-width: 280px; width: 100%; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+      #status { font-weight: 600; }
+      .choice { text-align: left; margin: 0 auto 12px; max-width: 540px; }
+      .choice label { display: block; margin-bottom: 8px; }
     </style>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "CMAT Photo &amp; Signature Size 2027 \u2014 Photo 10\u2013200 KB, Signature 10\u201350 KB", "url": "https://formwala.in/cmat-photo-size.html", "description": "CMAT 2027 late window is open till 28 December 2026. Photo JPG 10-200 KB, white background, 80% face, plus a live photo in the form. Signature JPG 10-50 KB. Rules from the NTA CMAT 2027 Information Bulletin, with a free resize tool.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the CMAT 2027 photo size?", "acceptedAnswer": {"@type": "Answer", "text": "JPG/JPEG between 10 KB and 200 KB, recent colour passport-size photo, white background, 80% face visible including ears, no mask. The bulletin gives no official pixel size."}}, {"@type": "Question", "name": "What is the CMAT signature size?", "acceptedAnswer": {"@type": "Answer", "text": "JPG/JPEG between 10 KB and 50 KB, clearly legible. Aim for about 20\u201325 KB to stay safely inside the range."}}, {"@type": "Question", "name": "Is there a live photo in the CMAT form?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The form captures a live photograph with your camera, along with the uploaded photo. Keep a white background and good light ready."}}, {"@type": "Question", "name": "Till when is the CMAT 2027 form open?", "acceptedAnswer": {"@type": "Answer", "text": "The late-submission window is open until 28 December 2026, as per NTA's extension notice of 20 December 2026. The exam is on 11 February 2027."}}, {"@type": "Question", "name": "Where do I apply for CMAT 2027?", "acceptedAnswer": {"@type": "Answer", "text": "On the official portal named in the NTA bulletin: cmat.nta.nic.in."}}]}</script>
@@ -142,14 +146,22 @@
         <p><strong>Safe target sizes:</strong> make the photo about 80–120 KB and the signature about 20–25 KB. Both sit safely inside the official range, away from the minimum and maximum edges where uploads get refused.</p>
       </section>
       <section class="panel">
-        <h2>Make your photo and signature free</h2>
+        <h2>Make your CMAT file on this page</h2>
         <ol>
-          <li>Open the Resize Photo tool and choose Custom size.</li>
-          <li>For the photo, set minimum 10 KB and maximum 200 KB. For the signature, set minimum 10 KB and maximum 50 KB.</li>
-          <li>Download the finished JPG and upload it into the form.</li>
+          <li>Take a colour passport-size photo on a white background, face covering 80% of the photo including ears. Sign with black or dark blue pen on white paper.</li>
+          <li>Pick photo or signature below.</li>
+          <li>Choose the image, tap Download, check the KB shown, and upload the finished JPG in the CMAT form.</li>
         </ol>
-        <p><a class="tool-btn" href="/#photo">Open Resize Photo — free</a></p>
-        <p>Your photo and signature are made on your phone itself — nothing is uploaded anywhere.</p>
+        <p><strong>Tool sizes:</strong> the bulletin gives no official pixel size, so the tool uses a 413 × 531 working size for the photo and 450 × 150 for the signature — these are this website's working sizes, not an NTA rule. The tool keeps the photo at about 80–120 KB and the signature at about 20–25 KB, safely inside the official ranges above.</p>
+        <div class="tool-box">
+          <div class="choice"><label><input type="radio" name="kind" value='{"w": 413, "h": 531, "min": 80, "max": 120, "name": "cmat-photo.jpg"}' checked /> Photo — 10–200 KB (tool makes about 80–120 KB)</label><label><input type="radio" name="kind" value='{"w": 450, "h": 150, "min": 20, "max": 25, "name": "cmat-signature.jpg"}' /> Signature — 10–50 KB (tool makes about 20–25 KB)</label></div>
+          <input type="file" id="file" accept="image/*" />
+          <p id="status">Choose the photo to start.</p>
+          <img id="preview" alt="Your finished file" hidden />
+          <br />
+          <a class="tool-btn" id="download" href="#" download hidden>Download the file</a>
+        </div>
+        <p>Your file is made on your phone itself — it is not uploaded anywhere. Prefer the main tool? Use the <a href="/#photo">Resize Photo tool</a> on the home page.</p>
       </section>
       <section class="panel">
         <h2>Frequently asked questions</h2>
@@ -164,5 +176,67 @@
       </section>
       <footer class="note"><a href="/">Home — Use the tools</a> &nbsp;·&nbsp; <a href="/photo-resize-guide.html">Photo Resize Guide</a> &nbsp;·&nbsp; <a href="/about.html">About</a><br />See also: <a href="/ssc-photo-size.html">SSC Photo Size</a> &nbsp;·&nbsp; <a href="/railway-photo-size.html">Railway Photo Size</a> &nbsp;·&nbsp; <a href="/banking-photo-size.html">Banking Photo Size</a> &nbsp;·&nbsp; <a href="/upsc-photo-size.html">UPSC Photo Size</a> &nbsp;·&nbsp; <a href="/passport-photo-size.html">Passport Photo Size</a> &nbsp;·&nbsp; <a href="/neet-photo-size.html">NEET Photo Size</a> &nbsp;·&nbsp; <a href="/jee-main-photo-size.html">JEE Main Photo Size</a> &nbsp;·&nbsp; <a href="/ctet-photo-size.html">CTET Photo Size</a> &nbsp;·&nbsp; <a href="/agniveer-photo-size.html">Agniveer Photo Size</a> &nbsp;·&nbsp; <a href="/up-police-photo-size.html">UP Police Photo Size</a> &nbsp;·&nbsp; <a href="/terms.html">Terms &amp; Conditions</a><br />Made by Preet Gupta</footer>
     </div>
+<script>
+(function(){
+var fileInput=document.getElementById("file"),status=document.getElementById("status"),preview=document.getElementById("preview"),download=document.getElementById("download"),lastUrl=null,lastImg=null;
+function opt(){var p=document.querySelector('input[name="kind"]:checked');return JSON.parse(p.value);}
+function make(){
+ if(!lastImg)return;var o=opt();var canvas=document.createElement("canvas");canvas.width=o.w;canvas.height=o.h;
+ var ctx=canvas.getContext("2d");ctx.fillStyle="#ffffff";ctx.fillRect(0,0,o.w,o.h);
+ var scale=Math.min(o.w/lastImg.naturalWidth,o.h/lastImg.naturalHeight);
+ var w=Math.max(1,Math.round(lastImg.naturalWidth*scale)),h=Math.max(1,Math.round(lastImg.naturalHeight*scale));
+ ctx.drawImage(lastImg,Math.round((o.w-w)/2),Math.round((o.h-h)/2),w,h);
+ var qs=[0.98,0.95,0.92,0.88,0.82,0.75,0.68,0.6,0.5,0.4,0.3,0.2],best=null;
+ function pad(blob,targetKB){
+  var target=Math.round(targetKB*1024);
+  if(blob.size>=target)return blob;
+  return blob.arrayBuffer().then(function(buf){
+   var bytes=new Uint8Array(buf);
+   if(bytes[0]!==0xFF||bytes[1]!==0xD8)return blob;
+   var need=target-bytes.length,parts=[bytes.slice(0,2)];
+   while(need>0){
+    var seg=Math.min(need,65535);
+    if(seg<4)seg=4;
+    var com=new Uint8Array(seg);com[0]=0xFF;com[1]=0xFE;
+    var len=seg-2;com[2]=(len>>8)&255;com[3]=len&255;
+    for(var i=4;i<seg;i++)com[i]=32;
+    parts.push(com);need-=seg;
+   }
+   parts.push(bytes.slice(2));
+   return new Blob(parts,{type:"image/jpeg"});
+  });
+ }
+ function finish(blob){
+  if(!blob){status.textContent="The file could not be made. Try another photo.";return;}
+  if(lastUrl)URL.revokeObjectURL(lastUrl);lastUrl=URL.createObjectURL(blob);
+  preview.src=lastUrl;preview.hidden=false;download.href=lastUrl;download.download=o.name;download.hidden=false;
+  var kb=blob.size/1024;
+  status.textContent="Done - "+o.w+" x "+o.h+" pixels, "+kb.toFixed(1)+" KB, JPG. "+(kb>=o.min&&kb<=o.max?"This is inside the safe target range on this page.":"Check the KB before uploading.");
+ }
+ function step(i){
+  if(i>=qs.length){finish(best);return;}
+  canvas.toBlob(function(blob){
+   if(!blob){step(i+1);return;}
+   var kb=blob.size/1024;
+   if(kb>=o.min&&kb<=o.max){finish(blob);return;}
+   if(!best||Math.abs(kb-(o.min+o.max)/2)<Math.abs(best.size/1024-(o.min+o.max)/2))best=blob;
+   if(i===qs.length-1&&best&&best.size/1024<o.min){var mid=(o.min+o.max)/2;pad(best,mid).then(finish);return;}
+   step(i+1);
+  },"image/jpeg",qs[i]);
+ }
+ step(0);
+}
+fileInput.addEventListener("change",function(){
+ var f=fileInput.files&&fileInput.files[0];if(!f)return;
+ status.textContent="Making your file...";download.hidden=true;preview.hidden=true;
+ var url=URL.createObjectURL(f),img=new Image();
+ img.onload=function(){URL.revokeObjectURL(url);lastImg=img;make();};
+ img.onerror=function(){URL.revokeObjectURL(url);status.textContent="This photo could not be opened. Choose a JPG or PNG photo.";};
+ img.src=url;
+});
+var radios=document.querySelectorAll('input[name="kind"]');
+for(var i=0;i<radios.length;i++)radios[i].addEventListener("change",make);
+})();
+</script>
   </body>
 </html>
