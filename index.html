@@ -485,6 +485,13 @@
       .hero-demo .demo-arrow{font-size:26px;font-weight:900;color:#0a6b43}
       .hero-demo .demo-ok{color:#0a6b43;font-weight:900;font-size:13px}
 
+
+      /* Exam guide menu */
+      #guideMenuBtn,#guideTopBtn{width:100%;min-height:52px;border-radius:14px;border:2px solid #0a6b43;background:#0a6b43;color:#fff;font-weight:900;font-size:17px;margin:6px 0 14px;cursor:pointer}
+      #guideTopBtn{max-width:420px;display:block;margin:0 auto 14px;background:#fff;color:#0a6b43}
+      #guideMoreBtn{width:100%;min-height:52px;border-radius:14px;border:2px solid #0a6b43;background:#fff;color:#0a6b43;font-weight:900;font-size:17px;margin:14px 0 6px;cursor:pointer}
+      .guide-group-title{margin:18px 0 10px;font-size:19px}
+      .guide-extra[hidden]{display:none!important}
     </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Formwala.in — Free Photo & PDF Tools", "url": "https://formwala.in/", "description": "Free photo and PDF tools for Indian form filling — resize photo and signature for SSC, Railway, Banking, UPSC, NEET, JEE Main, CTET, Agniveer and Passport forms, photo to PDF, compress PDF, merge PDF, crop photo, add date on photo. No sign-up, no watermark, files never leave your phone.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
 </head>
@@ -501,6 +508,7 @@
           <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Files never leave your phone</li>
         </ul>
         <a class="hero-cta" href="#photo" id="heroCta">Resize Photo Now →</a>
+        <button type="button" id="guideTopBtn" aria-expanded="false" aria-controls="guideMenu">☰ Exam Guides Menu</button>
         <div class="hero-demo" aria-label="Example: a 1.8 MB photo resized to 17 KB">
           <div class="demo-card"><div class="demo-photo" aria-hidden="true"></div><div class="demo-label">Before</div><div class="demo-size">1.8 MB</div></div>
           <div class="demo-arrow" aria-hidden="true">→</div>
@@ -510,7 +518,7 @@
 
       <div class="tool-search">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="search" id="toolSearch" placeholder="Search tools… e.g. merge, signature, photo size" aria-label="Search tools" autocomplete="off" />
+        <input type="search" id="toolSearch" placeholder="Search tools & exam guides… e.g. SSC, police, merge" aria-label="Search tools" autocomplete="off" />
       </div>
 
       <div class="cats" role="group" aria-label="Tool category">
@@ -1787,8 +1795,11 @@
         </div>
       </section>
       <section class="guides" id="guideSection" aria-label="Form guides">
-        <h2>Form Guide</h2>
-        <p class="gsub">Right photo and signature size for every form.</p>
+        <h2>Exam Guides</h2>
+        <p class="gsub">Right photo and signature size for every form. Pick your exam.</p>
+        <button type="button" id="guideMenuBtn" aria-expanded="false" aria-controls="guideMenu">☰ Exam Guides Menu — all 37 guides</button>
+        <div id="guideMenu">
+          <h3 class="guide-group-title">Popular Exams</h3>
         <div class="guide-grid">
           <a class="guide-card" href="/ssc-photo-size.html"><span class="ico">SSC</span><span>SSC Photo &amp; Signature Size<small>Signature 10–20 KB, photo live in form</small></span><span class="chev" aria-hidden="true">›</span></a>
           <a class="guide-card" href="/railway-photo-size.html"><span class="ico">RRB</span><span>Railway Photo &amp; Signature Size<small>Signature 30–49 KB, photo live in form</small></span><span class="chev" aria-hidden="true">›</span></a>
@@ -1796,34 +1807,47 @@
           <a class="guide-card" href="/upsc-photo-size.html"><span class="ico">UPSC</span><span>UPSC Photo &amp; Signature Size<small>Photo 20–200 KB, sign three times</small></span><span class="chev" aria-hidden="true">›</span></a>
           <a class="guide-card" href="/neet-photo-size.html"><span class="ico">NEET</span><span>NEET Photo &amp; Signature Size<small>Photo 10–200 KB, signature 10–100 KB</small></span><span class="chev" aria-hidden="true">›</span></a>
           <a class="guide-card" href="/jee-main-photo-size.html"><span class="ico">JEE</span><span>JEE Main Photo &amp; Signature Size<small>Photo 10–200 KB, signature 10–100 KB</small></span><span class="chev" aria-hidden="true">›</span></a>
+          <a class="guide-card" href="/ssc-gd-photo-size.html"><span class="ico">GD</span><span>SSC GD Photo &amp; Signature Size<small>Signature 10–20 KB, photo live in form</small></span><span class="chev" aria-hidden="true">›</span></a>
           <a class="guide-card" href="/ctet-photo-size.html"><span class="ico">CTET</span><span>CTET Photo &amp; Signature Size<small>Photo 10–100 KB, signature 3–30 KB</small></span><span class="chev" aria-hidden="true">›</span></a>
           <a class="guide-card" href="/agniveer-photo-size.html"><span class="ico">AGN</span><span>Agniveer Photo Size<small>Army Agniveer form photo size</small></span><span class="chev" aria-hidden="true">›</span></a>
-          <a class="guide-card" href="/up-police-photo-size.html"><span class="ico">UPP</span><span>UP Police Photo &amp; Signature Size<small>Signature 140 × 60, 30–50 KB</small></span><span class="chev" aria-hidden="true">›</span></a>
           <a class="guide-card" href="/passport-photo-size.html"><span class="ico">PSP</span><span>Passport Photo Size<small>35 × 45 mm, 630 × 810 px</small></span><span class="chev" aria-hidden="true">›</span></a>
-          <a class="guide-card" href="/bihar-police-photo-size.html"><span class="ico">BHR</span><span>Bihar Police Photo &amp; Signature Size<small>Photo &amp; signature 15–25 KB</small></span><span class="chev" aria-hidden="true">›</span></a>
-          <a class="guide-card" href="/upsssc-photo-size.html"><span class="ico">UPSSSC</span><span>UPSSSC Photo &amp; Signature Size<small>Photo 50–100 KB, signature 30–50 KB</small></span><span class="chev" aria-hidden="true">›</span></a>
+        </div>
+          <div class="guide-extra" hidden>
+          <h3 class="guide-group-title">Police Exams</h3>
+        <div class="guide-grid">
+          <a class="guide-card" href="/up-police-photo-size.html"><span class="ico">UPP</span><span>UP Police Photo &amp; Signature Size<small>Signature 140 × 60, 30–50 KB</small></span><span class="chev" aria-hidden="true">›</span></a>
           <a class="guide-card" href="/delhi-police-photo-size.html"><span class="ico">DLP</span><span>Delhi Police Photo &amp; Signature Size<small>Signature 10–20 KB, photo live in form</small></span><span class="chev" aria-hidden="true">›</span></a>
-          <a class="guide-card" href="/bihar-ssc-photo-size.html"><span class="ico">BSSC</span><span>Bihar SSC Photo &amp; Signature Size<small>Photo 20–50 KB, signature 10–20 KB</small></span><span class="chev" aria-hidden="true">›</span></a>
+          <a class="guide-card" href="/bihar-police-photo-size.html"><span class="ico">BHR</span><span>Bihar Police Photo &amp; Signature Size<small>Photo &amp; signature 15–25 KB</small></span><span class="chev" aria-hidden="true">›</span></a>
           <a class="guide-card" href="/mp-police-photo-size.html"><span class="ico">MPP</span><span>MP Police Photo &amp; Signature<small>One scanned sheet, no KB size in rule book</small></span><span class="chev" aria-hidden="true">›</span></a>
           <a class="guide-card" href="/rajasthan-police-photo-size.html"><span class="ico">RJP</span><span>Rajasthan Police Photo &amp; Signature<small>Details from OTR/CET, notice gives no size</small></span><span class="chev" aria-hidden="true">›</span></a>
-          <a class="guide-card" href="/uptet-photo-size.html"><span class="ico">UPTET</span><span>UP TET Photo, Signature &amp; Declaration<small>All three JPG 10–100 KB</small></span><span class="chev" aria-hidden="true">›</span></a>
-          <a class="guide-card" href="/bihar-stet-photo-size.html"><span class="ico">STET</span><span>Bihar STET Photo &amp; Signature Size<small>Photo 80–200 KB, signature 50–200 KB</small></span><span class="chev" aria-hidden="true">›</span></a>
           <a class="guide-card" href="/haryana-police-photo-size.html"><span class="ico">HRP</span><span>Haryana Police Photo &amp; Signature<small>Name and date on photo, notice gives no size</small></span><span class="chev" aria-hidden="true">›</span></a>
           <a class="guide-card" href="/punjab-police-photo-size.html"><span class="ico">PBP</span><span>Punjab Police Photo &amp; Signature<small>Both JPEG 80–200 KB</small></span><span class="chev" aria-hidden="true">›</span></a>
           <a class="guide-card" href="/uttarakhand-police-photo-size.html"><span class="ico">UKP</span><span>Uttarakhand Police Signature &amp; Thumb<small>Live photo capture, signature/thumb 150×100 px</small></span><span class="chev" aria-hidden="true">›</span></a>
           <a class="guide-card" href="/jharkhand-police-photo-size.html"><span class="ico">JHP</span><span>Jharkhand Police Photo &amp; Signature<small>No form open, convenience size</small></span><span class="chev" aria-hidden="true">›</span></a>
-          <a class="guide-card" href="/cuet-photo-size.html"><span class="ico">CUET</span><span>CUET Photo &amp; Signature Size<small>Photo and signature size for CUET form</small></span><span class="chev" aria-hidden="true">›</span></a>
-          <a class="guide-card" href="/cmat-photo-size.html"><span class="ico">CMAT</span><span>CMAT Photo &amp; Signature Size<small>Photo and signature size for CMAT form</small></span><span class="chev" aria-hidden="true">›</span></a>
-          <a class="guide-card" href="/ssc-gd-photo-size.html"><span class="ico">GD</span><span>SSC GD Photo &amp; Signature Size<small>Signature 10–20 KB, photo live in form</small></span><span class="chev" aria-hidden="true">›</span></a>
-          <a class="guide-card" href="/nda-cds-photo-size.html"><span class="ico">NDA</span><span>NDA &amp; CDS Photo &amp; Signature Size<small>Photo 20–200 KB, sign three times</small></span><span class="chev" aria-hidden="true">›</span></a>
-          <a class="guide-card" href="/gate-photo-size.html"><span class="ico">GATE</span><span>GATE Photo &amp; Signature Size<small>Photo 5–600 KB, signature 3–300 KB</small></span><span class="chev" aria-hidden="true">›</span></a>
           <a class="guide-card" href="/west-bengal-police-photo-size.html"><span class="ico">WBP</span><span>West Bengal Police Photo &amp; Signature<small>Photo 138×177, 10–50 KB; signature 5–20 KB</small></span><span class="chev" aria-hidden="true">›</span></a>
           <a class="guide-card" href="/assam-police-photo-size.html"><span class="ico">ASP</span><span>Assam Police Photo &amp; Signature<small>Photo up to 450 KB, signature up to 100 KB</small></span><span class="chev" aria-hidden="true">›</span></a>
           <a class="guide-card" href="/odisha-police-photo-size.html"><span class="ico">ODP</span><span>Odisha Police Photo, Signature &amp; Thumb<small>Photo 40–100 KB, signature/thumb 20–50 KB</small></span><span class="chev" aria-hidden="true">›</span></a>
           <a class="guide-card" href="/tamil-nadu-police-photo-size.html"><span class="ico">TNP</span><span>Tamil Nadu Police Photo &amp; Signature<small>Safe overlap size, KB not confirmed official</small></span><span class="chev" aria-hidden="true">›</span></a>
           <a class="guide-card" href="/kerala-police-photo-size.html"><span class="ico">KLP</span><span>Kerala Police Photo &amp; Signature<small>Photo 150×200, signature 150×100, up to 30 KB</small></span><span class="chev" aria-hidden="true">›</span></a>
           <a class="guide-card" href="/karnataka-police-photo-size.html"><span class="ico">KTP</span><span>Karnataka Police Photo &amp; Signature<small>Photo 50–200 KB, signature 50–70 KB</small></span><span class="chev" aria-hidden="true">›</span></a>
+          <a class="guide-card" href="/andhra-pradesh-police-photo-size.html"><span class="ico">APP</span><span>Andhra Pradesh Police Photo &amp; Signature<small>Photo &amp; signature each under 50 KB</small></span><span class="chev" aria-hidden="true">›</span></a>
+          <a class="guide-card" href="/telangana-police-photo-size.html"><span class="ico">TGP</span><span>Telangana Police Photo &amp; Signature<small>One combined JPG, 30–100 KB</small></span><span class="chev" aria-hidden="true">›</span></a>
+          <a class="guide-card" href="/maharashtra-police-photo-size.html"><span class="ico">MHP</span><span>Maharashtra Police Photo &amp; Signature<small>Size not confirmed official, check unit notice</small></span><span class="chev" aria-hidden="true">›</span></a>
+        </div>
+          <h3 class="guide-group-title">State &amp; Other Exams</h3>
+        <div class="guide-grid">
+          <a class="guide-card" href="/upsssc-photo-size.html"><span class="ico">UPSSSC</span><span>UPSSSC Photo &amp; Signature Size<small>Photo 50–100 KB, signature 30–50 KB</small></span><span class="chev" aria-hidden="true">›</span></a>
+          <a class="guide-card" href="/bihar-ssc-photo-size.html"><span class="ico">BSSC</span><span>Bihar SSC Photo &amp; Signature Size<small>Photo 20–50 KB, signature 10–20 KB</small></span><span class="chev" aria-hidden="true">›</span></a>
+          <a class="guide-card" href="/uptet-photo-size.html"><span class="ico">UPTET</span><span>UP TET Photo, Signature &amp; Declaration<small>All three JPG 10–100 KB</small></span><span class="chev" aria-hidden="true">›</span></a>
+          <a class="guide-card" href="/bihar-stet-photo-size.html"><span class="ico">STET</span><span>Bihar STET Photo &amp; Signature Size<small>Photo 80–200 KB, signature 50–200 KB</small></span><span class="chev" aria-hidden="true">›</span></a>
+          <a class="guide-card" href="/cuet-photo-size.html"><span class="ico">CUET</span><span>CUET Photo &amp; Signature Size<small>Photo and signature size for CUET form</small></span><span class="chev" aria-hidden="true">›</span></a>
+          <a class="guide-card" href="/cmat-photo-size.html"><span class="ico">CMAT</span><span>CMAT Photo &amp; Signature Size<small>Photo and signature size for CMAT form</small></span><span class="chev" aria-hidden="true">›</span></a>
+          <a class="guide-card" href="/nda-cds-photo-size.html"><span class="ico">NDA</span><span>NDA &amp; CDS Photo &amp; Signature Size<small>Photo 20–200 KB, sign three times</small></span><span class="chev" aria-hidden="true">›</span></a>
+          <a class="guide-card" href="/gate-photo-size.html"><span class="ico">GATE</span><span>GATE Photo &amp; Signature Size<small>Photo 5–600 KB, signature 3–300 KB</small></span><span class="chev" aria-hidden="true">›</span></a>
           <a class="guide-card" href="/photo-resize-guide.html"><span class="ico">GUIDE</span><span>Photo Resize Guide<small>How to resize a form photo, step by step</small></span><span class="chev" aria-hidden="true">›</span></a>
+        </div>
+          </div>
+          <button type="button" id="guideMoreBtn" aria-expanded="false">View all exam guides ↓</button>
         </div>
       </section>
 
@@ -5032,6 +5056,23 @@
           search.addEventListener("search", applyFilter);
         }
         if(viewAll) viewAll.addEventListener("click",function(){expanded=!expanded;applyFilter();});
+        /* Exam guide menu: popular upar, baki menu/search se khulta hai */
+        var guideExtra=document.querySelector(".guide-extra");
+        var guideMore=document.getElementById("guideMoreBtn");
+        var guideMenuBtn=document.getElementById("guideMenuBtn");
+        var guideTopBtn=document.getElementById("guideTopBtn");
+        var guideOpen=false;
+        function setGuideOpen(open){
+          guideOpen=open;
+          if(guideExtra) guideExtra.hidden=!open;
+          if(guideMore){guideMore.textContent=open?"Show fewer exam guides ↑":"View all exam guides ↓";guideMore.setAttribute("aria-expanded",open?"true":"false");}
+          if(guideMenuBtn) guideMenuBtn.setAttribute("aria-expanded",open?"true":"false");
+          if(guideTopBtn) guideTopBtn.setAttribute("aria-expanded",open?"true":"false");
+        }
+        if(guideMore) guideMore.addEventListener("click",function(){setGuideOpen(!guideOpen);});
+        [guideMenuBtn,guideTopBtn].forEach(function(b){if(b)b.addEventListener("click",function(){setGuideOpen(!guideOpen);if(guides&&guides.scrollIntoView)guides.scrollIntoView({behavior:"smooth",block:"start"});});});
+        if(search) search.addEventListener("input",function(){if(search.value.trim())setGuideOpen(true);});
+        cats.forEach(function(btn){if(btn.dataset.cat==="guide")btn.addEventListener("click",function(){setGuideOpen(true);});});
         applyFilter();
       /* Batch resize: many photos, same preset, one download link each. */
       (function () {
