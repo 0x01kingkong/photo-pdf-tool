@@ -474,6 +474,17 @@
       .next-resize{width:100%;min-height:52px;margin:12px 0}
       a.tab{text-decoration:none;box-sizing:border-box}
       .result .actions .btn{flex:none}
+      /* Hero CTA + before/after demo */
+      .hero-cta{display:block;width:100%;max-width:420px;margin:16px auto 14px;padding:16px 20px;border-radius:999px;background:linear-gradient(135deg,#0a6b43,#0d9488);color:#fff;font-size:18px;font-weight:900;text-align:center;text-decoration:none;box-shadow:0 12px 26px rgba(11,122,75,.35)}
+      .hero-demo{display:flex;align-items:center;justify-content:center;gap:12px;margin:4px auto 16px;max-width:420px}
+      .hero-demo .demo-card{flex:1;background:rgba(255,255,255,.75);border:1.5px solid var(--line);border-radius:16px;padding:12px 8px;text-align:center}
+      .hero-demo .demo-photo{width:54px;height:68px;margin:0 auto 8px;border-radius:8px;background:linear-gradient(160deg,#bae6fd,#e0f2fe);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+      .hero-demo .demo-photo::before{content:"";width:26px;height:26px;border-radius:50%;background:#94a3b8;margin-bottom:22px;box-shadow:0 22px 0 8px #64748b}
+      .hero-demo .demo-label{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#64748b}
+      .hero-demo .demo-size{font-size:22px;font-weight:900}
+      .hero-demo .demo-arrow{font-size:26px;font-weight:900;color:#0a6b43}
+      .hero-demo .demo-ok{color:#0a6b43;font-weight:900;font-size:13px}
+
     </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Formwala.in — Free Photo & PDF Tools", "url": "https://formwala.in/", "description": "Free photo and PDF tools for Indian form filling — resize photo and signature for SSC, Railway, Banking, UPSC, NEET, JEE Main, CTET, Agniveer and Passport forms, photo to PDF, compress PDF, merge PDF, crop photo, add date on photo. No sign-up, no watermark, files never leave your phone.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
 </head>
@@ -489,6 +500,12 @@
           <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> No watermark</li>
           <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Files never leave your phone</li>
         </ul>
+        <a class="hero-cta" href="#photo" id="heroCta">Resize Photo Now →</a>
+        <div class="hero-demo" aria-label="Example: a 1.8 MB photo resized to 17 KB">
+          <div class="demo-card"><div class="demo-photo" aria-hidden="true"></div><div class="demo-label">Before</div><div class="demo-size">1.8 MB</div></div>
+          <div class="demo-arrow" aria-hidden="true">→</div>
+          <div class="demo-card"><div class="demo-photo" aria-hidden="true"></div><div class="demo-label">After</div><div class="demo-size">17 KB</div><div class="demo-ok">✓ Exact KB</div></div>
+        </div>
       </header>
 
       <div class="tool-search">
@@ -1804,7 +1821,7 @@
         <p class="hint" style="margin-top:8px">Add Formwala to your home screen — works offline too.</p>
       </div>
 
-      <footer class="note">Everything runs inside your browser. Your photos and PDFs are never uploaded anywhere.<br /><a href="/about.html">About</a> &nbsp;·&nbsp; <a href="/photo-resize-guide.html">Photo Resize Guide</a> &nbsp;·&nbsp; <a href="/privacy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="/terms.html">Terms &amp; Conditions</a><br />Made by Preet Gupta</footer>
+      <footer class="note"><a href="/about.html">About</a> &nbsp;·&nbsp; <a href="/photo-resize-guide.html">Photo Resize Guide</a> &nbsp;·&nbsp; <a href="/privacy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="/terms.html">Terms &amp; Conditions</a><br />Made by Preet Gupta</footer>
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" integrity="sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk" crossorigin="anonymous"></script>
@@ -2395,7 +2412,7 @@
             list.appendChild(checkItem(dimsMatch, "Dimensions " + best.w + " × " + best.h + " px" +
               (dimsMatch ? "" : " — smaller than the form size " + currentPreset.w + " × " + currentPreset.h + " px, a strict form may reject it") +
               (padded ? " · file padded to reach the minimum size" : "")));
-            list.appendChild(checkItem(true, "No watermark, no sign-up — ready to upload"));
+            list.appendChild(checkItem(true, "Ready to upload"));
             $("photoResult").classList.add("show");
             setStatus($("photoStatus"), "");
             $("photoResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
