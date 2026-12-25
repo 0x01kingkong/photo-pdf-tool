@@ -1,5 +1,5 @@
 /* Formwala.in Service Worker — offline support + app-like caching */
-var CACHE_NAME = "formwala-v46";
+var CACHE_NAME = "formwala-v47";
 var PRECACHE_URLS = [
   "/",
   "/index.html",
@@ -58,7 +58,9 @@ self.addEventListener("install", function (event) {
     caches.open(CACHE_NAME).then(function (cache) {
       /* Ek-ek karke cache karo — ek URL fail ho toh baaki na rukein */
       return Promise.all(PRECACHE_URLS.map(function (u) {
-        return cache.add(u).catch(function () { return Promise.resolve(); });
+        /* cache:'reload' — HTTP cache ka purana page precache me na ghuse,
+           warna naya version aane par bhi purana page milta rehta hai */
+        return cache.add(new Request(u, { cache: "reload" })).catch(function () { return Promise.resolve(); });
       }));
     }).then(function () { return self.skipWaiting(); })
   );
@@ -101,7 +103,9 @@ self.addEventListener("fetch", function (event) {
     var isPage = req.mode === "navigate" || /\.html$/.test(url.pathname) || url.pathname === "/";
     if (isPage) {
       event.respondWith(
-        fetch(req).then(function (res) {
+        /* cache:'no-cache' — server se revalidate karo, HTTP cache ka
+           purana HTML bina check kiye mat do (naya deploy turant mile) */
+        fetch(req, { cache: "no-cache" }).then(function (res) {
           if (res && res.status === 200) {
             var copy = res.clone();
             caches.open(CACHE_NAME).then(function (cache) { cache.put(req, copy); });
