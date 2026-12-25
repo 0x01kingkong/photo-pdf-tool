@@ -26,6 +26,8 @@
 - [Batch Scan](https://formwala.in/batch-scan.html): Scan many pages with camera or gallery photos into one PDF.
 - [Unlock PDF](https://formwala.in/unlock-pdf.html): Remove the password from your own PDF with the correct password.
 - [Fill PDF Form](https://formwala.in/fill-pdf-form.html): Fill real PDF form fields and download the filled copy.
+- [Mask Aadhaar](https://formwala.in/aadhaar-mask.html): Drag a black box over the first 8 digits of an Aadhaar photo, or black out any part of a document photo, download JPG or PDF.
+- [Extract Images from PDF](https://formwala.in/extract-images.html): Take the photos stored inside a PDF out as JPG files or one ZIP.
 
 ## Form guides
 - [SSC Photo & Signature Size](https://formwala.in/ssc-photo-size.html)
