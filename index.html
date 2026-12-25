@@ -250,6 +250,10 @@
       }
 
       .preview-box { margin-top: 18px; display: none; }
+      #panel-rotate { overflow: hidden; }
+      #rotPreview { overflow: hidden; max-width: 100%; box-sizing: border-box; }
+      #rotPreview .preview-flex { overflow: hidden; max-width: 100%; }
+      #rotPreviewImg, #rotResultImg { max-width: 100%; box-sizing: border-box; }
       .preview-box.show { display: block; }
       .preview-flex { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
       .preview-flex img {
@@ -2154,6 +2158,7 @@
          1) RESIZE PHOTO
       ================================================================ */
       var PRESETS = [
+        { id: "ssc-photo", name: "SSC Photo", minKB: 20, maxKB: 50, w: 413, h: 531, hint: "SSC photo is taken live in the form — there is no photo upload in current SSC forms. This SSC Photo preset is only a convenience size (passport shape, 20–50 KB) if your form asks you to upload one; always check your notice." },
         { id: "ssc",       name: "SSC Signature", minKB: 10, maxKB: 20, w: 709, h: 236, signature: true, hint: "SSC signature: 10–20 KB, about 6 × 2 cm, JPG. SSC photo is taken live in the form — only the signature is uploaded. Background is cleaned to white automatically." },
         { id: "railway",   name: "Railway Signature", minKB: 30, maxKB: 49, w: 413, h: 236, signature: true, hint: "Railway (RRB) signature: 30–49 KB, JPG, at least 140 × 60 px. RRB photo is taken live in the form — only the signature is uploaded. Background is cleaned to white automatically." },
         { id: "banking",   name: "Banking",   minKB: 20, maxKB: 50,  w: 200, h: 230, hint: "Bank exam photo (IBPS / SBI): 20–50 KB, 200 × 230 px preferred, 4.5 × 3.5 cm." },
@@ -2179,7 +2184,7 @@
 
       var chipsBox = $("presetChips");
       var presetMode = "signature";
-      var TOP_EXAMS = ["ssc","railway","upsc","neet","banking","custom"];
+      var TOP_EXAMS = ["ssc-photo","ssc","railway","upsc","neet","banking","custom"];
       function isSigPreset(p){return !!(p.signature||p.thumb||p.declaration);}
       function shortHint(p){var h=p.hint||"";var i=h.indexOf(". ");return i>0?h.slice(0,i+1):h;}
       function selectPreset(p, scroll){
@@ -2197,7 +2202,7 @@
         TOP_EXAMS.forEach(function(id){
           var p=null; PRESETS.forEach(function(x){if(x.id===id)p=x;}); if(!p)return;
           var b=document.createElement("button"); b.className="chip"; b.type="button";
-          b.textContent=p.name.replace(" Signature","");
+          b.textContent=(p.id==="ssc"||p.id==="ssc-photo"||p.id==="railway")?p.name:p.name.replace(" Signature","");
           b.setAttribute("aria-pressed", currentPreset.id===p.id?"true":"false");
           b.addEventListener("click",function(){selectPreset(p);});
           chipsBox.appendChild(b);
@@ -3152,6 +3157,10 @@
         (async function () {
           try {
             var buf = await unlockFile.arrayBuffer();
+            var rawHead = new TextDecoder("latin1").decode(buf);
+            if (rawHead.indexOf("/Encrypt") === -1) {
+              throw new Error("This PDF has no password lock — nothing to remove. It already opens without a password.");
+            }
             var pdf;
             try { pdf = await pdfjsLib.getDocument({ data: buf, password: pw }).promise; }
             catch (e) {
@@ -4174,9 +4183,9 @@
       function updateRotPreview() {
         var img = $("rotPreviewImg");
         img.style.transition = "transform .25s ease";
-        img.style.transform = "rotate(" + rotAngle + "deg)";
         var side = rotAngle === 90 || rotAngle === 270;
-        img.style.margin = side ? "28px 0" : "";
+        img.style.transform = "rotate(" + rotAngle + "deg)" + (side ? " scale(0.72)" : "");
+        img.style.margin = "0";
       }
       document.querySelectorAll("[data-rot-angle]").forEach(function (chip) {
         chip.addEventListener("click", function () {
