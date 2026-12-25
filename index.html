@@ -488,10 +488,7 @@
 
       /* Exam guide menu */
       #guideMenuBtn,#guideTopBtn{width:100%;min-height:52px;border-radius:14px;border:2px solid #0a6b43;background:#0a6b43;color:#fff;font-weight:900;font-size:17px;margin:6px 0 14px;cursor:pointer}
-      .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;box-sizing:border-box;max-width:100%;background:linear-gradient(90deg,#064e3b,#0d9488);border-radius:16px;padding:10px 14px;margin-bottom:12px}
-      .topbar .brand{color:#fff;font-weight:900;font-size:18px;text-decoration:none;white-space:nowrap}
-      .topbar .brand .dotin{color:#5eead4}
-      #guideTopBtn{box-sizing:border-box;width:auto;min-height:40px;border:0;border-radius:999px;background:#facc15;color:#713f12;font-weight:900;font-size:14px;padding:8px 16px;margin:0;cursor:pointer;white-space:nowrap}
+      .eyebrow-row{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;box-sizing:border-box;max-width:100%}#guideTopBtn{box-sizing:border-box;width:auto;min-height:36px;border:0;border-radius:999px;background:#fff;color:#065f46;font-weight:900;font-size:13px;padding:8px 14px;margin:0;cursor:pointer;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.18)}
       #guideMoreBtn{width:100%;min-height:52px;border-radius:14px;border:2px solid #0a6b43;background:#fff;color:#0a6b43;font-weight:900;font-size:17px;margin:14px 0 6px;cursor:pointer}
       .guide-group-title{margin:18px 0 10px;font-size:19px}
       .guide-extra[hidden]{display:none!important}
@@ -500,9 +497,8 @@
 </head>
   <body>
     <div class="wrap">
-      <div class="topbar"><a class="brand" href="./">Formwala<span class="dotin">.in</span></a><button type="button" id="guideTopBtn" aria-expanded="false" aria-controls="guideMenu">☰ Exam Guides</button></div>
       <header class="top">
-        <span class="eyebrow">★ India's Form Toolkit</span>
+        <div class="eyebrow-row"><span class="eyebrow">★ India's Form Toolkit</span><button type="button" id="guideTopBtn" aria-expanded="false" aria-controls="guideMenu">☰ Exam Guides</button></div>
         <h1>Formwala<span class="dotin">.in</span></h1>
         <p class="tagline">Pick your exam, drop your photo — exact size, exact KB, ready to upload. No rejection for wrong size.</p>
         <ul class="trust">
@@ -533,7 +529,7 @@
       </div>
 
       <nav class="tabs" role="tablist" aria-label="Choose a task">
-        <button class="tab" role="tab" id="tab-photo" aria-selected="true" aria-controls="panel-photo" data-tab="photo" data-cat="photo signature" data-search="signature resize kb size form ssc railway banking upsc passport thumb declaration">
+        <button class="tab" role="tab" id="tab-photo" aria-selected="false" aria-controls="panel-photo" data-tab="photo" data-cat="photo signature" data-search="signature resize kb size form ssc railway banking upsc passport thumb declaration">
           <span class="ico ico-green"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></span>
           <span><span class="tname">Resize Photo</span><small>Exact KB size for forms</small></span>
           <span class="chev" aria-hidden="true">›</span>
@@ -664,7 +660,7 @@
       <p class="no-result" id="toolNoResult" hidden aria-live="polite">No tool found. Try &ldquo;photo&rdquo;, &ldquo;signature&rdquo; or &ldquo;PDF&rdquo;.</p>
 
       <!-- ============ PANEL: RESIZE PHOTO ============ -->
-      <section class="panel" id="panel-photo" role="tabpanel" aria-labelledby="tab-photo">
+      <section class="panel hidden" id="panel-photo" role="tabpanel" aria-labelledby="tab-photo">
         <h2>Resize Photo</h2>
         <p class="sub">Pick a form, pick your photo — you get the exact size that form accepts.</p>
 
@@ -2085,8 +2081,9 @@
         });
       });
       window.addEventListener("hashchange", function () {
-        var name = toolFromHash() || "photo";
+        var name = toolFromHash();
         leaveCropReset();
+        if (!name) { tabs.forEach(function (t) { t.setAttribute("aria-selected", "false"); }); document.querySelectorAll(".panel").forEach(function (p) { p.classList.add("hidden"); }); return; }
         openToolTab(name, false);
         if (typeof applyHashPreset === "function") applyHashPreset();
       });
@@ -2094,7 +2091,6 @@
       (function () {
         var start = toolFromHash();
         if (start) { openToolTab(start, false); if (typeof applyHashPreset === "function") setTimeout(applyHashPreset, 0); }
-        else if (window.history && history.replaceState) history.replaceState(null, "", "#photo");
       })();
 
       /* ================================================================
