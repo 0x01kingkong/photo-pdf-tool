@@ -472,6 +472,8 @@
       #presetOther{width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);padding:10px;font-size:16px;margin-top:10px;background:#fff}
       #viewAllTools{width:100%;min-height:52px;border-radius:14px;border:2px solid #0a6b43;background:#fff;color:#0a6b43;font-weight:900;font-size:17px;margin:6px 0 16px;cursor:pointer}
       .next-resize{width:100%;min-height:52px;margin:12px 0}
+      a.tab{text-decoration:none;box-sizing:border-box}
+      .result .actions .btn{flex:none}
     </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Formwala.in — Free Photo & PDF Tools", "url": "https://formwala.in/", "description": "Free photo and PDF tools for Indian form filling — resize photo and signature for SSC, Railway, Banking, UPSC, NEET, JEE Main, CTET, Agniveer and Passport forms, photo to PDF, compress PDF, merge PDF, crop photo, add date on photo. No sign-up, no watermark, files never leave your phone.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
 </head>
@@ -619,6 +621,16 @@
           <span><span class="tname">Fill PDF Form</span><small>Fill form fields, download</small></span>
           <span class="chev" aria-hidden="true">›</span>
         </button>
+        <a class="tab" href="aadhaar-mask.html" data-cat="photo pdf" data-search="aadhaar aadhar mask hide number privacy uidai masked copy chhupao">
+          <span class="ico ico-red"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h4"/><path d="m14 10 4 4"/><path d="m18 10-4 4"/></svg></span>
+          <span><span class="tname">Aadhaar Mask</span><small>Hide first 8 digits of Aadhaar</small></span>
+          <span class="chev" aria-hidden="true">›</span>
+        </a>
+        <a class="tab" href="extract-images.html" data-cat="pdf photo" data-search="extract images pdf photos nikalo save pictures from pdf">
+          <span class="ico ico-sky"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg></span>
+          <span><span class="tname">Extract Images</span><small>Save photos out of a PDF</small></span>
+          <span class="chev" aria-hidden="true">›</span>
+        </a>
       </nav>
       <button id="viewAllTools" type="button">View all tools</button>
       <p class="no-result" id="toolNoResult" hidden aria-live="polite">No tool found. Try &ldquo;photo&rdquo;, &ldquo;signature&rdquo; or &ldquo;PDF&rdquo;.</p>
@@ -2008,6 +2020,7 @@
       }
       tabs.forEach(function (tab) {
         tab.addEventListener("click", function () {
+          if (!tab.dataset.tab) return;
           if (tab.dataset.tab === "crop") leaveCropReset();
           else if (cropReturnTo || $("panel-crop") && !$("panel-crop").classList.contains("hidden")) leaveCropReset();
           openToolTab(tab.dataset.tab);
@@ -2091,8 +2104,9 @@
           sel.appendChild(o);
         });
       }
-      $("presetModePhoto").addEventListener("click",function(){presetMode="photo";renderPresetUI();});
-      $("presetModeSig").addEventListener("click",function(){presetMode="signature";renderPresetUI();});
+      function presetById(id){var f=null;PRESETS.forEach(function(x){if(x.id===id)f=x;});return f;}
+      $("presetModePhoto").addEventListener("click",function(){presetMode="photo";if(isSigPreset(currentPreset))selectPreset(presetById(TOP_PHOTO[0]),false);else renderPresetUI();});
+      $("presetModeSig").addEventListener("click",function(){presetMode="signature";if(!isSigPreset(currentPreset))selectPreset(presetById(TOP_SIG[0]),false);else renderPresetUI();});
       $("presetOther").addEventListener("change",function(){
         var id=this.value; if(!id)return;
         PRESETS.forEach(function(p){if(p.id===id)selectPreset(p);});
