@@ -596,6 +596,17 @@
           <span><span class="tname">Self Attested</span><small>Stamp “Self Attested” on pages</small></span>
           <span class="chev" aria-hidden="true">›</span>
         </button>
+
+        <button class="tab" role="tab" id="tab-unlock" aria-selected="false" aria-controls="panel-unlock" data-tab="unlock" data-cat="pdf" data-search="unlock pdf password remove hatao kholo open protected">
+          <span class="ico ico-purple"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg></span>
+          <span><span class="tname">Unlock PDF</span><small>Remove a PDF password</small></span>
+          <span class="chev" aria-hidden="true">›</span>
+        </button>
+        <button class="tab" role="tab" id="tab-fillform" aria-selected="false" aria-controls="panel-fillform" data-tab="fillform" data-cat="pdf" data-search="fill pdf form fields bharo application form">
+          <span class="ico ico-teal"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6"/><path d="M9 17h4"/></svg></span>
+          <span><span class="tname">Fill PDF Form</span><small>Fill form fields, download</small></span>
+          <span class="chev" aria-hidden="true">›</span>
+        </button>
       </nav>
       <p class="no-result" id="toolNoResult" hidden aria-live="polite">No tool found. Try &ldquo;photo&rdquo;, &ldquo;signature&rdquo; or &ldquo;PDF&rdquo;.</p>
 
@@ -885,6 +896,77 @@
         </div>
       </section>
 
+
+
+      <!-- ============ PANEL: UNLOCK PDF ============ -->
+      <section class="panel hidden" id="panel-unlock" role="tabpanel" aria-labelledby="tab-unlock">
+        <h2>Unlock PDF</h2>
+        <p class="sub">Remove the password from your own PDF. Type the correct password once — you get a copy that opens without it. To lock a PDF instead, use the PDF Password tool.</p>
+        <div class="drop" id="unlockDrop" role="button" tabindex="0">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+          <span class="big">Tap to choose a locked PDF</span>
+          <span class="small" id="unlockMeta">PDF files only</span>
+          <input type="file" id="unlockInput" accept="application/pdf,.pdf" />
+        </div>
+        <span class="field-label">PDF password</span>
+        <label class="inline" for="unlockPw">Current password</label>
+        <input type="password" id="unlockPw" autocomplete="current-password" placeholder="Type the PDF password" />
+        <label class="inline" style="display:flex;align-items:center;gap:8px;margin-top:10px;cursor:pointer">
+          <input type="checkbox" id="unlockShowPw" style="width:20px;height:20px;flex:none" /> Show password
+        </label>
+        <p class="hint">Only unlock a PDF that is yours, with a password you know — this tool cannot guess or break a password. Your file and password never leave your phone: everything happens inside your browser, nothing is uploaded. Pages are rebuilt as images, so selectable text becomes a picture; scanned documents look exactly the same.</p>
+        <button class="btn primary" id="unlockGo" disabled>Remove Password</button>
+        <p class="status" id="unlockStatus" role="status"></p>
+        <div class="result" id="unlockResult">
+          <h3>Your unlocked PDF is ready</h3>
+          <div class="size-compare">
+            <div class="size-card"><div class="k">Pages</div><div class="v" id="unlockPages">—</div></div>
+            <div class="size-card after"><div class="k">PDF size</div><div class="v" id="unlockSize">—</div></div>
+          </div>
+          <ul class="checklist" id="unlockChecklist"></ul>
+          <span class="field-label">File name</span>
+          <input type="text" id="unlockDocName" value="unlocked" autocomplete="off" />
+          <div class="actions">
+            <button class="btn ghost" id="unlockDownload">Download</button>
+            <button class="btn share" id="unlockShare">Share — WhatsApp / Email</button>
+          </div>
+          <p class="status" id="unlockShareStatus" role="status"></p>
+        </div>
+      </section>
+
+      <!-- ============ PANEL: FILL PDF FORM ============ -->
+      <section class="panel hidden" id="panel-fillform" role="tabpanel" aria-labelledby="tab-fillform">
+        <h2>Fill PDF Form</h2>
+        <p class="sub">Open a PDF that has form fields, fill them here, and download the filled copy.</p>
+        <div class="drop" id="fillDrop" role="button" tabindex="0">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+          <span class="big">Tap to choose a PDF form</span>
+          <span class="small" id="fillMeta">PDF files only</span>
+          <input type="file" id="fillInput" accept="application/pdf,.pdf" />
+        </div>
+        <p class="hint">Your file never leaves your phone — fields are read and filled inside your browser, nothing is uploaded. This works only on PDFs made with real form fields. A scanned form photo has no fields; print and fill that by hand, or sign it with the Sign PDF tool.</p>
+        <div id="fillFields"></div>
+        <label class="inline" id="fillFlattenRow" style="display:none;align-items:center;gap:8px;margin-top:10px;cursor:pointer">
+          <input type="checkbox" id="fillFlatten" checked style="width:20px;height:20px;flex:none" /> Lock the filled answers (flatten) — recommended before sending
+        </label>
+        <button class="btn primary" id="fillGo" disabled>Fill &amp; Download PDF</button>
+        <p class="status" id="fillStatus" role="status"></p>
+        <div class="result" id="fillResult">
+          <h3>Your filled PDF is ready</h3>
+          <div class="size-compare">
+            <div class="size-card"><div class="k">Fields filled</div><div class="v" id="fillCount">—</div></div>
+            <div class="size-card after"><div class="k">PDF size</div><div class="v" id="fillSize">—</div></div>
+          </div>
+          <ul class="checklist" id="fillChecklist"></ul>
+          <span class="field-label">File name</span>
+          <input type="text" id="fillDocName" value="filled-form" autocomplete="off" />
+          <div class="actions">
+            <button class="btn ghost" id="fillDownload">Download</button>
+            <button class="btn share" id="fillShare">Share — WhatsApp / Email</button>
+          </div>
+          <p class="status" id="fillShareStatus" role="status"></p>
+        </div>
+      </section>
 
       <!-- ============ PANEL: DATE ON PHOTO ============ -->
       <section class="panel hidden" id="panel-datestamp" role="tabpanel" aria-labelledby="tab-datestamp">
@@ -1862,7 +1944,7 @@
       var cropReturnTo = null;
       /* Friendly URL hash for each tool, so tools can be bookmarked/shared
          (e.g. formwala.in/#merge-pdf) and the back button works. */
-      var TOOL_HASH = { photo: "photo", topdf: "photo-to-pdf", compress: "compress-pdf", merge: "merge-pdf", crop: "crop", protect: "pdf-password", datestamp: "date-on-photo", checker: "photo-checker", scan: "scan", pdf2jpg: "pdf-to-jpg", compressimg: "compress-image", convertimg: "convert", rotate: "rotate", idmerge: "id-merge", pdfsplit: "split-pdf", passportsheet: "passport-sheet", organize: "organize-pdf", signpdf: "sign-pdf", croppdf: "crop-pdf", pagenum: "page-numbers", attest: "self-attested" };
+      var TOOL_HASH = { photo: "photo", topdf: "photo-to-pdf", compress: "compress-pdf", merge: "merge-pdf", crop: "crop", protect: "pdf-password", datestamp: "date-on-photo", checker: "photo-checker", scan: "scan", pdf2jpg: "pdf-to-jpg", compressimg: "compress-image", convertimg: "convert", rotate: "rotate", idmerge: "id-merge", pdfsplit: "split-pdf", passportsheet: "passport-sheet", organize: "organize-pdf", signpdf: "sign-pdf", croppdf: "crop-pdf", pagenum: "page-numbers", attest: "self-attested", unlock: "unlock-pdf", fillform: "fill-pdf-form" };
       var HASH_TOOL = {};
       Object.keys(TOOL_HASH).forEach(function (k) { HASH_TOOL[TOOL_HASH[k]] = k; HASH_TOOL[k] = k; });
       function hashParts() {
@@ -1882,7 +1964,7 @@
         if (name === "crop" && !cropReturnTo && typeof resetCropTool === "function") resetCropTool();
         tabs.forEach(function (t) { t.setAttribute("aria-selected", t.dataset.tab === name ? "true" : "false"); });
         if (name !== "scan") stopScanCamera();
-        ["photo", "topdf", "compress", "merge", "crop", "protect", "datestamp", "checker", "scan", "pdf2jpg", "compressimg", "convertimg", "rotate", "idmerge", "pdfsplit", "passportsheet", "organize", "signpdf", "croppdf", "pagenum", "attest"].forEach(function (n) {
+        ["photo", "topdf", "compress", "merge", "crop", "protect", "datestamp", "checker", "scan", "pdf2jpg", "compressimg", "convertimg", "rotate", "idmerge", "pdfsplit", "passportsheet", "organize", "signpdf", "croppdf", "pagenum", "attest", "unlock", "fillform"].forEach(function (n) {
           $("panel-" + n).classList.toggle("hidden", n !== name);
         });
         if (push !== false && window.history && history.pushState) {
@@ -2855,6 +2937,227 @@
       });
       $("protectDownload").addEventListener("click", function () { if (protectBlob) downloadBlob(protectBlob, renamedFile("protectDocName", "protected.pdf")); });
       $("protectShare").addEventListener("click", function () { if (protectBlob) shareBlob(protectBlob, renamedFile("protectDocName", "protected.pdf"), $("protectShareStatus")); });
+
+
+      /* ================================================================
+         UNLOCK PDF — opens your own PDF with its correct password
+         (pdf.js), rebuilds pages as images in a new jsPDF without
+         encryption. No password guessing: wrong password = error.
+      ================================================================ */
+      var unlockFile = null, unlockBlob = null;
+      $("unlockShowPw").addEventListener("change", function () {
+        $("unlockPw").type = this.checked ? "text" : "password";
+      });
+      wireDrop($("unlockDrop"), $("unlockInput"));
+      $("unlockInput").addEventListener("change", function () {
+        var f = this.files && this.files[0];
+        if (!f) return;
+        if (!isPdfFile(f)) { setStatus($("unlockStatus"), "Choose a PDF file only — this is not a PDF.", true); this.value = ""; return; }
+        unlockFile = f;
+        $("unlockMeta").textContent = f.name + " · " + fmtBytes(f.size);
+        $("unlockGo").disabled = false;
+        $("unlockResult").classList.remove("show"); unlockBlob = null;
+        setStatus($("unlockStatus"), "");
+      });
+      $("unlockGo").addEventListener("click", function () {
+        if (!unlockFile) return;
+        if (!window.pdfjsLib || !window.jspdf) { setStatus($("unlockStatus"), "PDF libraries are still loading. Check your connection and try again.", true); return; }
+        var pw = $("unlockPw").value;
+        var btn = $("unlockGo"); btn.disabled = true;
+        (async function () {
+          try {
+            var buf = await unlockFile.arrayBuffer();
+            var pdf;
+            try { pdf = await pdfjsLib.getDocument({ data: buf, password: pw }).promise; }
+            catch (e) {
+              if (e && (e.name === "PasswordException" || /password/i.test(e.message || ""))) {
+                throw new Error(pw ? "Wrong password — check it and try again. This tool cannot guess a password." : "This PDF is locked. Type its password first.");
+              }
+              throw new Error("Could not open this PDF. It may be damaged.");
+            }
+            var jsPDF = window.jspdf.jsPDF;
+            var doc = null;
+            for (var p = 1; p <= pdf.numPages; p++) {
+              setStatus($("unlockStatus"), "Unlocking page " + p + " of " + pdf.numPages + "…" + (p === 1 ? bigPdfWarning(unlockFile, pdf.numPages) : ""));
+              var page = await pdf.getPage(p);
+              var viewport = page.getViewport({ scale: 2 });
+              var canvas = document.createElement("canvas");
+              canvas.width = Math.round(viewport.width);
+              canvas.height = Math.round(viewport.height);
+              var ctx = canvas.getContext("2d");
+              ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+              await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+              var dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+              var orient = canvas.width >= canvas.height ? "landscape" : "portrait";
+              var wmm = 210, hmm = 210 * canvas.height / canvas.width;
+              if (orient === "landscape") { hmm = 210; wmm = 210 * canvas.width / canvas.height; }
+              if (!doc) doc = new jsPDF({ unit: "mm", format: [wmm, hmm], orientation: orient });
+              else doc.addPage([wmm, hmm], orient);
+              doc.addImage(dataUrl, "JPEG", 0, 0, wmm, hmm);
+            }
+            unlockBlob = doc.output("blob");
+            var raw = new TextDecoder("latin1").decode(await unlockBlob.arrayBuffer());
+            var clean = raw.indexOf("/Encrypt") === -1;
+            $("unlockPages").textContent = pdf.numPages + (pdf.numPages === 1 ? " page" : " pages");
+            $("unlockSize").textContent = fmtBytes(unlockBlob.size);
+            var list = $("unlockChecklist");
+            list.innerHTML = "";
+            list.appendChild(checkItem(clean, clean
+              ? "Password removed — this copy opens without a password"
+              : "Could not confirm the password is removed — please try again"));
+            list.appendChild(checkItem(true, "Keep the original locked file safe as your backup"));
+            if (unlockBlob.size > unlockFile.size) {
+              list.appendChild(checkItem(false, "Note: the unlocked copy (" + fmtBytes(unlockBlob.size) + ") is bigger than the original (" + fmtBytes(unlockFile.size) + ") because pages are rebuilt as images."));
+            }
+            $("unlockResult").classList.add("show");
+            setStatus($("unlockStatus"), clean ? "" : "Something went wrong unlocking this PDF.", !clean);
+            if (clean) $("unlockResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
+          } catch (err) {
+            setStatus($("unlockStatus"), err.message || "Could not unlock this PDF.", true);
+          } finally { btn.disabled = false; }
+        })();
+      });
+      $("unlockDownload").addEventListener("click", function () { if (unlockBlob) downloadBlob(unlockBlob, renamedFile("unlockDocName", "unlocked.pdf")); });
+      $("unlockShare").addEventListener("click", function () { if (unlockBlob) shareBlob(unlockBlob, renamedFile("unlockDocName", "unlocked.pdf"), $("unlockShareStatus")); });
+
+      /* ================================================================
+         FILL PDF FORM — pdf-lib reads real AcroForm fields, we show
+         one input per field, write answers back, optional flatten.
+      ================================================================ */
+      var fillBytes = null, fillBlob = null, fillFieldEls = [];
+      wireDrop($("fillDrop"), $("fillInput"));
+      $("fillInput").addEventListener("change", function () {
+        var f = this.files && this.files[0];
+        if (!f) return;
+        if (!isPdfFile(f)) { setStatus($("fillStatus"), "Choose a PDF file only — this is not a PDF.", true); this.value = ""; return; }
+        if (!window.PDFLib) { setStatus($("fillStatus"), "PDF library is still loading. Check your connection and try again.", true); return; }
+        (async function () {
+          try {
+            fillBytes = new Uint8Array(await f.arrayBuffer());
+            var doc = await PDFLib.PDFDocument.load(fillBytes.slice(0));
+            var fields = doc.getForm().getFields();
+            $("fillMeta").textContent = f.name + " · " + fmtBytes(f.size);
+            $("fillResult").classList.remove("show"); fillBlob = null;
+            var box = $("fillFields"); box.innerHTML = ""; fillFieldEls = [];
+            if (!fields.length) {
+              $("fillGo").disabled = true;
+              $("fillFlattenRow").style.display = "none";
+              setStatus($("fillStatus"), "No form fields found in this PDF. It is probably a scanned or plain PDF — print it and fill by hand, or use Sign PDF to write on it.", true);
+              return;
+            }
+            var label = document.createElement("span");
+            label.className = "field-label";
+            label.textContent = fields.length + (fields.length === 1 ? " field found — fill it below" : " fields found — fill them below");
+            box.appendChild(label);
+            fields.forEach(function (field, i) {
+              var name = field.getName();
+              var wrap = document.createElement("div");
+              wrap.style.marginBottom = "12px";
+              var lab = document.createElement("label");
+              lab.className = "inline"; lab.textContent = name;
+              wrap.appendChild(lab);
+              var el = null, kind = "text";
+              if (field instanceof PDFLib.PDFTextField) {
+                el = document.createElement(field.isMultiline() ? "textarea" : "input");
+                if (!field.isMultiline()) el.type = "text";
+                el.value = field.getText() || "";
+                el.placeholder = name;
+              } else if (field instanceof PDFLib.PDFCheckBox) {
+                kind = "check";
+                el = document.createElement("input"); el.type = "checkbox";
+                el.style.width = "22px"; el.style.height = "22px";
+                el.checked = field.isChecked();
+              } else if (field instanceof PDFLib.PDFDropdown || field instanceof PDFLib.PDFOptionList) {
+                kind = "select";
+                el = document.createElement("select");
+                var blank = document.createElement("option"); blank.value = ""; blank.textContent = "— choose —";
+                el.appendChild(blank);
+                field.getOptions().forEach(function (o) {
+                  var op = document.createElement("option"); op.value = o; op.textContent = o;
+                  el.appendChild(op);
+                });
+                var sel = field.getSelected();
+                if (sel && sel.length) el.value = sel[0];
+              } else if (field instanceof PDFLib.PDFRadioGroup) {
+                kind = "radio";
+                el = document.createElement("select");
+                var blank2 = document.createElement("option"); blank2.value = ""; blank2.textContent = "— choose —";
+                el.appendChild(blank2);
+                field.getOptions().forEach(function (o) {
+                  var op2 = document.createElement("option"); op2.value = o; op2.textContent = o;
+                  el.appendChild(op2);
+                });
+                var cur = field.getSelected();
+                if (cur) el.value = cur;
+              } else {
+                var note = document.createElement("p");
+                note.className = "hint";
+                note.textContent = "This field type cannot be filled here and will be left as it is.";
+                wrap.appendChild(note);
+                box.appendChild(wrap);
+                return;
+              }
+              el.id = "fillField" + i;
+              lab.htmlFor = el.id;
+              wrap.appendChild(el);
+              box.appendChild(wrap);
+              fillFieldEls.push({ name: name, kind: kind, el: el });
+            });
+            $("fillFlattenRow").style.display = "flex";
+            $("fillGo").disabled = false;
+            setStatus($("fillStatus"), "");
+          } catch (err) {
+            setStatus($("fillStatus"), "Could not open this PDF. It may be password-protected (unlock it first) or damaged.", true);
+          }
+        })();
+      });
+      $("fillGo").addEventListener("click", function () {
+        if (!fillBytes || !window.PDFLib) return;
+        var btn = $("fillGo"); btn.disabled = true;
+        (async function () {
+          try {
+            var doc = await PDFLib.PDFDocument.load(fillBytes.slice(0));
+            var form = doc.getForm();
+            var filled = 0;
+            fillFieldEls.forEach(function (item) {
+              try {
+                if (item.kind === "text") {
+                  form.getTextField(item.name).setText(item.el.value || "");
+                  if (item.el.value) filled++;
+                } else if (item.kind === "check") {
+                  var cb = form.getCheckBox(item.name);
+                  if (item.el.checked) { cb.check(); filled++; } else cb.uncheck();
+                } else if (item.kind === "select") {
+                  if (item.el.value) { form.getDropdown(item.name).select(item.el.value); filled++; }
+                } else if (item.kind === "radio") {
+                  if (item.el.value) { form.getRadioGroup(item.name).select(item.el.value); filled++; }
+                }
+              } catch (e) { /* one bad field should not stop the rest */ }
+            });
+            try { form.updateFieldAppearances(); } catch (e) {}
+            if ($("fillFlatten").checked) { try { form.flatten(); } catch (e) {} }
+            var bytes = await doc.save();
+            fillBlob = new Blob([bytes], { type: "application/pdf" });
+            $("fillCount").textContent = filled + (filled === 1 ? " field" : " fields");
+            $("fillSize").textContent = fmtBytes(fillBlob.size);
+            var list = $("fillChecklist");
+            list.innerHTML = "";
+            list.appendChild(checkItem(filled > 0, filled > 0
+              ? "Answers written into the PDF — open it once and check every field before sending"
+              : "No field was filled — type your answers above first"));
+            list.appendChild(checkItem(true, $("fillFlatten").checked
+              ? "Answers are locked (flattened), so they cannot be changed by mistake"
+              : "Answers stay editable in the downloaded copy"));
+            $("fillResult").classList.add("show");
+            setStatus($("fillStatus"), "");
+            $("fillResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
+          } catch (err) {
+            setStatus($("fillStatus"), "Could not fill this PDF. It may be password-protected or damaged.", true);
+          } finally { btn.disabled = false; }
+        })();
+      });
+      $("fillDownload").addEventListener("click", function () { if (fillBlob) downloadBlob(fillBlob, renamedFile("fillDocName", "filled-form.pdf")); });
+      $("fillShare").addEventListener("click", function () { if (fillBlob) shareBlob(fillBlob, renamedFile("fillDocName", "filled-form.pdf"), $("fillShareStatus")); });
 
       /* ================================================================
          7) DATE ON PHOTO — prints the date (and optional name) on a
