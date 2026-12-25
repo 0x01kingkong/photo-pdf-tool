@@ -87,7 +87,7 @@ function imgToBlob(img){
     try{
       const w=img.width||(img.bitmap&&img.bitmap.width),h=img.height||(img.bitmap&&img.bitmap.height);
       if(!w||!h){res(null);return;}
-      const data=img.data;
+      const data=img.data?(img.data instanceof Uint8Array||img.data instanceof Uint8ClampedArray?img.data:new Uint8Array(img.data)):null;
       if(data&&data.length>2&&data[0]===0xFF&&data[1]===0xD8){ // stored JPEG bytes
         res(new Blob([data],{type:'image/jpeg'}));return;
       }
@@ -135,7 +135,6 @@ $('pdf').addEventListener('change',async e=>{
     for(let p=1;p<=pdf.numPages;p++){
       $('status').textContent='Checking page '+p+' of '+pdf.numPages+'…';
       const page=await pdf.getPage(p);
-      const ops=await page.getOperatorList();
       // Page ko ek baar chhota render karo — isse PDF ke andar ki photos
       // pakka load ho jati hain. Sirf operator list par kuch browser me
       // photo ka data aata hi nahi tha aur "No pictures found" aa jata tha.
@@ -147,8 +146,9 @@ $('pdf').addEventListener('change',async e=>{
         rc.width=Math.max(1,Math.floor(vp.width));rc.height=Math.max(1,Math.floor(vp.height));
         await page.render({canvasContext:rc.getContext('2d'),viewport:vp}).promise;
       }catch(_){/* render fail ho toh bhi neeche wala rasta try karo */}
+      const ops=await page.getOperatorList();
       const IMG_OPS=[pdfjsLib.OPS.paintImageXObject,
-        pdfjsLib.OPS.paintInlineImageXObject,pdfjsLib.OPS.paintImageXObjectRepeat];
+        pdfjsLib.OPS.paintInlineImageXObject,pdfjsLib.OPS.paintImageXObjectRepeat,pdfjsLib.OPS.paintImageMaskXObject];
       for(let i=0;i<ops.fnArray.length;i++){
         const fn=ops.fnArray[i];
         if(!IMG_OPS.includes(fn))continue;
@@ -160,7 +160,7 @@ $('pdf').addEventListener('change',async e=>{
         if(!img)continue;
         const iw=img.width||(img.bitmap&&img.bitmap.width),ih=img.height||(img.bitmap&&img.bitmap.height);
         if(!iw||!ih||(!img.data&&!img.bitmap))continue;
-        if(iw<40||ih<40)continue; // skip tiny logos and lines
+        if(iw<20||ih<20)continue; // skip tiny logos and lines
         const blob=await imgToBlob(img);
         if(!blob)continue;
         const item={blob,url:URL.createObjectURL(blob),name:'image-'+(found.length+1)+'.jpg',w:iw,h:ih,page:p};
