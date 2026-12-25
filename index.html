@@ -475,7 +475,7 @@
       a.tab{text-decoration:none;box-sizing:border-box}
       .result .actions .btn{flex:none}
       /* Hero CTA + before/after demo */
-      .hero-cta{display:block;width:100%;max-width:420px;margin:16px auto 14px;padding:16px 20px;border-radius:999px;background:linear-gradient(135deg,#0a6b43,#0d9488);color:#fff;font-size:18px;font-weight:900;text-align:center;text-decoration:none;box-shadow:0 12px 26px rgba(11,122,75,.35)}
+      html,body{overflow-x:hidden}header.top{box-sizing:border-box;max-width:100%}.hero-cta{display:block;box-sizing:border-box;width:calc(100% - 32px);max-width:min(420px,calc(100% - 32px));margin:16px auto 14px;padding:16px 20px;border-radius:999px;background:linear-gradient(135deg,#0a6b43,#0d9488);color:#fff;font-size:18px;font-weight:900;text-align:center;text-decoration:none;box-shadow:0 12px 26px rgba(11,122,75,.35)}
       .hero-demo{display:flex;align-items:center;justify-content:center;gap:8px;margin:2px auto 14px;flex-wrap:wrap}
       .hero-demo .demo-pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.14)}
       .hero-demo .demo-before{background:linear-gradient(135deg,#fef9c3,#fde68a);color:#92400e}
@@ -488,7 +488,7 @@
 
       /* Exam guide menu */
       #guideMenuBtn,#guideTopBtn{width:100%;min-height:52px;border-radius:14px;border:2px solid #0a6b43;background:#0a6b43;color:#fff;font-weight:900;font-size:17px;margin:6px 0 14px;cursor:pointer}
-      #guideTopBtn{max-width:420px;display:block;margin:0 auto 14px;background:#fff;color:#0a6b43}
+      #guideTopBtn{box-sizing:border-box;width:calc(100% - 32px);max-width:min(420px,calc(100% - 32px));display:block;margin:0 auto 14px;background:#fff;color:#0a6b43}
       #guideMoreBtn{width:100%;min-height:52px;border-radius:14px;border:2px solid #0a6b43;background:#fff;color:#0a6b43;font-weight:900;font-size:17px;margin:14px 0 6px;cursor:pointer}
       .guide-group-title{margin:18px 0 10px;font-size:19px}
       .guide-extra[hidden]{display:none!important}
