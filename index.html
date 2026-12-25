@@ -379,7 +379,7 @@
       html[data-theme="dark"] .verdict.fail { background: #3d1714; }
       .verdict small { display: block; font-size: 14.5px; font-weight: 600; margin-top: 4px; }
 
-      footer.note { margin-top: 26px; color: var(--muted); font-size: 13.5px; text-align: center; }
+      footer.note { margin-top: 26px; background: #063F3A; color: #D1FAE5; font-size: 13.5px; text-align: center; padding: 20px 16px; border-radius: 16px; line-height: 1.9; } footer.note a { color: #D1FAE5; text-decoration: none; font-weight: 600; }
       .hidden { display: none !important; }
       [hidden] { display: none !important; }
       /* Redesign v25: hero-first, attractive first impression */
@@ -504,7 +504,7 @@
       .topbar-brand{font-size:20px;font-weight:900;color:#064e3b;white-space:nowrap}
       .topbar-brand .dotin{color:#0d9488}
       .topbar #guideTopBtn{box-sizing:border-box;width:auto;min-height:38px;border:0;border-radius:999px;background:#facc15;color:#422006;font-weight:900;font-size:13px;padding:9px 15px;margin:0;cursor:pointer;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.18)}
-      .hero-demo .demo-single{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:7px 14px;font-size:12px;font-weight:900;background:linear-gradient(135deg,#fef9c3,#fde68a);color:#92400e;box-shadow:0 4px 14px rgba(0,0,0,.14);white-space:nowrap;max-width:calc(100% - 16px);box-sizing:border-box}
+      .trust-inline{margin:0 auto 2px;color:#d7f3ee;font-size:12.5px;font-weight:600;text-align:center}.hero-demo .demo-single{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:7px 14px;font-size:12px;font-weight:900;background:rgba(209,250,229,.25);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(8px);color:#ecfdf5;box-shadow:0 4px 14px rgba(0,0,0,.14);white-space:nowrap;max-width:calc(100% - 16px);box-sizing:border-box}
       .cats{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;padding-bottom:2px}
       .cats::-webkit-scrollbar{display:none}
       .cat{flex:none;white-space:nowrap}
@@ -543,16 +543,11 @@
         <div class="eyebrow-row"><span class="eyebrow">★ India's Form Toolkit</span></div>
         <h1>Formwala<span class="dotin">.in</span></h1>
         <p class="tagline">Pick your exam, drop your photo — exact size, exact KB, ready to upload. No rejection for wrong size.</p>
-        <ul class="trust">
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 100% Free</li>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> No sign-up</li>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> No watermark</li>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Files never leave your phone</li>
-        </ul>
         <a class="hero-cta" href="#photo" id="heroCta">Resize Photo Now →</a>
         <div class="hero-demo" aria-label="Example: a 1.8 MB photo resized to 17 KB">
           <span class="demo-single">1.8 MB → 17 KB ✓ Exact KB</span>
         </div>
+        <p class="trust-inline">✓ 100% Free • ✓ No sign-up • ✓ Stays on phone</p>
       </header>
 
       <div class="tool-search-wrap"><div class="tool-search">
@@ -768,7 +763,7 @@
         <div class="result" id="batchBox" style="display:block">
           <h3>Batch resize — many photos at once</h3>
           <p class="hint">Many photos, same preset, one download link each.</p>
-          <label class="btn primary" for="batchInput" style="display:block;width:100%;max-width:100%;box-sizing:border-box;margin-left:0;margin-right:0;text-align:center;cursor:pointer">Choose Photos</label><input type="file" id="batchInput" accept="image/*" multiple />
+          <label class="btn" for="batchInput" style="display:block;width:100%;max-width:100%;box-sizing:border-box;margin-left:0;margin-right:0;text-align:center;cursor:pointer;background:#ffffff;color:#065f46;border:2px solid #065f46;font-weight:800">Choose Photos</label><input type="file" id="batchInput" accept="image/*" multiple />
           <p class="status" id="batchStatus" role="status"></p>
           <ul class="file-list" id="batchList"></ul>
         </div>
