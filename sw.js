@@ -1,5 +1,5 @@
 /* Formwala.in Service Worker — offline support + app-like caching */
-var CACHE_NAME = "formwala-v40";
+var CACHE_NAME = "formwala-v41";
 var PRECACHE_URLS = [
   "/",
   "/index.html",
@@ -38,6 +38,11 @@ var PRECACHE_URLS = [
   "/split-pdf.html",
   "/rotate-pdf.html",
   "/pdf-to-jpg.html",
+  "/organize-pdf.html",
+  "/sign-pdf.html",
+  "/crop-pdf.html",
+  "/page-numbers.html",
+  "/self-attested.html",
   "/llms.txt",
 ];
 

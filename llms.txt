@@ -11,6 +11,11 @@
 - [Split PDF](https://formwala.in/split-pdf.html): Take out selected pages from a PDF.
 - [Rotate PDF](https://formwala.in/rotate-pdf.html): Turn sideways pages straight.
 - [PDF to JPG](https://formwala.in/pdf-to-jpg.html): Convert PDF pages to JPG images.
+- [Organize PDF](https://formwala.in/organize-pdf.html): Remove, extract and reorder PDF pages.
+- [Sign PDF](https://formwala.in/sign-pdf.html): Draw a signature and sign a PDF with name and date.
+- [Crop PDF](https://formwala.in/crop-pdf.html): Trim margins from every PDF page.
+- [Page Numbers](https://formwala.in/page-numbers.html): Add page numbers to a PDF.
+- [Self Attested Stamp](https://formwala.in/self-attested.html): Add a Self Attested stamp or watermark to document copies.
 - [Photo Resize 20 KB](https://formwala.in/photo-resize-20kb.html)
 - [Photo Resize 50 KB](https://formwala.in/photo-resize-50kb.html)
 - [Signature Resize 20 KB](https://formwala.in/signature-resize-20kb.html)

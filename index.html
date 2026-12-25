@@ -423,6 +423,17 @@
       .how-step strong { display: block; font-size: 15px; }
       .how-step small { display: block; color: #bfe3d2; margin-top: 4px; }
       .panel { overflow: hidden; }
+      /* Panel cleanup: breathing room, uniform preset buttons, complete boxes */
+      .panel { padding: 24px 18px 26px; }
+      @media (min-width: 640px) { .panel { padding: 30px 28px 32px; } }
+      .panel .sub { margin-bottom: 22px; line-height: 1.55; }
+      .panel .field-label { margin: 26px 0 10px; }
+      .panel .chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
+      .panel .chip { width: 100%; min-height: 48px; padding: 10px 12px; text-align: center; border-radius: 14px; line-height: 1.3; }
+      .panel .drop { box-sizing: border-box; max-width: 100%; padding: 30px 18px; border-radius: 16px; }
+      .panel .hint { line-height: 1.55; margin-top: 10px; }
+      .panel .preset-extra { margin-top: 14px; padding: 16px; border-radius: 14px; line-height: 1.55; }
+      .panel .result { margin-top: 22px; }
       .panel input, .panel select { max-width: 100%; }
       /* Header v29: glassmorphism */
       header.top { text-align: center; background: radial-gradient(300px 180px at 12% 20%, rgba(45,212,191,.75), transparent 65%), radial-gradient(280px 170px at 88% 15%, rgba(56,189,248,.65), transparent 65%), radial-gradient(240px 150px at 70% 95%, rgba(163,230,53,.35), transparent 65%), linear-gradient(135deg,#03272b,#065f5b 60%,#0b3b6e); }
@@ -558,6 +569,31 @@
         <button class="tab" role="tab" id="tab-passportsheet" aria-selected="false" aria-controls="panel-passportsheet" data-tab="passportsheet" data-cat="photo" data-search="passport photo print sheet 4x6">
           <span class="ico ico-blue"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="8" rx="1"/><rect x="14" y="3" width="7" height="8" rx="1"/><rect x="3" y="13" width="7" height="8" rx="1"/><rect x="14" y="13" width="7" height="8" rx="1"/></svg></span>
           <span><span class="tname">Passport Sheet</span><small>6 photos on one 4×6 print</small></span>
+          <span class="chev" aria-hidden="true">›</span>
+        </button>
+        <button class="tab" role="tab" id="tab-organize" aria-selected="false" aria-controls="panel-organize" data-tab="organize" data-cat="pdf" data-search="organize remove extract delete pages order rearrange pdf pages hatao">
+          <span class="ico ico-teal"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2-2 2 2"/><path d="m15 13-2 2-2-2"/></svg></span>
+          <span><span class="tname">Organize PDF</span><small>Remove, extract &amp; reorder pages</small></span>
+          <span class="chev" aria-hidden="true">›</span>
+        </button>
+        <button class="tab" role="tab" id="tab-signpdf" aria-selected="false" aria-controls="panel-signpdf" data-tab="signpdf" data-cat="pdf signature" data-search="sign signature pdf dastakhat name date sign karo">
+          <span class="ico ico-blue"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c3-6 5-9 6-9 1.5 0 1 5 2 5s2-4 3.5-4S17 14 21 14"/><path d="M3 21h18"/></svg></span>
+          <span><span class="tname">Sign PDF</span><small>Draw your signature on a PDF</small></span>
+          <span class="chev" aria-hidden="true">›</span>
+        </button>
+        <button class="tab" role="tab" id="tab-croppdf" aria-selected="false" aria-controls="panel-croppdf" data-tab="croppdf" data-cat="pdf" data-search="crop pdf margins trim kaato border hatayo">
+          <span class="ico ico-pink"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg></span>
+          <span><span class="tname">Crop PDF</span><small>Trim the margins of every page</small></span>
+          <span class="chev" aria-hidden="true">›</span>
+        </button>
+        <button class="tab" role="tab" id="tab-pagenum" aria-selected="false" aria-controls="panel-pagenum" data-tab="pagenum" data-cat="pdf" data-search="page numbers numbering pdf page number lagao">
+          <span class="ico ico-amber"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M10 18h4"/><path d="M12 14v4"/></svg></span>
+          <span><span class="tname">Page Numbers</span><small>Add numbers to every page</small></span>
+          <span class="chev" aria-hidden="true">›</span>
+        </button>
+        <button class="tab" role="tab" id="tab-attest" aria-selected="false" aria-controls="panel-attest" data-tab="attest" data-cat="pdf signature" data-search="self attested watermark stamp attestation document">
+          <span class="ico ico-purple"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3"/><path d="M8 21h8"/><path d="M6 21v-2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/><path d="M9 6h6l1 5a4 4 0 0 1-8 0z"/></svg></span>
+          <span><span class="tname">Self Attested</span><small>Stamp “Self Attested” on pages</small></span>
           <span class="chev" aria-hidden="true">›</span>
         </button>
       </nav>
@@ -1382,6 +1418,241 @@
         </div>
       </section>
 
+
+      <!-- ============ PANEL: ORGANIZE PDF ============ -->
+      <section class="panel hidden" id="panel-organize" role="tabpanel" aria-labelledby="tab-organize">
+        <h2>Organize PDF</h2>
+        <p class="sub">Remove pages, extract pages, or change the page order — then download one clean PDF.</p>
+        <div class="drop" id="orgDrop" role="button" tabindex="0">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+          <span class="big">Tap to choose a PDF</span>
+          <span class="small" id="orgMeta">PDF files only</span>
+          <input type="file" id="orgInput" accept="application/pdf,.pdf" />
+        </div>
+        <p class="status" id="orgStatus" role="status"></p>
+        <div class="result show" id="orgInfo" style="display:none">
+          <div class="size-compare">
+            <div class="size-card"><div class="k">File</div><div class="v" id="orgFileName" style="font-size:15px">—</div></div>
+            <div class="size-card after"><div class="k">Pages</div><div class="v" id="orgPageCount">—</div></div>
+          </div>
+        </div>
+
+        <span class="field-label">Pages — move up/down, or remove</span>
+        <ul class="file-list show" id="orgList"></ul>
+        <p class="hint">Removed pages are left out of the new PDF. Use the arrows to change the order.</p>
+        <span class="field-label">Or extract only these pages</span>
+        <input type="text" id="orgExtract" placeholder="e.g. 1-3, 5" autocomplete="off" />
+        <p class="hint">If you type pages here, only those pages are kept, in that order.</p>
+
+        <button class="btn primary" id="orgGo" disabled>Make Organized PDF</button>
+        <p class="status" id="orgGoStatus" role="status"></p>
+        <div class="result" id="orgResult">
+          <h3>Your PDF is ready</h3>
+          <div class="size-compare">
+            <div class="size-card"><div class="k">Pages</div><div class="v" id="orgOutPages">—</div></div>
+            <div class="size-card after"><div class="k">Size</div><div class="v" id="orgOutSize">—</div></div>
+          </div>
+          <span class="field-label">File name</span>
+          <input type="text" id="orgDocName" value="document" autocomplete="off" />
+          <div class="actions" style="margin-top:14px">
+            <button class="btn ghost" id="orgDownload">Download</button>
+            <button class="btn share" id="orgShare">Share — WhatsApp / Email</button>
+          </div>
+          <p class="status" id="orgShareStatus" role="status"></p>
+        </div>
+      </section>
+
+      <!-- ============ PANEL: SIGN PDF ============ -->
+      <section class="panel hidden" id="panel-signpdf" role="tabpanel" aria-labelledby="tab-signpdf">
+        <h2>Sign PDF</h2>
+        <p class="sub">Draw your signature with your finger or mouse and put it on the PDF, with your name and date.</p>
+        <div class="drop" id="signDrop" role="button" tabindex="0">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+          <span class="big">Tap to choose a PDF</span>
+          <span class="small" id="signMeta">PDF files only</span>
+          <input type="file" id="signInput" accept="application/pdf,.pdf" />
+        </div>
+        <p class="status" id="signStatus" role="status"></p>
+        <div class="result show" id="signInfo" style="display:none">
+          <div class="size-compare">
+            <div class="size-card"><div class="k">File</div><div class="v" id="signFileName" style="font-size:15px">—</div></div>
+            <div class="size-card after"><div class="k">Pages</div><div class="v" id="signPageCount">—</div></div>
+          </div>
+        </div>
+        <span class="field-label">Put signature on</span>
+        <div class="chips" role="group" aria-label="Put signature on"><button class="chip" data-sign-page="last" aria-pressed="true">Last page</button><button class="chip" data-sign-page="first" aria-pressed="false">First page</button><button class="chip" data-sign-page="all" aria-pressed="false">Every page</button></div>
+        <span class="field-label">Position</span>
+        <div class="chips" role="group" aria-label="Position"><button class="chip" data-sign-pos="br" aria-pressed="true">Bottom right</button><button class="chip" data-sign-pos="bl" aria-pressed="false">Bottom left</button><button class="chip" data-sign-pos="bc" aria-pressed="false">Bottom centre</button></div>
+
+        <span class="field-label">Draw your signature</span>
+        <canvas id="signCanvas" width="640" height="220" style="width:100%;height:150px;border:1.5px dashed var(--line);border-radius:14px;background:#fff;touch-action:none;display:block"></canvas>
+        <div class="actions" style="margin-top:10px"><button class="btn ghost" id="signClear" type="button">Clear signature</button></div>
+        <div class="row" style="margin-top:6px">
+          <div class="grow"><span class="field-label">Name (optional)</span><input type="text" id="signName" placeholder="Your full name" autocomplete="name" /></div>
+          <div class="grow"><span class="field-label">Date (optional)</span><input type="date" id="signDate" /></div>
+        </div>
+        <span class="field-label">Signature size</span>
+        <input type="range" id="signSize" min="80" max="260" value="150" style="width:100%" />
+        <p class="hint">Your signature is drawn on the PDF inside your browser. Nothing is uploaded.</p>
+
+        <button class="btn primary" id="signGo" disabled>Sign PDF</button>
+        <p class="status" id="signGoStatus" role="status"></p>
+        <div class="result" id="signResult">
+          <h3>Your PDF is ready</h3>
+          <div class="size-compare">
+            <div class="size-card"><div class="k">Pages</div><div class="v" id="signOutPages">—</div></div>
+            <div class="size-card after"><div class="k">Size</div><div class="v" id="signOutSize">—</div></div>
+          </div>
+          <span class="field-label">File name</span>
+          <input type="text" id="signDocName" value="document" autocomplete="off" />
+          <div class="actions" style="margin-top:14px">
+            <button class="btn ghost" id="signDownload">Download</button>
+            <button class="btn share" id="signShare">Share — WhatsApp / Email</button>
+          </div>
+          <p class="status" id="signShareStatus" role="status"></p>
+        </div>
+      </section>
+
+      <!-- ============ PANEL: CROP PDF ============ -->
+      <section class="panel hidden" id="panel-croppdf" role="tabpanel" aria-labelledby="tab-croppdf">
+        <h2>Crop PDF</h2>
+        <p class="sub">Trim extra white margins from every page of a PDF.</p>
+        <div class="drop" id="cpDrop" role="button" tabindex="0">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+          <span class="big">Tap to choose a PDF</span>
+          <span class="small" id="cpMeta">PDF files only</span>
+          <input type="file" id="cpInput" accept="application/pdf,.pdf" />
+        </div>
+        <p class="status" id="cpStatus" role="status"></p>
+        <div class="result show" id="cpInfo" style="display:none">
+          <div class="size-compare">
+            <div class="size-card"><div class="k">File</div><div class="v" id="cpFileName" style="font-size:15px">—</div></div>
+            <div class="size-card after"><div class="k">Pages</div><div class="v" id="cpPageCount">—</div></div>
+          </div>
+        </div>
+
+        <p class="hint" style="margin-top:14px">Cut a percentage from each side of every page. 0 means no cut on that side.</p>
+        <div class="row">
+          <div class="grow"><span class="field-label">Top %</span><input type="number" id="cpTop" min="0" max="45" value="0" inputmode="numeric" /></div>
+          <div class="grow"><span class="field-label">Bottom %</span><input type="number" id="cpBottom" min="0" max="45" value="0" inputmode="numeric" /></div>
+          <div class="grow"><span class="field-label">Left %</span><input type="number" id="cpLeft" min="0" max="45" value="0" inputmode="numeric" /></div>
+          <div class="grow"><span class="field-label">Right %</span><input type="number" id="cpRight" min="0" max="45" value="0" inputmode="numeric" /></div>
+        </div>
+        <span class="field-label">Quick trim</span>
+        <div class="chips" role="group" aria-label="Quick trim"><button class="chip" data-cp-preset="0" aria-pressed="true">None</button><button class="chip" data-cp-preset="5" aria-pressed="false">5% all sides</button><button class="chip" data-cp-preset="10" aria-pressed="false">10% all sides</button><button class="chip" data-cp-preset="15" aria-pressed="false">15% all sides</button></div>
+
+        <button class="btn primary" id="cpGo" disabled>Crop PDF</button>
+        <p class="status" id="cpGoStatus" role="status"></p>
+        <div class="result" id="cpResult">
+          <h3>Your PDF is ready</h3>
+          <div class="size-compare">
+            <div class="size-card"><div class="k">Pages</div><div class="v" id="cpOutPages">—</div></div>
+            <div class="size-card after"><div class="k">Size</div><div class="v" id="cpOutSize">—</div></div>
+          </div>
+          <span class="field-label">File name</span>
+          <input type="text" id="cpDocName" value="document" autocomplete="off" />
+          <div class="actions" style="margin-top:14px">
+            <button class="btn ghost" id="cpDownload">Download</button>
+            <button class="btn share" id="cpShare">Share — WhatsApp / Email</button>
+          </div>
+          <p class="status" id="cpShareStatus" role="status"></p>
+        </div>
+      </section>
+
+      <!-- ============ PANEL: PAGE NUMBERS ============ -->
+      <section class="panel hidden" id="panel-pagenum" role="tabpanel" aria-labelledby="tab-pagenum">
+        <h2>Page Numbers</h2>
+        <p class="sub">Add page numbers to a PDF — bottom centre, corner, or top, in the style you like.</p>
+        <div class="drop" id="pnDrop" role="button" tabindex="0">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+          <span class="big">Tap to choose a PDF</span>
+          <span class="small" id="pnMeta">PDF files only</span>
+          <input type="file" id="pnInput" accept="application/pdf,.pdf" />
+        </div>
+        <p class="status" id="pnStatus" role="status"></p>
+        <div class="result show" id="pnInfo" style="display:none">
+          <div class="size-compare">
+            <div class="size-card"><div class="k">File</div><div class="v" id="pnFileName" style="font-size:15px">—</div></div>
+            <div class="size-card after"><div class="k">Pages</div><div class="v" id="pnPageCount">—</div></div>
+          </div>
+        </div>
+        <span class="field-label">Position</span>
+        <div class="chips" role="group" aria-label="Position"><button class="chip" data-pn-pos="bc" aria-pressed="true">Bottom centre</button><button class="chip" data-pn-pos="br" aria-pressed="false">Bottom right</button><button class="chip" data-pn-pos="bl" aria-pressed="false">Bottom left</button><button class="chip" data-pn-pos="tc" aria-pressed="false">Top centre</button></div>
+        <span class="field-label">Style</span>
+        <div class="chips" role="group" aria-label="Style"><button class="chip" data-pn-style="plain" aria-pressed="true">1, 2, 3</button><button class="chip" data-pn-style="page" aria-pressed="false">Page 1</button><button class="chip" data-pn-style="of" aria-pressed="false">1 of 10</button></div>
+
+        <div class="row">
+          <div class="grow"><span class="field-label">Start from</span><input type="number" id="pnStart" min="0" max="9999" value="1" inputmode="numeric" /></div>
+          <div class="grow"><span class="field-label">Text size</span><input type="number" id="pnSize" min="8" max="28" value="12" inputmode="numeric" /></div>
+        </div>
+        <label class="hint" style="display:flex;gap:8px;align-items:center;margin-top:14px"><input type="checkbox" id="pnSkipFirst" /> Skip the first page (cover page)</label>
+
+        <button class="btn primary" id="pnGo" disabled>Add Page Numbers</button>
+        <p class="status" id="pnGoStatus" role="status"></p>
+        <div class="result" id="pnResult">
+          <h3>Your PDF is ready</h3>
+          <div class="size-compare">
+            <div class="size-card"><div class="k">Pages</div><div class="v" id="pnOutPages">—</div></div>
+            <div class="size-card after"><div class="k">Size</div><div class="v" id="pnOutSize">—</div></div>
+          </div>
+          <span class="field-label">File name</span>
+          <input type="text" id="pnDocName" value="document" autocomplete="off" />
+          <div class="actions" style="margin-top:14px">
+            <button class="btn ghost" id="pnDownload">Download</button>
+            <button class="btn share" id="pnShare">Share — WhatsApp / Email</button>
+          </div>
+          <p class="status" id="pnShareStatus" role="status"></p>
+        </div>
+      </section>
+
+      <!-- ============ PANEL: SELF ATTESTED STAMP ============ -->
+      <section class="panel hidden" id="panel-attest" role="tabpanel" aria-labelledby="tab-attest">
+        <h2>Self Attested Stamp</h2>
+        <p class="sub">Add a “Self Attested” stamp or watermark to your document copies.</p>
+        <div class="drop" id="atDrop" role="button" tabindex="0">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+          <span class="big">Tap to choose a PDF</span>
+          <span class="small" id="atMeta">PDF files only</span>
+          <input type="file" id="atInput" accept="application/pdf,.pdf" />
+        </div>
+        <p class="status" id="atStatus" role="status"></p>
+        <div class="result show" id="atInfo" style="display:none">
+          <div class="size-compare">
+            <div class="size-card"><div class="k">File</div><div class="v" id="atFileName" style="font-size:15px">—</div></div>
+            <div class="size-card after"><div class="k">Pages</div><div class="v" id="atPageCount">—</div></div>
+          </div>
+        </div>
+        <span class="field-label">Style</span>
+        <div class="chips" role="group" aria-label="Style"><button class="chip" data-at-style="stamp" aria-pressed="true">Stamp at bottom</button><button class="chip" data-at-style="diagonal" aria-pressed="false">Diagonal watermark</button></div>
+        <span class="field-label">Put on</span>
+        <div class="chips" role="group" aria-label="Put on"><button class="chip" data-at-page="all" aria-pressed="true">Every page</button><button class="chip" data-at-page="first" aria-pressed="false">First page</button><button class="chip" data-at-page="last" aria-pressed="false">Last page</button></div>
+
+        <span class="field-label">Stamp text</span>
+        <input type="text" id="atText" value="Self Attested" autocomplete="off" />
+        <div class="row">
+          <div class="grow"><span class="field-label">Name (optional)</span><input type="text" id="atName" placeholder="Your full name" autocomplete="name" /></div>
+          <div class="grow"><span class="field-label">Date (optional)</span><input type="date" id="atDate" /></div>
+        </div>
+        <p class="hint">Many government forms ask for self-attested copies. This adds the stamp to your PDF.</p>
+
+        <button class="btn primary" id="atGo" disabled>Add Stamp</button>
+        <p class="status" id="atGoStatus" role="status"></p>
+        <div class="result" id="atResult">
+          <h3>Your PDF is ready</h3>
+          <div class="size-compare">
+            <div class="size-card"><div class="k">Pages</div><div class="v" id="atOutPages">—</div></div>
+            <div class="size-card after"><div class="k">Size</div><div class="v" id="atOutSize">—</div></div>
+          </div>
+          <span class="field-label">File name</span>
+          <input type="text" id="atDocName" value="document" autocomplete="off" />
+          <div class="actions" style="margin-top:14px">
+            <button class="btn ghost" id="atDownload">Download</button>
+            <button class="btn share" id="atShare">Share — WhatsApp / Email</button>
+          </div>
+          <p class="status" id="atShareStatus" role="status"></p>
+        </div>
+      </section>
+
       <section class="how" aria-label="How it works">
         <h2>How it works</h2>
         <p class="gsub">Three simple steps. No account needed.</p>
@@ -1591,7 +1862,7 @@
       var cropReturnTo = null;
       /* Friendly URL hash for each tool, so tools can be bookmarked/shared
          (e.g. formwala.in/#merge-pdf) and the back button works. */
-      var TOOL_HASH = { photo: "photo", topdf: "photo-to-pdf", compress: "compress-pdf", merge: "merge-pdf", crop: "crop", protect: "pdf-password", datestamp: "date-on-photo", checker: "photo-checker", scan: "scan", pdf2jpg: "pdf-to-jpg", compressimg: "compress-image", convertimg: "convert", rotate: "rotate", idmerge: "id-merge", pdfsplit: "split-pdf", passportsheet: "passport-sheet" };
+      var TOOL_HASH = { photo: "photo", topdf: "photo-to-pdf", compress: "compress-pdf", merge: "merge-pdf", crop: "crop", protect: "pdf-password", datestamp: "date-on-photo", checker: "photo-checker", scan: "scan", pdf2jpg: "pdf-to-jpg", compressimg: "compress-image", convertimg: "convert", rotate: "rotate", idmerge: "id-merge", pdfsplit: "split-pdf", passportsheet: "passport-sheet", organize: "organize-pdf", signpdf: "sign-pdf", croppdf: "crop-pdf", pagenum: "page-numbers", attest: "self-attested" };
       var HASH_TOOL = {};
       Object.keys(TOOL_HASH).forEach(function (k) { HASH_TOOL[TOOL_HASH[k]] = k; HASH_TOOL[k] = k; });
       function hashParts() {
@@ -1611,7 +1882,7 @@
         if (name === "crop" && !cropReturnTo && typeof resetCropTool === "function") resetCropTool();
         tabs.forEach(function (t) { t.setAttribute("aria-selected", t.dataset.tab === name ? "true" : "false"); });
         if (name !== "scan") stopScanCamera();
-        ["photo", "topdf", "compress", "merge", "crop", "protect", "datestamp", "checker", "scan", "pdf2jpg", "compressimg", "convertimg", "rotate", "idmerge", "pdfsplit", "passportsheet"].forEach(function (n) {
+        ["photo", "topdf", "compress", "merge", "crop", "protect", "datestamp", "checker", "scan", "pdf2jpg", "compressimg", "convertimg", "rotate", "idmerge", "pdfsplit", "passportsheet", "organize", "signpdf", "croppdf", "pagenum", "attest"].forEach(function (n) {
           $("panel-" + n).classList.toggle("hidden", n !== name);
         });
         if (push !== false && window.history && history.pushState) {
@@ -3838,6 +4109,283 @@
         }).catch(function () {
           setStatus($("splitZipStatus"), "Could not make the ZIP. Download files one by one instead.", true);
         }).finally(function () { btn.disabled = false; });
+      });
+
+
+      /* ================================================================
+         BATCH 1 TOOLS — Organize / Sign / Crop PDF / Page Numbers /
+         Self Attested. Sab browser ke andar, file phone se bahar nahi.
+      ================================================================ */
+      function b1Chips(attr, cb) {
+        var cur = null;
+        document.querySelectorAll("[data-" + attr + "]").forEach(function (chip) {
+          if (chip.getAttribute("aria-pressed") === "true") cur = chip.dataset[attr.replace(/-([a-z])/g, function (m, c) { return c.toUpperCase(); })];
+          chip.addEventListener("click", function () {
+            document.querySelectorAll("[data-" + attr + "]").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+            chip.setAttribute("aria-pressed", "true");
+            cur = chip.dataset[attr.replace(/-([a-z])/g, function (m, c) { return c.toUpperCase(); })];
+            if (cb) cb(cur);
+          });
+        });
+        return function () { return cur; };
+      }
+      function b1Setup(p, suffix, onLoad) {
+        var st = { file: null, bytes: null, pages: 0, blob: null };
+        wireDrop($(p + "Drop"), $(p + "Input"));
+        $(p + "Input").addEventListener("change", function () {
+          var f = this.files && this.files[0];
+          if (!f) return;
+          if (!isPdfFile(f)) { setStatus($(p + "Status"), "Choose a PDF file only — this is not a PDF.", true); this.value = ""; return; }
+          if (!window.PDFLib) { setStatus($(p + "Status"), "PDF library is still loading. Try again in a moment.", true); return; }
+          st.file = f; st.blob = null;
+          $(p + "Result").classList.remove("show");
+          $(p + "Meta").textContent = f.name + " · " + fmtBytes(f.size);
+          setStatus($(p + "Status"), "Reading PDF…");
+          (async function () {
+            try {
+              var buf = await f.arrayBuffer();
+              st.bytes = new Uint8Array(buf);
+              var doc = await PDFLib.PDFDocument.load(st.bytes);
+              st.pages = doc.getPageCount();
+              $(p + "FileName").textContent = f.name;
+              $(p + "PageCount").textContent = st.pages + (st.pages === 1 ? " page" : " pages");
+              $(p + "Info").style.display = "";
+              $(p + "DocName").value = (f.name || "document").replace(/\.[^.]+$/, "") + suffix;
+              $(p + "Go").disabled = false;
+              setStatus($(p + "Status"), "");
+              if (onLoad) onLoad(st);
+            } catch (e) {
+              st.bytes = null; st.pages = 0;
+              $(p + "Info").style.display = "none";
+              $(p + "Go").disabled = true;
+              setStatus($(p + "Status"), "Could not open this PDF. It may be password-protected or damaged.", true);
+            }
+          })();
+        });
+        $(p + "Download").addEventListener("click", function () {
+          if (st.blob) downloadBlob(st.blob, ($(p + "DocName").value.trim() || "document") + ".pdf");
+        });
+        $(p + "Share").addEventListener("click", function () {
+          if (st.blob) shareBlob(st.blob, ($(p + "DocName").value.trim() || "document") + ".pdf", $(p + "ShareStatus"));
+        });
+        return st;
+      }
+      function b1Run(p, st, busyText, work) {
+        if (!st.bytes) return;
+        if (!window.PDFLib) { setStatus($(p + "GoStatus"), "PDF library is still loading. Check your connection and try again.", true); return; }
+        var btn = $(p + "Go"); btn.disabled = true;
+        setStatus($(p + "GoStatus"), busyText);
+        (async function () {
+          try {
+            var out = await work();
+            if (!out) return;
+            st.blob = new Blob([out.bytes], { type: "application/pdf" });
+            $(p + "OutPages").textContent = out.pages + (out.pages === 1 ? " page" : " pages");
+            $(p + "OutSize").textContent = fmtBytes(st.blob.size);
+            $(p + "Result").classList.add("show");
+            setStatus($(p + "GoStatus"), "");
+            $(p + "Result").scrollIntoView({ behavior: "smooth", block: "nearest" });
+          } catch (e) {
+            setStatus($(p + "GoStatus"), "Could not finish. This PDF may be password-protected or damaged.", true);
+          } finally { btn.disabled = false; }
+        })();
+      }
+      function b1TargetPages(mode, total) {
+        if (mode === "first") return [0];
+        if (mode === "last") return [total - 1];
+        var a = []; for (var i = 0; i < total; i++) a.push(i); return a;
+      }
+      function b1DateText(id) {
+        var v = $(id).value; if (!v) return "";
+        var p = v.split("-"); if (p.length !== 3) return v;
+        return p[2] + "/" + p[1] + "/" + p[0];
+      }
+
+      /* ---- 17) ORGANIZE PDF ---- */
+      var orgOrder = [], orgRemoved = {};
+      var orgSt = b1Setup("org", "-organized", function (st) {
+        orgOrder = []; orgRemoved = {};
+        for (var i = 0; i < st.pages; i++) orgOrder.push(i);
+        renderOrgList();
+      });
+      function renderOrgList() {
+        var list = $("orgList"); list.innerHTML = "";
+        orgOrder.forEach(function (pg, idx) {
+          var li = document.createElement("li");
+          var ico = document.createElement("span"); ico.className = "pdf-ico"; ico.textContent = "PDF";
+          var name = document.createElement("span"); name.className = "fname";
+          name.textContent = "Page " + (pg + 1) + (orgRemoved[pg] ? " — removed" : "");
+          if (orgRemoved[pg]) name.style.textDecoration = "line-through";
+          li.appendChild(ico); li.appendChild(name);
+          [["↑", -1], ["↓", 1]].forEach(function (mv) {
+            var b = document.createElement("button"); b.className = "cropbtn"; b.textContent = mv[0];
+            b.setAttribute("aria-label", "Move page " + (pg + 1) + (mv[1] < 0 ? " up" : " down"));
+            b.addEventListener("click", function () {
+              var j = idx + mv[1]; if (j < 0 || j >= orgOrder.length) return;
+              var t = orgOrder[idx]; orgOrder[idx] = orgOrder[j]; orgOrder[j] = t;
+              renderOrgList();
+            });
+            li.appendChild(b);
+          });
+          var rm = document.createElement("button"); rm.className = "cropbtn";
+          rm.textContent = orgRemoved[pg] ? "Undo" : "Remove";
+          rm.addEventListener("click", function () { orgRemoved[pg] = !orgRemoved[pg]; renderOrgList(); });
+          li.appendChild(rm);
+          list.appendChild(li);
+        });
+      }
+      $("orgGo").addEventListener("click", function () {
+        b1Run("org", orgSt, "Making your PDF…", async function () {
+          var extractText = $("orgExtract").value.trim();
+          var keep;
+          if (extractText) {
+            keep = parsePageRange(extractText, orgSt.pages);
+            if (!keep.length) { setStatus($("orgGoStatus"), "Type valid pages to extract — for example 1-3, 5.", true); return null; }
+          } else {
+            keep = orgOrder.filter(function (pg) { return !orgRemoved[pg]; });
+            if (!keep.length) { setStatus($("orgGoStatus"), "All pages are removed. Undo at least one page.", true); return null; }
+          }
+          var src = await PDFLib.PDFDocument.load(orgSt.bytes);
+          var out = await PDFLib.PDFDocument.create();
+          var copied = await out.copyPages(src, keep);
+          copied.forEach(function (pg) { out.addPage(pg); });
+          return { bytes: await out.save(), pages: keep.length };
+        });
+      });
+
+      /* ---- 18) SIGN PDF ---- */
+      var signPageMode = b1Chips("sign-page");
+      var signPos = b1Chips("sign-pos");
+      var signSt = b1Setup("sign", "-signed");
+      var signDrawn = false;
+      (function () {
+        var cv = $("signCanvas"), ctx = cv.getContext("2d"), drawing = false, last = null;
+        ctx.lineWidth = 3.2; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#123a8f";
+        function pos(e) {
+          var r = cv.getBoundingClientRect();
+          return { x: (e.clientX - r.left) * cv.width / r.width, y: (e.clientY - r.top) * cv.height / r.height };
+        }
+        cv.addEventListener("pointerdown", function (e) { drawing = true; last = pos(e); cv.setPointerCapture(e.pointerId); e.preventDefault(); });
+        cv.addEventListener("pointermove", function (e) {
+          if (!drawing) return;
+          var p = pos(e);
+          ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+          last = p; signDrawn = true; e.preventDefault();
+        });
+        ["pointerup", "pointercancel"].forEach(function (ev) { cv.addEventListener(ev, function () { drawing = false; }); });
+        $("signClear").addEventListener("click", function () { ctx.clearRect(0, 0, cv.width, cv.height); signDrawn = false; });
+      })();
+      $("signGo").addEventListener("click", function () {
+        var name = $("signName").value.trim(), date = b1DateText("signDate");
+        if (!signDrawn && !name) { setStatus($("signGoStatus"), "Draw your signature above, or type your name.", true); return; }
+        b1Run("sign", signSt, "Signing…", async function () {
+          var doc = await PDFLib.PDFDocument.load(signSt.bytes);
+          var font = await doc.embedFont(PDFLib.StandardFonts.Helvetica);
+          var img = null;
+          if (signDrawn) {
+            var dataUrl = $("signCanvas").toDataURL("image/png");
+            img = await doc.embedPng(dataUrl);
+          }
+          var sigW = parseInt($("signSize").value, 10) || 150;
+          var sigH = sigW * 220 / 640;
+          b1TargetPages(signPageMode(), doc.getPageCount()).forEach(function (i) {
+            var page = doc.getPage(i), size = page.getSize();
+            var x = signPos() === "bl" ? 36 : signPos() === "bc" ? (size.width - sigW) / 2 : size.width - sigW - 36;
+            var y = 64;
+            if (img) page.drawImage(img, { x: x, y: y, width: sigW, height: sigH });
+            var ty = y - 14;
+            if (name) { page.drawText(name, { x: x, y: ty, size: 11, font: font, color: PDFLib.rgb(0.1, 0.1, 0.1) }); ty -= 14; }
+            if (date) page.drawText("Date: " + date, { x: x, y: ty, size: 11, font: font, color: PDFLib.rgb(0.1, 0.1, 0.1) });
+          });
+          return { bytes: await doc.save(), pages: doc.getPageCount() };
+        });
+      });
+
+      /* ---- 19) CROP PDF ---- */
+      var cpSt = b1Setup("cp", "-cropped");
+      b1Chips("cp-preset", function (v) {
+        ["cpTop", "cpBottom", "cpLeft", "cpRight"].forEach(function (id) { $(id).value = v; });
+      });
+      $("cpGo").addEventListener("click", function () {
+        function pct(id) { var n = parseFloat($(id).value); return isNaN(n) ? 0 : Math.max(0, Math.min(45, n)) / 100; }
+        var t = pct("cpTop"), b = pct("cpBottom"), l = pct("cpLeft"), r = pct("cpRight");
+        if (!t && !b && !l && !r) { setStatus($("cpGoStatus"), "Set at least one side above 0% to crop.", true); return; }
+        b1Run("cp", cpSt, "Cropping…", async function () {
+          var doc = await PDFLib.PDFDocument.load(cpSt.bytes);
+          doc.getPages().forEach(function (page) {
+            var s = page.getSize();
+            var x = s.width * l, y = s.height * b;
+            var w = s.width * (1 - l - r), h = s.height * (1 - t - b);
+            page.setCropBox(x, y, w, h);
+            page.setMediaBox(x, y, w, h);
+          });
+          return { bytes: await doc.save(), pages: doc.getPageCount() };
+        });
+      });
+
+      /* ---- 20) PAGE NUMBERS ---- */
+      var pnPos = b1Chips("pn-pos");
+      var pnStyle = b1Chips("pn-style");
+      var pnSt = b1Setup("pn", "-numbered");
+      $("pnGo").addEventListener("click", function () {
+        b1Run("pn", pnSt, "Adding page numbers…", async function () {
+          var doc = await PDFLib.PDFDocument.load(pnSt.bytes);
+          var font = await doc.embedFont(PDFLib.StandardFonts.Helvetica);
+          var start = parseInt($("pnStart").value, 10); if (isNaN(start)) start = 1;
+          var fsize = Math.max(8, Math.min(28, parseInt($("pnSize").value, 10) || 12));
+          var skip = $("pnSkipFirst").checked;
+          var total = doc.getPageCount();
+          var shown = total - (skip ? 1 : 0);
+          doc.getPages().forEach(function (page, i) {
+            if (skip && i === 0) return;
+            var n = start + i - (skip ? 1 : 0);
+            var text = pnStyle() === "page" ? "Page " + n : pnStyle() === "of" ? n + " of " + (start + shown - 1) : String(n);
+            var s = page.getSize(), tw = font.widthOfTextAtSize(text, fsize);
+            var pos = pnPos();
+            var x = pos === "br" ? s.width - tw - 36 : pos === "bl" ? 36 : (s.width - tw) / 2;
+            var y = pos === "tc" ? s.height - 30 : 24;
+            page.drawText(text, { x: x, y: y, size: fsize, font: font, color: PDFLib.rgb(0.25, 0.25, 0.25) });
+          });
+          return { bytes: await doc.save(), pages: total };
+        });
+      });
+
+      /* ---- 21) SELF ATTESTED ---- */
+      var atStyle = b1Chips("at-style");
+      var atPageMode = b1Chips("at-page");
+      var atSt = b1Setup("at", "-attested");
+      $("atGo").addEventListener("click", function () {
+        var text = $("atText").value.trim() || "Self Attested";
+        var name = $("atName").value.trim(), date = b1DateText("atDate");
+        b1Run("at", atSt, "Adding stamp…", async function () {
+          var doc = await PDFLib.PDFDocument.load(atSt.bytes);
+          var font = await doc.embedFont(PDFLib.StandardFonts.HelveticaBold);
+          var plain = await doc.embedFont(PDFLib.StandardFonts.Helvetica);
+          var blue = PDFLib.rgb(0.05, 0.2, 0.65);
+          b1TargetPages(atPageMode(), doc.getPageCount()).forEach(function (i) {
+            var page = doc.getPage(i), s = page.getSize();
+            if (atStyle() === "diagonal") {
+              var fs = 44, tw = font.widthOfTextAtSize(text, fs);
+              page.drawText(text, {
+                x: (s.width - tw * 0.707) / 2, y: (s.height - tw * 0.707) / 2,
+                size: fs, font: font, color: blue, opacity: 0.16,
+                rotate: PDFLib.degrees(45)
+              });
+            } else {
+              var fs2 = 15, tw2 = font.widthOfTextAtSize(text, fs2);
+              var lines = [name, date ? "Date: " + date : ""].filter(Boolean);
+              var boxW = Math.max(tw2, 150) + 24, boxH = 34 + lines.length * 15;
+              var x = s.width - boxW - 30, y = 36;
+              page.drawRectangle({ x: x, y: y, width: boxW, height: boxH, borderColor: blue, borderWidth: 1.6, opacity: 0.9 });
+              page.drawText(text, { x: x + (boxW - tw2) / 2, y: y + boxH - 24, size: fs2, font: font, color: blue });
+              lines.forEach(function (ln, li) {
+                var lw = plain.widthOfTextAtSize(ln, 10.5);
+                page.drawText(ln, { x: x + (boxW - lw) / 2, y: y + boxH - 40 - li * 15, size: 10.5, font: plain, color: blue });
+              });
+            }
+          });
+          return { bytes: await doc.save(), pages: doc.getPageCount() };
+        });
       });
 
       /* ================================================================
