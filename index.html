@@ -476,8 +476,8 @@
       .result .actions .btn{flex:none}
       /* Hero CTA + before/after demo */
       html,body{overflow-x:hidden}header.top{box-sizing:border-box;max-width:100%}.hero-cta{display:block;box-sizing:border-box;width:calc(100% - 32px);max-width:min(420px,calc(100% - 32px));margin:16px auto 14px;padding:16px 20px;border-radius:999px;background:linear-gradient(135deg,#0a6b43,#0d9488);color:#fff;font-size:18px;font-weight:900;text-align:center;text-decoration:none;box-shadow:0 12px 26px rgba(11,122,75,.35)}
-      .hero-demo{display:flex;align-items:center;justify-content:center;gap:8px;margin:2px auto 14px;flex-wrap:wrap}
-      .hero-demo .demo-pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.14)}
+      .hero-demo{display:flex;align-items:center;justify-content:center;gap:6px;margin:2px auto 14px;flex-wrap:nowrap;max-width:100%;box-sizing:border-box}
+      .hero-demo .demo-pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.14);white-space:nowrap}
       .hero-demo .demo-before{background:linear-gradient(135deg,#fef9c3,#fde68a);color:#92400e}
       .hero-demo .demo-after{background:linear-gradient(135deg,#bbf7d0,#6ee7b7);color:#065f46}
       .hero-demo .demo-label{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
@@ -488,7 +488,10 @@
 
       /* Exam guide menu */
       #guideMenuBtn,#guideTopBtn{width:100%;min-height:52px;border-radius:14px;border:2px solid #0a6b43;background:#0a6b43;color:#fff;font-weight:900;font-size:17px;margin:6px 0 14px;cursor:pointer}
-      #guideTopBtn{box-sizing:border-box;width:calc(100% - 32px);max-width:min(420px,calc(100% - 32px));display:block;margin:0 auto 14px;background:#fff;color:#0a6b43}
+      .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;box-sizing:border-box;max-width:100%;background:linear-gradient(90deg,#064e3b,#0d9488);border-radius:16px;padding:10px 14px;margin-bottom:12px}
+      .topbar .brand{color:#fff;font-weight:900;font-size:18px;text-decoration:none;white-space:nowrap}
+      .topbar .brand .dotin{color:#5eead4}
+      #guideTopBtn{box-sizing:border-box;width:auto;min-height:40px;border:0;border-radius:999px;background:#facc15;color:#713f12;font-weight:900;font-size:14px;padding:8px 16px;margin:0;cursor:pointer;white-space:nowrap}
       #guideMoreBtn{width:100%;min-height:52px;border-radius:14px;border:2px solid #0a6b43;background:#fff;color:#0a6b43;font-weight:900;font-size:17px;margin:14px 0 6px;cursor:pointer}
       .guide-group-title{margin:18px 0 10px;font-size:19px}
       .guide-extra[hidden]{display:none!important}
@@ -497,6 +500,7 @@
 </head>
   <body>
     <div class="wrap">
+      <div class="topbar"><a class="brand" href="./">Formwala<span class="dotin">.in</span></a><button type="button" id="guideTopBtn" aria-expanded="false" aria-controls="guideMenu">☰ Exam Guides</button></div>
       <header class="top">
         <span class="eyebrow">★ India's Form Toolkit</span>
         <h1>Formwala<span class="dotin">.in</span></h1>
@@ -508,7 +512,6 @@
           <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Files never leave your phone</li>
         </ul>
         <a class="hero-cta" href="#photo" id="heroCta">Resize Photo Now →</a>
-        <button type="button" id="guideTopBtn" aria-expanded="false" aria-controls="guideMenu">☰ Exam Guides Menu</button>
         <div class="hero-demo" aria-label="Example: a 1.8 MB photo resized to 17 KB">
           <span class="demo-pill demo-before"><span class="demo-label">Before</span><span class="demo-size">1.8 MB</span></span>
           <span class="demo-arrow" aria-hidden="true">→</span>
