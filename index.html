@@ -469,7 +469,13 @@
       .preset-toggle{display:flex;gap:8px;margin:0 0 10px}
       .preset-toggle button{flex:1;min-height:48px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:800;font-size:16px;cursor:pointer}
       .preset-toggle button[aria-pressed="true"]{background:#0a6b43;color:#fff;border-color:#0a6b43}
-      #presetOther{width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);padding:10px;font-size:16px;margin-top:10px;background:#fff}
+      #presetOther{width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);padding:10px;font-size:16px;margin-top:10px;background:#fff;box-sizing:border-box}
+      .suggest-box{background:#fff;border:1.5px solid var(--line);border-radius:12px;margin-top:6px;overflow:hidden;box-shadow:0 10px 26px rgba(5,46,34,.12)}
+      .suggest-box[hidden]{display:none!important}
+      .suggest-item{display:block;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid #eef2f0;padding:12px 14px;font-size:15px;cursor:pointer;color:#0f172a}
+      .suggest-item:last-child{border-bottom:0}
+      .suggest-item small{display:block;color:var(--muted);font-size:12px}
+      .tool-search-wrap{position:relative}
       #viewAllTools{width:100%;min-height:52px;border-radius:14px;border:2px solid #0a6b43;background:#fff;color:#0a6b43;font-weight:900;font-size:17px;margin:6px 0 16px;cursor:pointer}
       .next-resize{width:100%;min-height:52px;margin:12px 0}
       a.tab{text-decoration:none;box-sizing:border-box}
@@ -515,10 +521,10 @@
         </div>
       </header>
 
-      <div class="tool-search">
+      <div class="tool-search-wrap"><div class="tool-search">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
         <input type="search" id="toolSearch" placeholder="Search tools & exam guides… e.g. SSC, police, merge" aria-label="Search tools" autocomplete="off" />
-      </div>
+      </div><div class="suggest-box" id="searchSuggest" hidden></div></div>
 
       <div class="cats" role="group" aria-label="Tool category">
         <button class="cat" type="button" data-cat="all" aria-pressed="true">All</button>
@@ -665,7 +671,7 @@
         <p class="sub">Pick a form, pick your photo — you get the exact size that form accepts.</p>
 
         <span class="field-label" style="margin-top:0">1. Which exam is this for?</span>
-        <div class="chips" id="presetChips" role="group" aria-label="Exam presets"></div><select id="presetOther" aria-label="Other exams"><option value="">Other exams…</option></select>
+        <div class="chips" id="presetChips" role="group" aria-label="Exam presets"></div><input type="search" id="presetOther" placeholder="Other exams… type to search, e.g. CUET, police" aria-label="Search other exams" autocomplete="off" /><div class="suggest-box" id="presetSuggest" hidden></div>
         <p class="hint" id="presetHint"></p>
         <div class="preset-extra" id="presetExtra" hidden></div>
 
@@ -2145,18 +2151,22 @@
           b.addEventListener("click",function(){selectPreset(p);});
           chipsBox.appendChild(b);
         });
-        var sel=$("presetOther"); sel.innerHTML='<option value="">Other exams…</option>';
-        PRESETS.forEach(function(p){
-          var o=document.createElement("option"); o.value=p.id; o.textContent=p.name;
-          if(currentPreset.id===p.id) o.selected=true;
-          sel.appendChild(o);
-        });
+        /* suggestions type/focus par */
       }
       function presetById(id){var f=null;PRESETS.forEach(function(x){if(x.id===id)f=x;});return f;}
-      $("presetOther").addEventListener("change",function(){
-        var id=this.value; if(!id)return;
-        PRESETS.forEach(function(p){if(p.id===id)selectPreset(p);});
-      });
+      function renderPresetSuggest(q){
+        var box=$("presetSuggest"); q=(q||"").trim().toLowerCase(); box.innerHTML="";
+        var list=PRESETS.filter(function(p){return !q||p.name.toLowerCase().indexOf(q)!==-1;});
+        list.forEach(function(p){
+          var b=document.createElement("button"); b.type="button"; b.className="suggest-item";
+          b.innerHTML=p.name+"<small>"+shortHint(p)+"</small>";
+          b.addEventListener("click",function(){$("presetOther").value=p.name;box.hidden=true;selectPreset(p);});
+          box.appendChild(b);
+        });
+        box.hidden=!list.length;
+      }
+      $("presetOther").addEventListener("input",function(){renderPresetSuggest(this.value);});
+      $("presetOther").addEventListener("focus",function(){renderPresetSuggest(this.value);});
       renderPresetUI();
       var IBPS_DECLARATION_TEXT = "\u201CI, ______ (Name of the candidate), hereby declare that all the information submitted by me in the application form is correct, true and valid. I will present the supporting documents as and when required.\u201D";
       function updatePresetExtra(p) {
@@ -5064,6 +5074,23 @@
         [guideMenuBtn,guideTopBtn].forEach(function(b){if(b)b.addEventListener("click",function(){setGuideOpen(!guideOpen);if(guides&&guides.scrollIntoView)guides.scrollIntoView({behavior:"smooth",block:"start"});});});
         if(search) search.addEventListener("input",function(){if(search.value.trim())setGuideOpen(true);});
         cats.forEach(function(btn){if(btn.dataset.cat==="guide")btn.addEventListener("click",function(){setGuideOpen(true);});});
+        var suggest=document.getElementById("searchSuggest");
+        function renderSuggest(){
+          if(!suggest||!search)return;
+          var q=search.value.trim().toLowerCase(); suggest.innerHTML="";
+          if(!q){suggest.hidden=true;return;}
+          var items=[];
+          cards.forEach(function(c){var name=(c.querySelector(".tname")||c).textContent.trim();var text=(c.textContent+" "+(c.dataset.search||"")).toLowerCase();if(text.indexOf(q)!==-1)items.push({label:name,sub:"Tool",el:c});});
+          guideCards.forEach(function(g){var name=g.textContent.replace(/\s+/g," ").trim();if(name.toLowerCase().indexOf(q)!==-1)items.push({label:name,sub:"Exam guide",el:g,href:g.getAttribute("href")});});
+          items.slice(0,8).forEach(function(it){
+            var b=document.createElement("button");b.type="button";b.className="suggest-item";
+            b.innerHTML=it.label+"<small>"+it.sub+"</small>";
+            b.addEventListener("click",function(){suggest.hidden=true;if(it.href){location.href=it.href;}else{it.el.click();it.el.scrollIntoView({behavior:"smooth",block:"center"});}});
+            suggest.appendChild(b);
+          });
+          suggest.hidden=!items.length;
+        }
+        if(search){search.addEventListener("input",renderSuggest);search.addEventListener("focus",renderSuggest);}
         applyFilter();
       /* Batch resize: many photos, same preset, one download link each. */
       (function () {
