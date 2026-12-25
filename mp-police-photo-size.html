@@ -54,13 +54,13 @@ a{color:var(--accent)}footer.note{margin-top:26px;color:var(--muted);font-size:1
 <h2>The correct MP Police photo and signature rules</h2>
 <p>Madhya Pradesh Police Constable recruitment is run by the MP Employees Selection Board (MPESB) at <strong>esb.mp.gov.in</strong>. The rules below are from the <strong>MPESB Police Constable (GD) Recruitment Test 2026 Rule Book, dated 09.09.2026, sections 2.16 and 2.20(iv)</strong>. <strong>Always check the rule book for your own cycle before applying, because rules can change.</strong></p>
 <table><tr><th>Item</th><th>Rule</th><th>File size</th></tr><tr><td>Photo</td><td>Print the board's proforma sheet. Paste a colour photo — white background, both ears visible, not a Polaroid, not older than 3 months, with your name and the photo date printed on it. Keep 5 copies of the photo</td><td>No KB or pixel size in the rule book</td></tr><tr><td>Signature</td><td>Sign once on the same sheet — full signature, not initials, not in English capital letters</td><td>On the same sheet</td></tr><tr><td>Handwriting</td><td>Write the two lines asked for on the sheet in your own handwriting</td><td>On the same sheet</td></tr><tr><td>Upload</td><td>Scan the whole filled sheet and upload it as one JPG file</td><td>One JPG file</td></tr></table>
-<p><strong>Honest size note:</strong> the MPESB rule book checked for this page gives <strong>no KB limit and no pixel size</strong> for the scanned sheet. Some websites print photo/signature KB numbers for MP Police — those are not in this rule book. If your form's upload screen shows a size limit, follow the screen. The tool below simply makes a clean JPG of your scanned sheet at a moderate size (about 100 KB) as a convenience, so the file is clear but not heavy.</p>
+<p><strong>Honest size note:</strong> the MPESB rule book checked for this page gives <strong>no KB limit and no pixel size</strong> for the scanned sheet. Some websites print photo/signature KB numbers for MP Police — those are not in this rule book. If your form's upload screen shows a size limit, follow the screen. The tool below simply makes a clean JPG of your scanned sheet at a moderate size (about 100 KB, usually 80–120 KB) as a convenience, so the file is clear but not heavy.</p>
 </section>
 <section class="panel">
 <h2>Make your MP Police file on this page</h2>
 <ol><li>Print the proforma sheet from the MPESB form, paste your photo, sign, and write the two lines.</li><li>Scan or photograph the whole sheet straight, in good light, with all four edges visible.</li><li>Choose the sheet image below, tap Download, and upload the finished JPG into the MPESB form.</li></ol>
 <div class="tool-box">
-<div class="choice"><label><input type="radio" name="kind" value='{"w": 1240, "h": 1754, "min": 50, "max": 200, "name": "mp-police-sheet.jpg"}' checked /> Scanned sheet — about 100 KB (convenience size)</label></div>
+<div class="choice"><label><input type="radio" name="kind" value='{"w": 1240, "h": 1754, "min": 80, "max": 120, "name": "mp-police-sheet.jpg"}' checked /> Scanned sheet — about 100 KB, usually 80–120 KB (convenience size)</label></div>
 <input type="file" id="file" accept="image/*" />
 <p id="status">Choose the photo to start.</p>
 <img id="preview" alt="Your finished file" hidden />
@@ -112,7 +112,7 @@ function make(){
   if(lastUrl)URL.revokeObjectURL(lastUrl);lastUrl=URL.createObjectURL(blob);
   preview.src=lastUrl;preview.hidden=false;download.href=lastUrl;download.download=o.name;download.hidden=false;
   var kb=blob.size/1024;
-  status.textContent="Done - "+o.w+" x "+o.h+" pixels, "+kb.toFixed(1)+" KB, JPG. "+(kb>=o.min&&kb<=o.max?"This is inside the target range on this page.":"Check the KB before uploading.");
+  status.textContent="Done - "+o.w+" x "+o.h+" pixels, "+kb.toFixed(1)+" KB, JPG. "+(kb>=o.min&&kb<=o.max?"This is near the 100 KB convenience size on this page — the rule book sets no KB limit.":"This is outside the 80-120 KB convenience size on this page. Check the KB before uploading; the rule book sets no KB limit.");
  }
  function step(i){
   if(i>=qs.length){finish(best);return;}
