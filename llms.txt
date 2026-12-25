@@ -3,7 +3,7 @@
 > Free photo and PDF tools for Indian exam and job forms. No sign-up, no watermark, no ads. Files are processed inside the user's browser and never uploaded to a server.
 
 ## Tools
-- [Resize Photo](https://formwala.in/#photo): Resize photo and signature to exact KB and pixel size for SSC, Railway, Banking, UPSC, NEET, JEE, CTET, Agniveer, UP Police and Passport forms. Batch resize for many photos at once.
+- [Resize Photo](https://formwala.in/#photo): Resize photo and signature to exact KB and pixel size for SSC, Railway, Banking, UPSC, NEET, JEE, CTET, Agniveer, UP Police, BPSC and Passport forms. Batch resize for many photos at once.
 - [Photo Checker](https://formwala.in/#photo-checker): Check if a photo matches a form's size and format before uploading.
 - [Photo to PDF](https://formwala.in/#photo-to-pdf): Make one PDF from photos.
 - [Merge PDF](https://formwala.in/merge-pdf.html): Join PDF files into one.
@@ -26,6 +26,7 @@
 - [CTET Photo & Signature Size](https://formwala.in/ctet-photo-size.html)
 - [Agniveer Photo Size](https://formwala.in/agniveer-photo-size.html)
 - [UP Police Photo & Signature Size](https://formwala.in/up-police-photo-size.html)
+- [BPSC Photo & Signature Size](https://formwala.in/bpsc-photo-size.html)
 - [Passport Photo Size](https://formwala.in/passport-photo-size.html)
 
 ## About
