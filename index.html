@@ -664,8 +664,8 @@
         <h2>Resize Photo</h2>
         <p class="sub">Pick a form, pick your photo — you get the exact size that form accepts.</p>
 
-        <span class="field-label" style="margin-top:0">1. Which form is this for?</span>
-        <div class="preset-toggle" role="group" aria-label="Photo or signature"><button type="button" id="presetModePhoto" aria-pressed="false">Photo</button><button type="button" id="presetModeSig" aria-pressed="true">Signature / Thumb</button></div><div class="chips" id="presetChips" role="group" aria-label="Form presets"></div><select id="presetOther" aria-label="Other exams"><option value="">Other exams…</option></select>
+        <span class="field-label" style="margin-top:0">1. Which exam is this for?</span>
+        <div class="chips" id="presetChips" role="group" aria-label="Exam presets"></div><select id="presetOther" aria-label="Other exams"><option value="">Other exams…</option></select>
         <p class="hint" id="presetHint"></p>
         <div class="preset-extra" id="presetExtra" hidden></div>
 
@@ -2122,25 +2122,22 @@
 
       var chipsBox = $("presetChips");
       var presetMode = "signature";
-      var TOP_PHOTO = ["upsc","neet","jee-main","banking","custom"];
-      var TOP_SIG = ["ssc","railway","upsc-signature","neet-signature","custom"];
+      var TOP_EXAMS = ["ssc","railway","upsc","neet","banking","custom"];
       function isSigPreset(p){return !!(p.signature||p.thumb||p.declaration);}
+      function shortHint(p){var h=p.hint||"";var i=h.indexOf(". ");return i>0?h.slice(0,i+1):h;}
       function selectPreset(p, scroll){
         currentPreset = p;
         presetMode = isSigPreset(p) ? "signature" : "photo";
         renderPresetUI();
-        $("presetHint").textContent = p.hint;
+        $("presetHint").textContent = shortHint(p);
         $("customSizeRow").hidden = p.id !== "custom";
         if (isSigPreset(p)) setWhiteBg(true);
         updatePresetExtra(p); hidePhotoResult();
         if (scroll !== false) { var drop=$("photoDrop"); if(drop&&drop.scrollIntoView) drop.scrollIntoView({behavior:"smooth",block:"center"}); }
       }
       function renderPresetUI(){
-        $("presetModePhoto").setAttribute("aria-pressed", presetMode==="photo"?"true":"false");
-        $("presetModeSig").setAttribute("aria-pressed", presetMode==="signature"?"true":"false");
-        var top = presetMode==="photo" ? TOP_PHOTO : TOP_SIG;
         chipsBox.innerHTML="";
-        top.forEach(function(id){
+        TOP_EXAMS.forEach(function(id){
           var p=null; PRESETS.forEach(function(x){if(x.id===id)p=x;}); if(!p)return;
           var b=document.createElement("button"); b.className="chip"; b.type="button";
           b.textContent=p.name.replace(" Signature","");
@@ -2150,17 +2147,12 @@
         });
         var sel=$("presetOther"); sel.innerHTML='<option value="">Other exams…</option>';
         PRESETS.forEach(function(p){
-          if(top.indexOf(p.id)!==-1) return;
-          if(presetMode==="photo" && isSigPreset(p)) return;
-          if(presetMode==="signature" && !isSigPreset(p) && p.id!=="custom") return;
           var o=document.createElement("option"); o.value=p.id; o.textContent=p.name;
           if(currentPreset.id===p.id) o.selected=true;
           sel.appendChild(o);
         });
       }
       function presetById(id){var f=null;PRESETS.forEach(function(x){if(x.id===id)f=x;});return f;}
-      $("presetModePhoto").addEventListener("click",function(){presetMode="photo";if(isSigPreset(currentPreset))selectPreset(presetById(TOP_PHOTO[0]),false);else renderPresetUI();});
-      $("presetModeSig").addEventListener("click",function(){presetMode="signature";if(!isSigPreset(currentPreset))selectPreset(presetById(TOP_SIG[0]),false);else renderPresetUI();});
       $("presetOther").addEventListener("change",function(){
         var id=this.value; if(!id)return;
         PRESETS.forEach(function(p){if(p.id===id)selectPreset(p);});
@@ -2229,7 +2221,7 @@
           box.hidden = true;
         }
       }
-      $("presetHint").textContent = currentPreset.hint;
+      $("presetHint").textContent = shortHint(currentPreset);
       updatePresetExtra(currentPreset);
       /* Deep link preset: #photo/ssc, #photo/custom-50, #photo-checker/banking.
          Landing page ke button seedha sahi preset par tool kholte hain. */
@@ -2252,7 +2244,7 @@
         } else {
           currentPreset = p;
           presetMode = isSigPreset(p) ? "signature" : "photo"; renderPresetUI();
-          $("presetHint").textContent = p.hint;
+          $("presetHint").textContent = shortHint(p);
           $("customSizeRow").hidden = p.id !== "custom";
           if (customMatch) { $("customMin").value = 0; $("customMax").value = customMatch[1]; }
           if (p.signature || p.thumb || p.declaration) setWhiteBg(true);
@@ -3600,7 +3592,7 @@
         chipsBox.querySelectorAll(".chip").forEach(function (c, i) {
           c.setAttribute("aria-pressed", PRESETS[i] === checkerPreset ? "true" : "false");
         });
-        $("presetHint").textContent = checkerPreset.hint;
+        $("presetHint").textContent = shortHint(checkerPreset);
         $("customSizeRow").hidden = checkerPreset.id !== "custom";
         if (checkerPreset.id === "custom") {
           $("customMin").value = $("checkerCustomMin").value;
