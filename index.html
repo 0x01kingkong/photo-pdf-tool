@@ -476,13 +476,13 @@
       .result .actions .btn{flex:none}
       /* Hero CTA + before/after demo */
       .hero-cta{display:block;width:100%;max-width:420px;margin:16px auto 14px;padding:16px 20px;border-radius:999px;background:linear-gradient(135deg,#0a6b43,#0d9488);color:#fff;font-size:18px;font-weight:900;text-align:center;text-decoration:none;box-shadow:0 12px 26px rgba(11,122,75,.35)}
-      .hero-demo{display:flex;align-items:center;justify-content:center;gap:12px;margin:4px auto 16px;max-width:420px}
-      .hero-demo .demo-card{flex:1;background:rgba(255,255,255,.75);border:1.5px solid var(--line);border-radius:16px;padding:12px 8px;text-align:center}
-      .hero-demo .demo-photo{width:54px;height:68px;margin:0 auto 8px;border-radius:8px;background:linear-gradient(160deg,#bae6fd,#e0f2fe);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
-      .hero-demo .demo-photo::before{content:"";width:26px;height:26px;border-radius:50%;background:#94a3b8;margin-bottom:22px;box-shadow:0 22px 0 8px #64748b}
-      .hero-demo .demo-label{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#64748b}
-      .hero-demo .demo-size{font-size:22px;font-weight:900}
-      .hero-demo .demo-arrow{font-size:26px;font-weight:900;color:#0a6b43}
+      .hero-demo{display:flex;align-items:center;justify-content:center;gap:8px;margin:2px auto 14px;flex-wrap:wrap}
+      .hero-demo .demo-pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.14)}
+      .hero-demo .demo-before{background:linear-gradient(135deg,#fef9c3,#fde68a);color:#92400e}
+      .hero-demo .demo-after{background:linear-gradient(135deg,#bbf7d0,#6ee7b7);color:#065f46}
+      .hero-demo .demo-label{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+      .hero-demo .demo-size{font-size:15px;font-weight:900}
+      .hero-demo .demo-arrow{font-size:16px;font-weight:900;color:#5eead4}
       .hero-demo .demo-ok{color:#0a6b43;font-weight:900;font-size:13px}
 
 
@@ -510,9 +510,9 @@
         <a class="hero-cta" href="#photo" id="heroCta">Resize Photo Now →</a>
         <button type="button" id="guideTopBtn" aria-expanded="false" aria-controls="guideMenu">☰ Exam Guides Menu</button>
         <div class="hero-demo" aria-label="Example: a 1.8 MB photo resized to 17 KB">
-          <div class="demo-card"><div class="demo-photo" aria-hidden="true"></div><div class="demo-label">Before</div><div class="demo-size">1.8 MB</div></div>
-          <div class="demo-arrow" aria-hidden="true">→</div>
-          <div class="demo-card"><div class="demo-photo" aria-hidden="true"></div><div class="demo-label">After</div><div class="demo-size">17 KB</div><div class="demo-ok">✓ Exact KB</div></div>
+          <span class="demo-pill demo-before"><span class="demo-label">Before</span><span class="demo-size">1.8 MB</span></span>
+          <span class="demo-arrow" aria-hidden="true">→</span>
+          <span class="demo-pill demo-after"><span class="demo-label">After</span><span class="demo-size">17 KB ✓ Exact KB</span></span>
         </div>
       </header>
 
