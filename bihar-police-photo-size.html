@@ -90,6 +90,23 @@ function make(){
  var qs=[0.98,0.95,0.92,0.88,0.82,0.75,0.68,0.6,0.5,0.4,0.3,0.2],best=null;
  function finish(blob){
   if(!blob){status.textContent="The file could not be made. Try another photo.";return;}
+  if(blob.size<o.min*1024&&blob.arrayBuffer){
+   blob.arrayBuffer().then(function(buf){
+    var bytes=new Uint8Array(buf),target=Math.round((o.min+o.max)/2*1024),pad=target-bytes.length;
+    if(pad>4&&bytes[0]===0xFF&&bytes[1]===0xD8){
+     var segLen=pad-2,out=new Uint8Array(target);
+     out.set(bytes.subarray(0,2),0);out[2]=0xFF;out[3]=0xFE;out[4]=(segLen>>8)&0xFF;out[5]=segLen&0xFF;
+     for(var i=6;i<2+pad;i++)out[i]=0x20;
+     out.set(bytes.subarray(2),2+pad);
+     finish(new Blob([out],{type:"image/jpeg"}));return;
+    }
+    show(blob);
+   },function(){show(blob);});
+   return;
+  }
+  show(blob);
+ }
+ function show(blob){
   if(lastUrl)URL.revokeObjectURL(lastUrl);lastUrl=URL.createObjectURL(blob);
   preview.src=lastUrl;preview.hidden=false;download.href=lastUrl;download.download=o.name;download.hidden=false;
   var kb=blob.size/1024;
