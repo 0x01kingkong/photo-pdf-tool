@@ -510,8 +510,29 @@
       .cat{flex:none;white-space:nowrap}
       @media(min-width:640px){.cats{justify-content:center}}
       .suggest-box{max-height:260px;overflow-y:auto}
-      #guideMenu:not(.guides-open)>.guide-grid .guide-card:nth-child(n+7){display:none!important}
       #bgWhite small{display:block;font-size:11px;font-weight:600;opacity:.8;margin-top:2px}
+
+      /* Simple guides + compact how (rang same) */
+      .how{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:16px;margin:18px 0;box-shadow:var(--shadow)}
+      .how h2{font-size:19px;margin:0 0 12px;color:#064e3b}
+      .how .gsub{display:none}
+      .how-grid{display:flex;align-items:flex-start;justify-content:space-between;gap:4px;margin:0}
+      .how-step{background:none;border:0;padding:0;text-align:center;flex:1}
+      .how-step b{display:inline-flex;width:38px;height:38px;border-radius:50%;background:#064e3b;color:#fff;align-items:center;justify-content:center;font-size:17px;margin:0 0 6px}
+      .how-step strong{display:block;font-size:13px;color:var(--ink)}
+      .how-step small{display:none}
+      .how-arrow{color:var(--muted);padding-top:10px}
+      .guides h2{font-size:22px;color:#064e3b}
+      .guides .gsub{font-size:13.5px;margin-bottom:12px}
+      .guide-tabs{display:flex;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px;margin:0 0 12px}
+      .guide-tabs button{flex:1;border:0;background:transparent;border-radius:10px;padding:10px 4px;font-weight:800;font-size:13.5px;color:var(--ink);cursor:pointer;white-space:nowrap}
+      .guide-tabs button[aria-selected="true"]{background:#064e3b;color:#fff}
+      .guide-panel[hidden]{display:none!important}
+      .guide-grid.simple{grid-template-columns:1fr 1fr;gap:10px}
+      .guide-grid.simple .guide-card{display:block;padding:14px;min-height:0;border-radius:14px;font-size:16px;background:#fff}
+      .guide-grid.simple .ico,.guide-grid.simple .chev{display:none}
+      .kb-pill{display:inline-block;margin-top:8px;background:#dcfce7;color:#065f46;border-radius:8px;padding:4px 9px;font-size:12.5px;font-weight:700}
+      #guideMoreBtn{min-height:50px;border:1px solid var(--line);background:#fff;color:#064e3b;font-size:15px;border-radius:14px}
     </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Formwala.in — Free Photo & PDF Tools", "url": "https://formwala.in/", "description": "Free photo and PDF tools for Indian form filling — resize photo and signature for SSC, Railway, Banking, UPSC, NEET, JEE Main, CTET, Agniveer and Passport forms, photo to PDF, compress PDF, merge PDF, crop photo, add date on photo. No sign-up, no watermark, files never leave your phone.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
 </head>
@@ -1804,34 +1825,41 @@
 
       <section class="how" aria-label="How it works">
         <h2>How it works</h2>
-        <p class="gsub">Three simple steps.</p>
         <div class="how-grid">
-          <div class="how-step"><b>1</b><strong>Pick your exam</strong><small>SSC, NEET, UPSC, Banking and more</small></div>
-          <div class="how-step"><b>2</b><strong>Drop your photo</strong><small>Size and KB set automatically</small></div>
-          <div class="how-step"><b>3</b><strong>Download &amp; upload</strong><small>Ready for the form, first try</small></div>
+          <div class="how-step"><b>1</b><strong>Pick exam</strong></div><span class="how-arrow" aria-hidden="true">→</span>
+          <div class="how-step"><b>2</b><strong>Drop photo</strong></div><span class="how-arrow" aria-hidden="true">→</span>
+          <div class="how-step"><b>3</b><strong>Download</strong></div>
         </div>
       </section>
       <section class="guides" id="guideSection" aria-label="Form guides">
-        <h2>Exam Guides</h2>
-        <p class="gsub">Right photo and signature size for every form. Pick your exam.</p>
-        <button type="button" id="guideMenuBtn" aria-expanded="false" aria-controls="guideMenu">☰ Exam Guides Menu — all 37 guides</button>
+        <h2>Form Guides</h2>
+        <p class="gsub">Exact photo &amp; signature rules for Indian exams</p>
+        <div class="guide-tabs" role="tablist" aria-label="Exam guide groups">
+          <button type="button" role="tab" data-gtab="popular" aria-selected="true">Popular</button>
+          <button type="button" role="tab" data-gtab="police" aria-selected="false">Police</button>
+          <button type="button" role="tab" data-gtab="state" aria-selected="false">State &amp; Other</button>
+        </div>
         <div id="guideMenu">
-          <h3 class="guide-group-title">Popular Exams</h3>
-        <div class="guide-grid">
-          <a class="guide-card" href="/ssc-photo-size.html"><span class="ico">SSC</span><span>SSC Photo &amp; Signature Size<small>Signature 10–20 KB, photo live in form</small></span><span class="chev" aria-hidden="true">›</span></a>
-          <a class="guide-card" href="/railway-photo-size.html"><span class="ico">RRB</span><span>Railway Photo &amp; Signature Size<small>Signature 30–49 KB, photo live in form</small></span><span class="chev" aria-hidden="true">›</span></a>
-          <a class="guide-card" href="/banking-photo-size.html"><span class="ico">IBPS</span><span>Banking Photo Size<small>IBPS / SBI photo 20–50 KB, 200 × 230 px</small></span><span class="chev" aria-hidden="true">›</span></a>
-          <a class="guide-card" href="/upsc-photo-size.html"><span class="ico">UPSC</span><span>UPSC Photo &amp; Signature Size<small>Photo 20–200 KB, sign three times</small></span><span class="chev" aria-hidden="true">›</span></a>
-          <a class="guide-card" href="/neet-photo-size.html"><span class="ico">NEET</span><span>NEET Photo &amp; Signature Size<small>Photo 10–200 KB, signature 10–100 KB</small></span><span class="chev" aria-hidden="true">›</span></a>
-          <a class="guide-card" href="/jee-main-photo-size.html"><span class="ico">JEE</span><span>JEE Main Photo &amp; Signature Size<small>Photo 10–200 KB, signature 10–100 KB</small></span><span class="chev" aria-hidden="true">›</span></a>
+          <div class="guide-panel" data-gpanel="popular">
+            <div class="guide-grid simple">
+          <a class="guide-card" href="/ssc-photo-size.html"><span>SSC<span class="kb-pill">Sign 10–20 KB</span></span></a>
+          <a class="guide-card" href="/railway-photo-size.html"><span>Railway RRB<span class="kb-pill">Sign 30–49 KB</span></span></a>
+          <a class="guide-card" href="/upsc-photo-size.html"><span>UPSC<span class="kb-pill">Photo 20–200 KB</span></span></a>
+          <a class="guide-card" href="/neet-photo-size.html"><span>NEET<span class="kb-pill">Photo 10–200 KB</span></span></a>
+          <a class="guide-card" href="/jee-main-photo-size.html"><span>JEE Main<span class="kb-pill">Photo 10–200 KB</span></span></a>
+          <a class="guide-card" href="/banking-photo-size.html"><span>Banking IBPS<span class="kb-pill">Photo 20–50 KB</span></span></a>
+            </div>
+            <div class="guide-pop-extra" hidden>
+              <div class="guide-grid" style="margin-top:10px">
           <a class="guide-card" href="/ssc-gd-photo-size.html"><span class="ico">GD</span><span>SSC GD Photo &amp; Signature Size<small>Signature 10–20 KB, photo live in form</small></span><span class="chev" aria-hidden="true">›</span></a>
           <a class="guide-card" href="/ctet-photo-size.html"><span class="ico">CTET</span><span>CTET Photo &amp; Signature Size<small>Photo 10–100 KB, signature 3–30 KB</small></span><span class="chev" aria-hidden="true">›</span></a>
           <a class="guide-card" href="/agniveer-photo-size.html"><span class="ico">AGN</span><span>Agniveer Photo Size<small>Army Agniveer form photo size</small></span><span class="chev" aria-hidden="true">›</span></a>
           <a class="guide-card" href="/passport-photo-size.html"><span class="ico">PSP</span><span>Passport Photo Size<small>35 × 45 mm, 630 × 810 px</small></span><span class="chev" aria-hidden="true">›</span></a>
-        </div>
-          <div class="guide-extra" hidden>
-          <h3 class="guide-group-title">Police Exams</h3>
-        <div class="guide-grid">
+              </div>
+            </div>
+          </div>
+          <div class="guide-panel" data-gpanel="police" hidden>
+            <div class="guide-grid">
           <a class="guide-card" href="/up-police-photo-size.html"><span class="ico">UPP</span><span>UP Police Photo &amp; Signature Size<small>Signature 140 × 60, 30–50 KB</small></span><span class="chev" aria-hidden="true">›</span></a>
           <a class="guide-card" href="/delhi-police-photo-size.html"><span class="ico">DLP</span><span>Delhi Police Photo &amp; Signature Size<small>Signature 10–20 KB, photo live in form</small></span><span class="chev" aria-hidden="true">›</span></a>
           <a class="guide-card" href="/bihar-police-photo-size.html"><span class="ico">BHR</span><span>Bihar Police Photo &amp; Signature Size<small>Photo &amp; signature 15–25 KB</small></span><span class="chev" aria-hidden="true">›</span></a>
@@ -1850,9 +1878,10 @@
           <a class="guide-card" href="/andhra-pradesh-police-photo-size.html"><span class="ico">APP</span><span>Andhra Pradesh Police Photo &amp; Signature<small>Photo &amp; signature each under 50 KB</small></span><span class="chev" aria-hidden="true">›</span></a>
           <a class="guide-card" href="/telangana-police-photo-size.html"><span class="ico">TGP</span><span>Telangana Police Photo &amp; Signature<small>One combined JPG, 30–100 KB</small></span><span class="chev" aria-hidden="true">›</span></a>
           <a class="guide-card" href="/maharashtra-police-photo-size.html"><span class="ico">MHP</span><span>Maharashtra Police Photo &amp; Signature<small>Size not confirmed official, check unit notice</small></span><span class="chev" aria-hidden="true">›</span></a>
-        </div>
-          <h3 class="guide-group-title">State &amp; Other Exams</h3>
-        <div class="guide-grid">
+            </div>
+          </div>
+          <div class="guide-panel" data-gpanel="state" hidden>
+            <div class="guide-grid">
           <a class="guide-card" href="/upsssc-photo-size.html"><span class="ico">UPSSSC</span><span>UPSSSC Photo &amp; Signature Size<small>Photo 50–100 KB, signature 30–50 KB</small></span><span class="chev" aria-hidden="true">›</span></a>
           <a class="guide-card" href="/bihar-ssc-photo-size.html"><span class="ico">BSSC</span><span>Bihar SSC Photo &amp; Signature Size<small>Photo 20–50 KB, signature 10–20 KB</small></span><span class="chev" aria-hidden="true">›</span></a>
           <a class="guide-card" href="/uptet-photo-size.html"><span class="ico">UPTET</span><span>UP TET Photo, Signature &amp; Declaration<small>All three JPG 10–100 KB</small></span><span class="chev" aria-hidden="true">›</span></a>
@@ -1862,9 +1891,9 @@
           <a class="guide-card" href="/nda-cds-photo-size.html"><span class="ico">NDA</span><span>NDA &amp; CDS Photo &amp; Signature Size<small>Photo 20–200 KB, sign three times</small></span><span class="chev" aria-hidden="true">›</span></a>
           <a class="guide-card" href="/gate-photo-size.html"><span class="ico">GATE</span><span>GATE Photo &amp; Signature Size<small>Photo 5–600 KB, signature 3–300 KB</small></span><span class="chev" aria-hidden="true">›</span></a>
           <a class="guide-card" href="/photo-resize-guide.html"><span class="ico">GUIDE</span><span>Photo Resize Guide<small>How to resize a form photo, step by step</small></span><span class="chev" aria-hidden="true">›</span></a>
-        </div>
+            </div>
           </div>
-          <button type="button" id="guideMoreBtn" aria-expanded="false">View all exam guides ↓</button>
+          <button type="button" id="guideMoreBtn" aria-expanded="false">View all 35+ exam guides →</button>
         </div>
       </section>
 
@@ -5069,23 +5098,29 @@
           search.addEventListener("search", applyFilter);
         }
         if(viewAll) viewAll.addEventListener("click",function(){expanded=!expanded;applyFilter();});
-        /* Exam guide menu: popular upar, baki menu/search se khulta hai */
-        var guideExtra=document.querySelector(".guide-extra");
+        /* Form Guides tabs: Popular / Police / State, View all = sab */
         var guideMore=document.getElementById("guideMoreBtn");
-        var guideMenuBtn=document.getElementById("guideMenuBtn");
         var guideTopBtn=document.getElementById("guideTopBtn");
         var guideOpen=false;
-        function setGuideOpen(open){
-          guideOpen=open;
-          if(guideExtra) guideExtra.hidden=!open; var gm=document.getElementById("guideMenu"); if(gm) gm.classList.toggle("guides-open",open);
-          if(guideMore){guideMore.textContent=open?"Show fewer exam guides ↑":"View all exam guides ↓";guideMore.setAttribute("aria-expanded",open?"true":"false");}
-          if(guideMenuBtn) guideMenuBtn.setAttribute("aria-expanded",open?"true":"false");
-          if(guideTopBtn) guideTopBtn.setAttribute("aria-expanded",open?"true":"false");
+        function showGuideTab(name){
+          document.querySelectorAll("[data-gpanel]").forEach(function(pn){pn.hidden=pn.dataset.gpanel!==name;});
+          document.querySelectorAll("[data-gtab]").forEach(function(b){b.setAttribute("aria-selected",b.dataset.gtab===name?"true":"false");});
+          var ex=document.querySelector(".guide-pop-extra"); if(ex) ex.hidden=true;
+          guideOpen=false;
+          if(guideMore){guideMore.textContent="View all 35+ exam guides \u2192";guideMore.setAttribute("aria-expanded","false");}
+          if(guideTopBtn) guideTopBtn.setAttribute("aria-expanded","false");
         }
+        function setGuideOpen(open){
+          if(!open){showGuideTab("popular");return;}
+          guideOpen=true;
+          document.querySelectorAll("[data-gpanel]").forEach(function(pn){pn.hidden=false;});
+          var ex=document.querySelector(".guide-pop-extra"); if(ex) ex.hidden=false;
+          if(guideMore){guideMore.textContent="Show fewer exam guides \u2191";guideMore.setAttribute("aria-expanded","true");}
+          if(guideTopBtn) guideTopBtn.setAttribute("aria-expanded","true");
+        }
+        document.querySelectorAll("[data-gtab]").forEach(function(b){b.addEventListener("click",function(){showGuideTab(b.dataset.gtab);});});
         if(guideMore) guideMore.addEventListener("click",function(){setGuideOpen(!guideOpen);});
-        [guideMenuBtn,guideTopBtn].forEach(function(b){if(b)b.addEventListener("click",function(){setGuideOpen(!guideOpen);if(guides&&guides.scrollIntoView)guides.scrollIntoView({behavior:"smooth",block:"start"});});});
-        if(search) search.addEventListener("input",function(){if(search.value.trim())setGuideOpen(true);});
-        cats.forEach(function(btn){if(btn.dataset.cat==="guide")btn.addEventListener("click",function(){setGuideOpen(true);});});
+        if(guideTopBtn) guideTopBtn.addEventListener("click",function(){setGuideOpen(true);if(guides&&guides.scrollIntoView)guides.scrollIntoView({behavior:"smooth",block:"start"});});
         var suggest=document.getElementById("searchSuggest");
         function renderSuggest(){
           if(!suggest||!search)return;
@@ -5154,6 +5189,23 @@
           input.value = "";
         });
       })();
+      })();
+    </script>
+    <script>
+      /* Suggestion box: bahar tap / Esc / select par band */
+      (function(){
+        function closeSuggests(){["searchSuggest","presetSuggest"].forEach(function(id){var b=document.getElementById(id);if(b)b.hidden=true;});}
+        ["pointerdown","touchstart","click"].forEach(function(ev){
+          document.addEventListener(ev,function(e){
+            if(e.target.closest&&e.target.closest("#toolSearch,#searchSuggest,#presetOther,#presetSuggest"))return;
+            closeSuggests();
+          },true);
+        });
+        document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSuggests();});
+        document.addEventListener("click",function(e){
+          var item=e.target.closest&&e.target.closest(".suggest-item");
+          if(item){var box=item.closest(".suggest-box");if(box)box.hidden=true;}
+        },true);
       })();
     </script>
   </body>
