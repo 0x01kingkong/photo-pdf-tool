@@ -85,8 +85,6 @@
       body {
         margin: 0;
         background-color: var(--bg);
-        background-image: var(--page-grad);
-        background-attachment: fixed;
         color: var(--ink);
         font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
         line-height: 1.5;
@@ -539,7 +537,8 @@
       .guide-grid.simple .guide-card{display:block;padding:14px;min-height:0;border-radius:14px;font-size:16px;background:#fff}
       .guide-grid.simple .ico,.guide-grid.simple .chev{display:none}
       .guide-grid.simple .guide-wide{grid-column:1/-1;text-align:center}
-      .kb-pill{display:inline-block;margin-top:8px;background:#dcfce7;color:#065f46;border-radius:8px;padding:4px 9px;font-size:12.5px;font-weight:700}
+      body::before{content:"";position:fixed;inset:0;z-index:-1;background-color:var(--bg);background-image:var(--page-grad);background-repeat:no-repeat;background-size:cover;pointer-events:none}
+      .kb-pill{display:inline-block;margin-right:6px;margin-top:8px;background:#dcfce7;color:#065f46;border-radius:8px;padding:4px 9px;font-size:12.5px;font-weight:700}
       #guideMoreBtn{min-height:50px;border:1px solid var(--line);background:#fff;color:#064e3b;font-size:15px;border-radius:14px}
     </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Formwala.in — Free Photo & PDF Tools", "url": "https://formwala.in/", "description": "Free photo and PDF tools for Indian form filling — resize photo and signature for SSC, Railway, Banking, UPSC, NEET, JEE Main, CTET, Agniveer and Passport forms, photo to PDF, compress PDF, merge PDF, crop photo, add date on photo. No sign-up, no watermark, files never leave your phone.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
@@ -1858,10 +1857,10 @@
             <div class="guide-grid simple">
           <a class="guide-card" href="/ssc-photo-size.html"><span>SSC<span class="kb-pill">Sign 10–20 KB</span></span></a>
           <a class="guide-card" href="/railway-photo-size.html"><span>Railway RRB<span class="kb-pill">Sign 30–49 KB</span></span></a>
-          <a class="guide-card" href="/upsc-photo-size.html"><span>UPSC<span class="kb-pill">Photo 20–200 KB</span></span></a>
-          <a class="guide-card" href="/neet-photo-size.html"><span>NEET<span class="kb-pill">Photo 10–200 KB</span></span></a>
+          <a class="guide-card" href="/upsc-photo-size.html"><span>UPSC<span class="kb-pill">Photo 20–200 KB</span><span class="kb-pill">Sign 20–100 KB</span></span></a>
+          <a class="guide-card" href="/neet-photo-size.html"><span>NEET<span class="kb-pill">Photo 10–200 KB</span><span class="kb-pill">Sign 10–100 KB</span></span></a>
           <a class="guide-card" href="/jee-main-photo-size.html"><span>JEE Main<span class="kb-pill">Photo 10–200 KB</span></span></a>
-          <a class="guide-card" href="/banking-photo-size.html"><span>Banking IBPS<span class="kb-pill">Photo 20–50 KB</span></span></a>
+          <a class="guide-card" href="/banking-photo-size.html"><span>Banking IBPS<span class="kb-pill">Photo 20–50 KB</span><span class="kb-pill">Sign 10–20 KB</span></span></a>
             </div>
             <div class="guide-pop-extra" hidden>
               <div class="guide-grid simple" style="margin-top:10px">
@@ -1877,21 +1876,21 @@
           <a class="guide-card" href="/up-police-photo-size.html"><span>UP Police<span class="kb-pill">Sign 30–50 KB</span></span></a>
           <a class="guide-card" href="/delhi-police-photo-size.html"><span>Delhi Police<span class="kb-pill">Sign 10–20 KB</span></span></a>
           <a class="guide-card" href="/bihar-police-photo-size.html"><span>Bihar Police<span class="kb-pill">Photo &amp; Sign 15–25 KB</span></span></a>
-          <a class="guide-card" href="/mp-police-photo-size.html"><span>MP Police<span class="kb-pill">Check notice</span></span></a>
-          <a class="guide-card" href="/rajasthan-police-photo-size.html"><span>Rajasthan Police<span class="kb-pill">Check notice</span></span></a>
-          <a class="guide-card" href="/haryana-police-photo-size.html"><span>Haryana Police<span class="kb-pill">Check notice</span></span></a>
+          <a class="guide-card" href="/mp-police-photo-size.html"><span>MP Police<span class="kb-pill">Size: see notification</span></span></a>
+          <a class="guide-card" href="/rajasthan-police-photo-size.html"><span>Rajasthan Police<span class="kb-pill">Size: see notification</span></span></a>
+          <a class="guide-card" href="/haryana-police-photo-size.html"><span>Haryana Police<span class="kb-pill">Size: see notification</span></span></a>
           <a class="guide-card" href="/punjab-police-photo-size.html"><span>Punjab Police<span class="kb-pill">Both 80–200 KB</span></span></a>
           <a class="guide-card" href="/uttarakhand-police-photo-size.html"><span>Uttarakhand Police<span class="kb-pill">Sign/Thumb 150×100 px</span></span></a>
-          <a class="guide-card" href="/jharkhand-police-photo-size.html"><span>Jharkhand Police<span class="kb-pill">Check notice</span></span></a>
+          <a class="guide-card" href="/jharkhand-police-photo-size.html"><span>Jharkhand Police<span class="kb-pill">Size: see notification</span></span></a>
           <a class="guide-card" href="/west-bengal-police-photo-size.html"><span>West Bengal Police<span class="kb-pill">Photo 10–50 KB</span></span></a>
           <a class="guide-card" href="/assam-police-photo-size.html"><span>Assam Police<span class="kb-pill">Photo up to 450 KB</span></span></a>
           <a class="guide-card" href="/odisha-police-photo-size.html"><span>Odisha Police<span class="kb-pill">Photo 40–100 KB</span></span></a>
-          <a class="guide-card" href="/tamil-nadu-police-photo-size.html"><span>Tamil Nadu Police<span class="kb-pill">Check notice</span></span></a>
+          <a class="guide-card" href="/tamil-nadu-police-photo-size.html"><span>Tamil Nadu Police<span class="kb-pill">Size: see notification</span></span></a>
           <a class="guide-card" href="/kerala-police-photo-size.html"><span>Kerala Police<span class="kb-pill">Up to 30 KB</span></span></a>
           <a class="guide-card" href="/karnataka-police-photo-size.html"><span>Karnataka Police<span class="kb-pill">Photo 50–200 KB</span></span></a>
           <a class="guide-card" href="/andhra-pradesh-police-photo-size.html"><span>Andhra Pradesh Police<span class="kb-pill">Each under 50 KB</span></span></a>
           <a class="guide-card" href="/telangana-police-photo-size.html"><span>Telangana Police<span class="kb-pill">Combined 30–100 KB</span></span></a>
-          <a class="guide-card" href="/maharashtra-police-photo-size.html"><span>Maharashtra Police<span class="kb-pill">Check notice</span></span></a>
+          <a class="guide-card" href="/maharashtra-police-photo-size.html"><span>Maharashtra Police<span class="kb-pill">Size: see notification</span></span></a>
             </div>
           </div>
           <div class="guide-panel" data-gpanel="state" hidden>
@@ -1900,10 +1899,10 @@
           <a class="guide-card" href="/bihar-ssc-photo-size.html"><span>Bihar SSC<span class="kb-pill">Photo 20–50 KB</span></span></a>
           <a class="guide-card" href="/uptet-photo-size.html"><span>UP TET<span class="kb-pill">All 10–100 KB</span></span></a>
           <a class="guide-card" href="/bihar-stet-photo-size.html"><span>Bihar STET<span class="kb-pill">Photo 80–200 KB</span></span></a>
-          <a class="guide-card" href="/cuet-photo-size.html"><span>CUET<span class="kb-pill">Photo 10–200 KB</span></span></a>
-          <a class="guide-card" href="/cmat-photo-size.html"><span>CMAT<span class="kb-pill">Photo 10–200 KB</span></span></a>
-          <a class="guide-card" href="/nda-cds-photo-size.html"><span>NDA &amp; CDS<span class="kb-pill">Photo 20–200 KB</span></span></a>
-          <a class="guide-card" href="/gate-photo-size.html"><span>GATE<span class="kb-pill">Photo 5–600 KB</span></span></a>
+          <a class="guide-card" href="/cuet-photo-size.html"><span>CUET<span class="kb-pill">Photo 10–200 KB</span><span class="kb-pill">Sign 10–50 KB</span></span></a>
+          <a class="guide-card" href="/cmat-photo-size.html"><span>CMAT<span class="kb-pill">Photo 10–200 KB</span><span class="kb-pill">Sign 10–50 KB</span></span></a>
+          <a class="guide-card" href="/nda-cds-photo-size.html"><span>NDA &amp; CDS<span class="kb-pill">Photo 20–200 KB</span><span class="kb-pill">Sign 20–100 KB</span></span></a>
+          <a class="guide-card" href="/gate-photo-size.html"><span>GATE<span class="kb-pill">Photo 5–600 KB</span><span class="kb-pill">Sign 3–300 KB</span></span></a>
           <a class="guide-card guide-wide" href="/photo-resize-guide.html"><span>Photo Resize Guide<span class="kb-pill">Step by step</span></span></a>
             </div>
           </div>
