@@ -498,13 +498,28 @@
       #guideMoreBtn{width:100%;min-height:52px;border-radius:14px;border:2px solid #0a6b43;background:#fff;color:#0a6b43;font-weight:900;font-size:17px;margin:14px 0 6px;cursor:pointer}
       .guide-group-title{margin:18px 0 10px;font-size:19px}
       .guide-extra[hidden]{display:none!important}
+
+      /* Layout fixes: rang same, sirf jagah */
+      .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;box-sizing:border-box;max-width:100%;margin:2px 2px 12px}
+      .topbar-brand{font-size:20px;font-weight:900;color:#064e3b;white-space:nowrap}
+      .topbar-brand .dotin{color:#0d9488}
+      .topbar #guideTopBtn{box-sizing:border-box;width:auto;min-height:38px;border:0;border-radius:999px;background:#facc15;color:#422006;font-weight:900;font-size:13px;padding:9px 15px;margin:0;cursor:pointer;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+      .hero-demo .demo-single{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:7px 14px;font-size:12px;font-weight:900;background:linear-gradient(135deg,#fef9c3,#fde68a);color:#92400e;box-shadow:0 4px 14px rgba(0,0,0,.14);white-space:nowrap;max-width:calc(100% - 16px);box-sizing:border-box}
+      .cats{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;padding-bottom:2px}
+      .cats::-webkit-scrollbar{display:none}
+      .cat{flex:none;white-space:nowrap}
+      @media(min-width:640px){.cats{justify-content:center}}
+      .suggest-box{max-height:260px;overflow-y:auto}
+      #guideMenu:not(.guides-open)>.guide-grid .guide-card:nth-child(n+7){display:none!important}
+      #bgWhite small{display:block;font-size:11px;font-weight:600;opacity:.8;margin-top:2px}
     </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Formwala.in — Free Photo & PDF Tools", "url": "https://formwala.in/", "description": "Free photo and PDF tools for Indian form filling — resize photo and signature for SSC, Railway, Banking, UPSC, NEET, JEE Main, CTET, Agniveer and Passport forms, photo to PDF, compress PDF, merge PDF, crop photo, add date on photo. No sign-up, no watermark, files never leave your phone.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
 </head>
   <body>
     <div class="wrap">
+      <div class="topbar"><span class="topbar-brand">Formwala<span class="dotin">.in</span></span><button type="button" id="guideTopBtn" aria-expanded="false" aria-controls="guideMenu">☰ Exam Guides</button></div>
       <header class="top">
-        <div class="eyebrow-row"><span class="eyebrow">★ India's Form Toolkit</span><button type="button" id="guideTopBtn" aria-expanded="false" aria-controls="guideMenu">☰ Exam Guides</button></div>
+        <div class="eyebrow-row"><span class="eyebrow">★ India's Form Toolkit</span></div>
         <h1>Formwala<span class="dotin">.in</span></h1>
         <p class="tagline">Pick your exam, drop your photo — exact size, exact KB, ready to upload. No rejection for wrong size.</p>
         <ul class="trust">
@@ -515,9 +530,7 @@
         </ul>
         <a class="hero-cta" href="#photo" id="heroCta">Resize Photo Now →</a>
         <div class="hero-demo" aria-label="Example: a 1.8 MB photo resized to 17 KB">
-          <span class="demo-pill demo-before"><span class="demo-label">Before</span><span class="demo-size">1.8 MB</span></span>
-          <span class="demo-arrow" aria-hidden="true">→</span>
-          <span class="demo-pill demo-after"><span class="demo-label">After</span><span class="demo-size">17 KB ✓ Exact KB</span></span>
+          <span class="demo-single">1.8 MB → 17 KB ✓ Exact KB</span>
         </div>
       </header>
 
@@ -531,7 +544,6 @@
         <button class="cat" type="button" data-cat="photo" aria-pressed="false">Photo</button>
         <button class="cat" type="button" data-cat="signature" aria-pressed="false">Signature</button>
         <button class="cat" type="button" data-cat="pdf" aria-pressed="false">PDF</button>
-        <button class="cat" type="button" data-cat="guide" aria-pressed="false">Form Guide</button>
       </div>
 
       <nav class="tabs" role="tablist" aria-label="Choose a task">
@@ -708,7 +720,7 @@
         <span class="field-label">3. Background</span>
         <div class="chips" role="group" aria-label="Background options">
           <button class="chip" id="bgNormal" aria-pressed="true">As it is</button>
-          <button class="chip" id="bgWhite" aria-pressed="false">Make white (best for signatures, thumb &amp; declaration)</button>
+          <button class="chip" id="bgWhite" aria-pressed="false">Make white<small>For signatures</small></button>
         </div>
 
         <button class="btn primary" id="photoGo" disabled>Resize Photo</button>
@@ -5065,7 +5077,7 @@
         var guideOpen=false;
         function setGuideOpen(open){
           guideOpen=open;
-          if(guideExtra) guideExtra.hidden=!open;
+          if(guideExtra) guideExtra.hidden=!open; var gm=document.getElementById("guideMenu"); if(gm) gm.classList.toggle("guides-open",open);
           if(guideMore){guideMore.textContent=open?"Show fewer exam guides ↑":"View all exam guides ↓";guideMore.setAttribute("aria-expanded",open?"true":"false");}
           if(guideMenuBtn) guideMenuBtn.setAttribute("aria-expanded",open?"true":"false");
           if(guideTopBtn) guideTopBtn.setAttribute("aria-expanded",open?"true":"false");
