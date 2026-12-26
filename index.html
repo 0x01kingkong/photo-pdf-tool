@@ -1944,7 +1944,17 @@
         el.textContent = msg || "";
         el.classList.toggle("err", !!isErr);
       }
+      /* GA4 events: exam/preset id only — never file names or user data. */
+      function fwTrack(eventName, params) {
+        try { if (typeof gtag === "function") gtag("event", eventName, params || {}); } catch (e) {}
+      }
+      function fwExamParam() {
+        try { return (typeof currentPreset !== "undefined" && currentPreset && currentPreset.id) || "none"; }
+        catch (e) { return "none"; }
+      }
+      var FW_SHARE_URL = "https://formwala.in/?utm_source=formwala&utm_medium=share&utm_campaign=formwala_share";
       function downloadBlob(blob, filename) {
+        fwTrack("download", { exam: fwExamParam() });
         var url = URL.createObjectURL(blob);
         var a = document.createElement("a");
         a.href = url; a.download = filename;
@@ -1972,6 +1982,12 @@
         statusEl.appendChild(part1);
         statusEl.appendChild(open);
         statusEl.appendChild(part2);
+        var shareSite = document.createElement("a");
+        shareSite.href = FW_SHARE_URL;
+        shareSite.target = "_blank";
+        shareSite.rel = "noopener";
+        shareSite.textContent = " Share Formwala with a friend";
+        statusEl.appendChild(shareSite);
       }
       function shareBlob(blob, filename, statusEl) {
         var file = null, canShareFiles = false;
@@ -1979,7 +1995,7 @@
         try { canShareFiles = !!(file && navigator.canShare && navigator.canShare({ files: [file] })); } catch (e) { canShareFiles = false; }
         if (canShareFiles) {
           var attempt;
-          try { attempt = navigator.share({ files: [file], title: filename }); }
+          try { attempt = navigator.share({ files: [file], title: "Formwala.in", text: "Made with Formwala.in — free photo & PDF tools: " + FW_SHARE_URL, url: FW_SHARE_URL }); }
           catch (e) { shareFallback(blob, filename, statusEl); return; }
           Promise.resolve(attempt).then(function () {
             setStatus(statusEl, "Share sheet opened — pick WhatsApp or Email.");
@@ -2540,6 +2556,7 @@
               (padded ? " · file padded to reach the minimum size" : "")));
             list.appendChild(checkItem(true, "Ready to upload"));
             $("photoResult").classList.add("show");
+            fwTrack("resize_done", { exam: currentPreset.id });
             setStatus($("photoStatus"), "");
             $("photoResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
           } catch (err) {
