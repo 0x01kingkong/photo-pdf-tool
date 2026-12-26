@@ -1,5 +1,5 @@
 /* Formwala.in Service Worker — offline support + app-like caching */
-var CACHE_NAME = "formwala-v81";
+var CACHE_NAME = "formwala-v82";
 var PRECACHE_URLS = [
   "/",
   "/index.html",
@@ -59,6 +59,8 @@ var PRECACHE_URLS = [
   "/maharashtra-police-photo-size.html",
   "/gujarat-police-photo-size.html",
   "/chhattisgarh-police-photo-size.html",
+  "/goa-ssc-photo-size.html",
+  "/osssc-mlt-photo-size.html",
   "/manifest.json",
   /* CDN libraries bhi precache — pehli baar offline khule toh bhi PDF tools chalein */
   "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js",

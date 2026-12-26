@@ -1905,6 +1905,8 @@
           <a class="guide-card" href="/cmat-photo-size.html"><span>CMAT<span class="kb-pill">Photo 10–200 KB</span><span class="kb-pill">Sign 10–50 KB</span></span></a>
           <a class="guide-card" href="/nda-cds-photo-size.html"><span>NDA &amp; CDS<span class="kb-pill">Photo 20–200 KB</span><span class="kb-pill">Sign 20–100 KB</span></span></a>
           <a class="guide-card" href="/gate-photo-size.html"><span>GATE<span class="kb-pill">Photo 5–600 KB</span><span class="kb-pill">Sign 3–300 KB</span></span></a>
+          <a class="guide-card" href="/goa-ssc-photo-size.html"><span>Goa SSC<span class="kb-pill">Photo &amp; Sign under 1 MB</span></span></a>
+          <a class="guide-card" href="/osssc-mlt-photo-size.html"><span>OSSSC MLT<span class="kb-pill">Photo 20–100 KB</span><span class="kb-pill">Sign 20–50 KB</span></span></a>
           <a class="guide-card guide-wide" href="/photo-resize-guide.html"><span>Photo Resize Guide<span class="kb-pill">Step by step</span></span></a>
             </div>
           </div>
@@ -2176,6 +2178,38 @@
         { id: "signature", name: "Signature", minKB: 10, maxKB: 20,  w: 140, h: 60, signature: true, hint: "Signature: 10–20 KB, 140 × 60 px preferred. Background is cleaned to white automatically — sign on plain white paper for best results." },
         { id: "thumb",     name: "Left Thumb Impression", minKB: 20, maxKB: 50, w: 240, h: 240, dimsExact: true, thumb: true, hint: "IBPS left thumb impression: 20–50 KB, 240 × 240 px (3 × 3 cm), JPG. Background is cleaned to white automatically." },
         { id: "declaration", name: "Handwritten Declaration", minKB: 50, maxKB: 100, w: 800, h: 400, dimsExact: true, declaration: true, hint: "IBPS handwritten declaration: 50–100 KB, 800 × 400 px (10 × 5 cm), JPG. Background is cleaned to white automatically — write on plain white paper with black ink." },
+        { id: "bihar-police", name: "Bihar Police", minKB: 15, maxKB: 25, w: 413, h: 531, guide: true, hint: "Bihar Police: 15\u201325 KB, JPG, 413 \u00d7 531 px. Size taken from the Bihar Police guide page \u2014 check the latest notification before uploading." },
+        { id: "upsssc", name: "UPSSSC", minKB: 50, maxKB: 100, w: 413, h: 531, guide: true, hint: "UPSSSC: 50\u2013100 KB, JPG, 413 \u00d7 531 px. Size taken from the UPSSSC guide page \u2014 check the latest notification before uploading." },
+        { id: "delhi-police", name: "Delhi Police Signature", minKB: 10, maxKB: 20, w: 709, h: 236, signature: true, guide: true, hint: "Delhi Police Signature: 10\u201320 KB, JPG, 709 \u00d7 236 px. Size taken from the Delhi Police Signature guide page \u2014 check the latest notification before uploading." },
+        { id: "bihar-ssc", name: "Bihar SSC", minKB: 20, maxKB: 50, w: 413, h: 531, guide: true, hint: "Bihar SSC: 20\u201350 KB, JPG, 413 \u00d7 531 px. Size taken from the Bihar SSC guide page \u2014 check the latest notification before uploading." },
+        { id: "mp-police", name: "MP Police Sheet", minKB: 50, maxKB: 200, w: 1240, h: 1754, guide: true, hint: "MP Police Sheet: 50\u2013200 KB, JPG, 1240 \u00d7 1754 px. Size taken from the MP Police Sheet guide page \u2014 check the latest notification before uploading." },
+        { id: "rajasthan-police", name: "Rajasthan Police", minKB: 50, maxKB: 100, w: 413, h: 531, guide: true, hint: "Rajasthan Police: 50\u2013100 KB, JPG, 413 \u00d7 531 px. Size taken from the Rajasthan Police guide page \u2014 check the latest notification before uploading." },
+        { id: "uptet", name: "UPTET", minKB: 10, maxKB: 100, w: 413, h: 531, guide: true, hint: "UPTET: 10\u2013100 KB, JPG, 413 \u00d7 531 px. Size taken from the UPTET guide page \u2014 check the latest notification before uploading." },
+        { id: "bihar-stet", name: "Bihar STET", minKB: 80, maxKB: 200, w: 413, h: 531, guide: true, hint: "Bihar STET: 80\u2013200 KB, JPG, 413 \u00d7 531 px. Size taken from the Bihar STET guide page \u2014 check the latest notification before uploading." },
+        { id: "haryana-police", name: "Haryana Police", minKB: 20, maxKB: 50, w: 413, h: 531, guide: true, hint: "Haryana Police: 20\u201350 KB, JPG, 413 \u00d7 531 px. Size taken from the Haryana Police guide page \u2014 check the latest notification before uploading." },
+        { id: "punjab-police", name: "Punjab Police", minKB: 80, maxKB: 200, w: 413, h: 531, guide: true, hint: "Punjab Police: 80\u2013200 KB, JPG, 413 \u00d7 531 px. Size taken from the Punjab Police guide page \u2014 check the latest notification before uploading." },
+        { id: "uttarakhand-police", name: "Uttarakhand Police Signature", minKB: 10, maxKB: 50, w: 150, h: 100, signature: true, guide: true, hint: "Uttarakhand Police Signature: 10\u201350 KB, JPG, 150 \u00d7 100 px. Size taken from the Uttarakhand Police Signature guide page \u2014 check the latest notification before uploading." },
+        { id: "jharkhand-police", name: "Jharkhand Police", minKB: 20, maxKB: 50, w: 413, h: 531, guide: true, hint: "Jharkhand Police: 20\u201350 KB, JPG, 413 \u00d7 531 px. Size taken from the Jharkhand Police guide page \u2014 check the latest notification before uploading." },
+        { id: "ssc-gd", name: "SSC GD Signature", minKB: 10, maxKB: 20, w: 709, h: 236, signature: true, guide: true, hint: "SSC GD Signature: 10\u201320 KB, JPG, 709 \u00d7 236 px. Size taken from the SSC GD Signature guide page \u2014 check the latest notification before uploading." },
+        { id: "nda-cds", name: "NDA & CDS", minKB: 20, maxKB: 200, w: 413, h: 531, guide: true, hint: "NDA & CDS: 20\u2013200 KB, JPG, 413 \u00d7 531 px. Size taken from the NDA & CDS guide page \u2014 check the latest notification before uploading." },
+        { id: "gate", name: "GATE", minKB: 5, maxKB: 600, w: 413, h: 531, guide: true, hint: "GATE: 5\u2013600 KB, JPG, 413 \u00d7 531 px. Size taken from the GATE guide page \u2014 check the latest notification before uploading." },
+        { id: "west-bengal-police", name: "West Bengal Police", minKB: 10, maxKB: 50, w: 138, h: 177, guide: true, hint: "West Bengal Police: 10\u201350 KB, JPG, 138 \u00d7 177 px. Size taken from the West Bengal Police guide page \u2014 check the latest notification before uploading." },
+        { id: "assam-police", name: "Assam Police", minKB: 1, maxKB: 450, w: 413, h: 531, guide: true, hint: "Assam Police: 1\u2013450 KB, JPG, 413 \u00d7 531 px. Size taken from the Assam Police guide page \u2014 check the latest notification before uploading." },
+        { id: "odisha-police", name: "Odisha Police", minKB: 40, maxKB: 100, w: 360, h: 480, guide: true, hint: "Odisha Police: 40\u2013100 KB, JPG, 360 \u00d7 480 px. Size taken from the Odisha Police guide page \u2014 check the latest notification before uploading." },
+        { id: "tamil-nadu-police", name: "Tamil Nadu Police", minKB: 20, maxKB: 30, w: 275, h: 354, guide: true, hint: "Tamil Nadu Police: 20\u201330 KB, JPG, 275 \u00d7 354 px. Official size not confirmed \u2014 this is the guide page safe size; check your form upload screen." },
+        { id: "kerala-police", name: "Kerala Police", minKB: 1, maxKB: 30, w: 150, h: 200, guide: true, hint: "Kerala Police: 1\u201330 KB, JPG, 150 \u00d7 200 px. Size taken from the Kerala Police guide page \u2014 check the latest notification before uploading." },
+        { id: "karnataka-police", name: "Karnataka Police", minKB: 50, maxKB: 200, w: 413, h: 531, guide: true, hint: "Karnataka Police: 50\u2013200 KB, JPG, 413 \u00d7 531 px. Size taken from the Karnataka Police guide page \u2014 check the latest notification before uploading." },
+        { id: "andhra-pradesh-police", name: "Andhra Pradesh Police", minKB: 1, maxKB: 49, w: 413, h: 531, guide: true, hint: "Andhra Pradesh Police: 1\u201349 KB, JPG, 413 \u00d7 531 px. Size taken from the Andhra Pradesh Police guide page \u2014 check the latest notification before uploading." },
+        { id: "telangana-police", name: "Telangana Police Photo+Signature", minKB: 30, maxKB: 100, w: 350, h: 600, guide: true, hint: "Telangana Police Photo+Signature: 30\u2013100 KB, JPG, 350 \u00d7 600 px. Size taken from the Telangana Police Photo+Signature guide page \u2014 check the latest notification before uploading." },
+        { id: "maharashtra-police", name: "Maharashtra Police", minKB: 16, maxKB: 20, w: 160, h: 212, guide: true, hint: "Maharashtra Police: 16\u201320 KB, JPG, 160 \u00d7 212 px. Official size not confirmed \u2014 this is the guide page safe size; check your form upload screen." },
+        { id: "gujarat-police", name: "Gujarat Police", minKB: 10, maxKB: 14, w: 213, h: 295, guide: true, hint: "Gujarat Police: 10\u201314 KB, JPG, 213 \u00d7 295 px. OJAS accepts 10\u201315 KB; advertisement maximum is 15 KB." },
+        { id: "chhattisgarh-police", name: "Chhattisgarh Police", minKB: 10, maxKB: 24, w: 413, h: 531, guide: true, hint: "Chhattisgarh Police: 10\u201324 KB, JPG, 413 \u00d7 531 px. Official size not confirmed \u2014 this is the guide page safe size; check your form upload screen." },
+        { id: "cuet", name: "CUET", minKB: 80, maxKB: 120, w: 413, h: 531, guide: true, hint: "CUET: safe size 80\u2013120 KB, JPG, 413 \u00d7 531 px. Size taken from the CUET guide page \u2014 check the latest notification before uploading." },
+        { id: "cmat", name: "CMAT", minKB: 80, maxKB: 120, w: 413, h: 531, guide: true, hint: "CMAT: safe size 80\u2013120 KB, JPG, 413 \u00d7 531 px. Size taken from the CMAT guide page \u2014 check the latest notification before uploading." },
+        { id: "bpsc", name: "BPSC Signature", minKB: 1, maxKB: 15, w: 200, h: 280, signature: true, guide: true, hint: "BPSC Signature: under 20 KB, JPG. Photo is taken live in the form; Hindi and English signatures are uploaded. Size taken from the BPSC guide page." },
+        { id: "up-police", name: "UP Police Signature", minKB: 30, maxKB: 50, w: 140, h: 60, signature: true, guide: true, hint: "UP Police Signature: 30\u201350 KB, JPG, 140 \u00d7 60 px. Photo is taken live in the form \u2014 only the signature is uploaded." },
+        { id: "goa-ssc", name: "Goa SSC", minKB: 20, maxKB: 200, w: 413, h: 531, guide: true, hint: "Goa SSC: photo and signature JPG under 1 MB. Pixel size is not confirmed official \u2014 this is the guide page safe size; check your form upload screen." },
+        { id: "osssc-mlt", name: "OSSSC MLT", minKB: 20, maxKB: 100, w: 413, h: 531, guide: true, hint: "OSSSC MLT: photo 20\u2013100 KB, JPG, 413 \u00d7 531 px. Size taken from the OSSSC MLT guide page \u2014 check the latest notification before uploading." },
         { id: "custom",    name: "Custom size", minKB: 0, maxKB: 50, w: 0, h: 0, hint: "Set your own minimum and maximum size in KB below." }
       ];
       var currentPreset = PRESETS[0];
@@ -2303,7 +2337,7 @@
         var p = PRESETS[idx];
         if (tool === "checker") {
           checkerPreset = p;
-          checkerChipsBox.querySelectorAll(".chip").forEach(function (c, i) { c.setAttribute("aria-pressed", i === idx ? "true" : "false"); });
+          checkerChipsBox.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", c.dataset.presetId === p.id ? "true" : "false"); });
           $("checkerPresetHint").textContent = p.hint;
           $("checkerCustomRow").hidden = p.id !== "custom";
           if (customMatch) { $("checkerCustomMin").value = 0; $("checkerCustomMax").value = customMatch[1]; }
@@ -3556,8 +3590,9 @@
 
       var checkerChipsBox = $("checkerPresetChips");
       PRESETS.forEach(function (p, idx) {
+        if (p.guide) return;
         var b = document.createElement("button");
-        b.className = "chip"; b.textContent = p.name;
+        b.className = "chip"; b.textContent = p.name; b.dataset.presetId = p.id;
         b.setAttribute("aria-pressed", idx === 0 ? "true" : "false");
         b.addEventListener("click", function () {
           checkerPreset = p;
