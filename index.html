@@ -1924,13 +1924,32 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" integrity="sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk" crossorigin="anonymous"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" integrity="sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" integrity="sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e" crossorigin="anonymous"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" integrity="sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG" crossorigin="anonymous"></script>
     <script>
       "use strict";
-      if (window.pdfjsLib) {
-        pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+      /* pdf.js lazy load: only when a PDF tool is first touched.
+         Main script SRI + crossorigin; worker self-hosted (sha384-SnzOobpRMLXZ52iJvZm/C0fYw0OQemTXzTjIsdsfMcrCtCEe9qgzxTd3RSklO5x2). */
+      var fwPdfJsPromise = null;
+      function fwEnsurePdfJs() {
+        if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+        if (fwPdfJsPromise) return fwPdfJsPromise;
+        fwPdfJsPromise = new Promise(function (resolve, reject) {
+          var sc = document.createElement("script");
+          sc.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+          sc.integrity = "sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e";
+          sc.crossOrigin = "anonymous";
+          sc.onload = function () {
+            if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.js";
+            resolve(window.pdfjsLib);
+          };
+          sc.onerror = function () { fwPdfJsPromise = null; reject(new Error("pdf.js load failed")); };
+          document.head.appendChild(sc);
+        });
+        return fwPdfJsPromise;
       }
+      document.addEventListener("pointerdown", function (e) {
+        if (e.target.closest && e.target.closest("[data-tab],[data-cat]")) fwEnsurePdfJs().catch(function () {});
+      }, true);
 
       /* ---------- helpers ---------- */
       function $(id) { return document.getElementById(id); }
