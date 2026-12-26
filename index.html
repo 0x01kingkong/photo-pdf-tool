@@ -1921,10 +1921,6 @@
 
       <footer class="note"><a href="/about.html">About</a> &nbsp;·&nbsp; <a href="/photo-resize-guide.html">Photo Resize Guide</a> &nbsp;·&nbsp; <a href="/privacy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="/terms.html">Terms &amp; Conditions</a><br />Made by Preet Gupta</footer>
     </div>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" integrity="sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" integrity="sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" integrity="sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG" crossorigin="anonymous"></script>
     <script>
       "use strict";
       /* pdf.js lazy load: only when a PDF tool is first touched.
@@ -1935,7 +1931,7 @@
         if (fwPdfJsPromise) return fwPdfJsPromise;
         fwPdfJsPromise = new Promise(function (resolve, reject) {
           var sc = document.createElement("script");
-          sc.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+          sc.src = "/pdf.min.js";
           sc.integrity = "sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e";
           sc.crossOrigin = "anonymous";
           sc.onload = function () {
@@ -2099,7 +2095,7 @@
         if (heicLibPromise) return heicLibPromise;
         heicLibPromise = new Promise(function (res, rej) {
           var s = document.createElement("script");
-          s.src = "https://cdnjs.cloudflare.com/ajax/libs/heic2any/0.0.4/heic2any.min.js";
+          s.integrity = "sha512-VjmsArkf8Vv2yyvbXCyVxp+R3n4N2WyS1GEQ+YQxa7Hu0tx836WpY4nW9/T1W5JBmvuIsxkVH/DlHgp7NEMjDw=="; s.crossOrigin = "anonymous"; s.src = "https://cdnjs.cloudflare.com/ajax/libs/heic2any/0.0.4/heic2any.min.js";
           s.integrity = "sha384-OTofQ0MEeiSgh62havBcemCIK0gqj809wX6UA0uPISNMRnR6NZyCdGzX3SbLrgwL";
           s.crossOrigin = "anonymous";
           s.onload = function () { res(); };
@@ -5305,5 +5301,9 @@
         },true);
       })();
     </script>
-  </body>
+  <script>
+/* Deploy 2: jsPDF/pdf-lib/JSZip lazy-load (SRI) - tool khulne par hi load hon, page khulte hi nahi */
+(function(){var libs=[["jspdf","https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js","sha512-qZvrmS2ekKPF2mSznTQsxqPgnpkI4DNTlrdUmTzrDgektczlKNRRhy5X5AAOnx5S09ydFYWWNSfcEqDTTHgtNA=="],["pdflib","https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js","sha512-z8IYLHO8bTgFqj+yrPyIJnzBDf7DDhWwiEsk4sY+Oe6J2M+WQequeGS7qioI5vT6rXgVRb4K1UVQC5ER7MKzKQ=="],["jszip","https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js","sha512-XMVd28F1oH/O71fzwBnV7HucLxVwtxf26XV8P4wPk26EDxuGZ91N8bsOttmnomcCD3CS5ZMRL50H0GgOHvegtg=="]];var started={};window.fwEnsureLibs=function(){libs.forEach(function(l){if(started[l[0]])return;started[l[0]]=1;var s=document.createElement("script");s.src=l[1];s.integrity=l[2];s.crossOrigin="anonymous";s.onerror=function(){started[l[0]]=0;};document.head.appendChild(s);});};document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-tab],[data-cat]"))window.fwEnsureLibs();});var tools={resize:1,compress:1,"photo-pdf":1,merge:1,split:1,rotate:1,organize:1,sign:1,crop:1,pageno:1,unlock:1,fillform:1,aadhaar:1,extract:1,"photo-jpg":1,"pdf-jpg":1,checker:1,"crop-photo":1,date:1,signature:1,scan:1,idcard:1,batch:1,selfattest:1,enhance:1};function fromHash(){var t=(location.hash||"").replace(/^#/,"").toLowerCase().split("/")[0];if(tools[t])window.fwEnsureLibs();}window.addEventListener("hashchange",fromHash);fromHash();})();
+</script>
+</body>
 </html>
