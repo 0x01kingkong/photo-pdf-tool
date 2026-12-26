@@ -549,7 +549,7 @@
       <header class="top">
         <div class="eyebrow-row"><span class="eyebrow">★ India's Form Toolkit</span></div>
         <h1>Formwala<span class="dotin">.in</span></h1>
-        <p class="tagline">Pick your exam, drop your photo — exact size, exact KB, ready to upload. No rejection for wrong size.</p>
+        <p class="tagline">Pick your exam, drop your photo — size and KB matched to the form rules, ready to upload.</p>
         <div class="hero-demo" aria-label="Example: a 1.8 MB photo resized to 17 KB">
           <span class="demo-single">1.8 MB → 17 KB ✓ Exact KB</span>
         </div>
@@ -713,7 +713,7 @@
       <!-- ============ PANEL: RESIZE PHOTO ============ -->
       <section class="panel hidden" id="panel-photo" role="tabpanel" aria-labelledby="tab-photo">
         <h2>Resize Photo</h2>
-        <p class="sub">Pick a form, pick your photo — you get the exact size that form accepts.</p>
+        <p class="sub">Pick a form, pick your photo — you get the size and KB that form asks for.</p>
 
         <span class="field-label" style="margin-top:0">1. Which exam is this for?</span>
         <div class="chips" id="presetChips" role="group" aria-label="Exam presets"></div><input type="search" id="presetOther" placeholder="Other exams… type to search, e.g. CUET, police" aria-label="Search other exams" autocomplete="off" /><div class="suggest-box" id="presetSuggest" hidden></div>
@@ -1952,6 +1952,11 @@
         try { return (typeof currentPreset !== "undefined" && currentPreset && currentPreset.id) || "none"; }
         catch (e) { return "none"; }
       }
+      /* Tool actions: tool id only, no user data. */
+      document.addEventListener("click", function (e) {
+        var t = e.target.closest ? e.target.closest("[data-tab]") : null;
+        if (t) fwTrack("tool_action", { tool: t.getAttribute("data-tab"), exam: fwExamParam() });
+      });
       var FW_SHARE_URL = "https://formwala.in/?utm_source=formwala&utm_medium=share&utm_campaign=formwala_share";
       function downloadBlob(blob, filename) {
         fwTrack("download", { exam: fwExamParam() });
