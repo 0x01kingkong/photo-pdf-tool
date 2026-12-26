@@ -26,7 +26,7 @@ jobs:
             ('pdflib','https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js'),
             ('jszip','https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js'),
           ]
-          HEIC = 'https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js'
+          HEIC = 'https://cdnjs.cloudflare.com/ajax/libs/heic2any/0.0.4/heic2any.min.js'
           PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js'
           WORKER = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'
           pathlib.Path('pdf.min.js').write_bytes(fetch(PDFJS))
@@ -53,7 +53,6 @@ jobs:
           assert '</body>' in h
           h = h.replace('</body>', loader + '</body>', 1)
           idx.write_text(h, encoding='utf-8')
-          # All pages (incl. index): local pdf.js + SRI on external library tags/dynamic loaders (heic2any included; gtag excluded)
           heic_done = 0
           for p in sorted(pathlib.Path('.').glob('*.html')):
               t = p.read_text(encoding='utf-8')
