@@ -29,7 +29,6 @@ jobs:
           HEIC = 'https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js'
           PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js'
           WORKER = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'
-          # 1) Self-host pdf.js + worker (same version the site already used)
           pathlib.Path('pdf.min.js').write_bytes(fetch(PDFJS))
           pathlib.Path('pdf.worker.min.js').write_bytes(fetch(WORKER))
           print('pdf.min.js bytes', pathlib.Path('pdf.min.js').stat().st_size)
@@ -38,15 +37,9 @@ jobs:
           h = idx.read_text(encoding='utf-8')
           assert PDFJS in h, 'pdf.js CDN URL not found in index.html'
           h = h.replace(PDFJS, '/pdf.min.js').replace(WORKER, '/pdf.worker.min.js')
-          # 2) heic2any dynamic loader: add SRI + crossorigin
-          pat = re.compile(r'(\bs)\.src\s*=\s*"' + re.escape(HEIC) + r'";')
-          h, n = pat.subn(r'\1.integrity = "' + sri(HEIC) + r'"; \1.crossOrigin = "anonymous"; \1.src = "' + HEIC + '";', h)
-          assert n == 1, f'heic2any loader replacements={n}'
-          # 3) Remove eager CDN script tags for jspdf/pdf-lib/jszip
           for name, url in LIBS:
               h, n = re.subn(r'\s*<script src="' + re.escape(url) + r'"[^>]*></script>', '', h)
               assert n == 1, f'eager tag {name} replacements={n}'
-          # 4) Insert lazy loader before </body>: loads libs (with SRI) only when a tool is opened
           entries = ','.join('["%s","%s","%s"]' % (name, url, sri(url)) for name, url in LIBS)
           loader = ('<script>\n/* Deploy 2: jsPDF/pdf-lib/JSZip lazy-load (SRI) - tool khulne par hi load hon, page khulte hi nahi */\n'
             '(function(){var libs=[' + entries + '];var started={};'
@@ -60,10 +53,9 @@ jobs:
           assert '</body>' in h
           h = h.replace('</body>', loader + '</body>', 1)
           idx.write_text(h, encoding='utf-8')
-          # 5) Other pages: local pdf.js + SRI on any external library script tag / dynamic loader (gtag excluded - it is not a versioned library)
+          # All pages (incl. index): local pdf.js + SRI on external library tags/dynamic loaders (heic2any included; gtag excluded)
+          heic_done = 0
           for p in sorted(pathlib.Path('.').glob('*.html')):
-              if p.name == 'index.html':
-                  continue
               t = p.read_text(encoding='utf-8')
               orig = t
               t = t.replace(PDFJS, '/pdf.min.js').replace(WORKER, '/pdf.worker.min.js')
@@ -73,18 +65,22 @@ jobs:
                       return m.group(0)
                   print('SRI tag', p.name, url)
                   return '<script' + attrs + ' integrity="' + sri(url) + '" crossorigin="anonymous">'
-              t = re.sub(r'<script([^>]*src="(https://[^"]+)"[^>]*)>', tag_sub, t)
+              t = re.sub(r'<script([^>]*src=["\'](https://[^"\']+)["\'][^>]*)>', tag_sub, t)
               def dyn_sub(m):
+                  global heic_done
                   var, url = m.group(1), m.group(2)
                   if 'googletagmanager' in url:
                       return m.group(0)
                   print('SRI dynamic', p.name, url)
+                  if url == HEIC:
+                      heic_done += 1
                   return '%s.integrity = "%s"; %s.crossOrigin = "anonymous"; %s' % (var, sri(url), var, m.group(0))
-              t = re.sub(r'\b(\w+)\.src\s*=\s*"(https://[^"]+)"', dyn_sub, t)
+              t = re.sub(r'\b(\w+)\.src\s*=\s*["\'](https://[^"\']+)["\']', dyn_sub, t)
               if t != orig:
                   p.write_text(t, encoding='utf-8')
                   print('updated', p.name)
-          # 6) sw.js: cache v87 -> v88, precache local pdf.js/worker, drop eager CDN library precache (lazy now; fetch handler still caches them on first tool use)
+          print('heic SRI insertions', heic_done)
+          assert heic_done >= 1, 'heic2any loader not found in any html'
           swp = pathlib.Path('sw.js')
           sw = swp.read_text(encoding='utf-8')
           assert 'formwala-v87' in sw, 'CACHE_NAME v87 not found'
@@ -95,12 +91,11 @@ jobs:
           assert ('"' + PDFJS + '",') in sw and ('"' + WORKER + '",') in sw
           sw = sw.replace('"' + PDFJS + '",', '"/pdf.min.js",').replace('"' + WORKER + '",', '"/pdf.worker.min.js",')
           swp.write_text(sw, encoding='utf-8')
-          # 7) Verify
           h = idx.read_text(encoding='utf-8'); sw = swp.read_text(encoding='utf-8')
           assert 'cdnjs.cloudflare.com/ajax/libs/pdf.js' not in h, 'pdf.js CDN still in index'
           assert '/pdf.min.js' in h and '/pdf.worker.min.js' in h
           assert '<script src="https://cdnjs' not in h, 'eager CDN tag still in index'
-          assert 'fwEnsureLibs' in h and sri(HEIC) in h
+          assert 'fwEnsureLibs' in h
           for name, url in LIBS:
               assert url in h and sri(url) in h, name
           assert 'formwala-v88' in sw and 'formwala-v87' not in sw
