@@ -1699,6 +1699,7 @@
       <section class="panel hidden" id="panel-croppdf" role="tabpanel" aria-labelledby="tab-croppdf">
         <h2>Crop PDF</h2>
         <p class="sub">Trim extra white margins from every page of a PDF.</p>
+        <p class="hint"><strong>Privacy note:</strong> cropping hides the trimmed area, it does not delete it — hidden text can still be recovered from the file. Do not use crop to hide Aadhaar, ID or other secret details.</p>
         <div class="drop" id="cpDrop" role="button" tabindex="0">
           <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
           <span class="big">Tap to choose a PDF</span>
@@ -2278,7 +2279,7 @@ Made by Preet Gupta</footer>
         renderPresetUI();
         $("presetHint").textContent = shortHint(p);
         $("customSizeRow").hidden = p.id !== "custom";
-        if (isSigPreset(p)) setWhiteBg(true);
+        setWhiteBg(!!isSigPreset(p));
         updatePresetExtra(p); hidePhotoResult();
         if (scroll !== false) { var drop=$("photoDrop"); if(drop&&drop.scrollIntoView) drop.scrollIntoView({behavior:"smooth",block:"center"}); }
       }
@@ -2401,7 +2402,7 @@ Made by Preet Gupta</footer>
           $("presetHint").textContent = shortHint(p);
           $("customSizeRow").hidden = p.id !== "custom";
           if (customMatch) { $("customMin").value = 0; $("customMax").value = customMatch[1]; }
-          if (p.signature || p.thumb || p.declaration) setWhiteBg(true);
+          setWhiteBg(!!(p.signature || p.thumb || p.declaration));
           updatePresetExtra(p);
         }
       }
@@ -2532,8 +2533,8 @@ Made by Preet Gupta</footer>
             var best = null;
             var scaleSteps = [1, 0.8, 0.62, 0.48, 0.36, 0.27, 0.2];
             for (var s = 0; s < scaleSteps.length && !best; s++) {
-              var w = Math.max(60, Math.round(targetW * scaleSteps[s]));
-              var h = Math.max(60, Math.round(targetH * scaleSteps[s]));
+              var w = Math.max(20, Math.round(targetW * scaleSteps[s]));
+              var h = Math.max(20, Math.round(targetH * scaleSteps[s]));
               var canvas = drawToCanvas(w, h);
               var lo = 0.05, hi = 0.95, candidate = null;
               for (var i = 0; i < 9; i++) {
@@ -2554,7 +2555,7 @@ Made by Preet Gupta</footer>
             var padded = false;
             if (minBytes > 0 && finalBlob.size < minBytes) {
               var buf = await finalBlob.arrayBuffer();
-              var paddedBuf = padJpeg(buf, minBytes + 40);
+              var paddedBuf = padJpeg(buf, Math.min(minBytes + 40, maxBytes));
               finalBlob = new Blob([paddedBuf], { type: "image/jpeg" });
               padded = true;
               try {
@@ -2592,7 +2593,7 @@ Made by Preet Gupta</footer>
             list.appendChild(checkItem(dimsMatch, "Dimensions " + best.w + " × " + best.h + " px" +
               (dimsMatch ? "" : " — smaller than the form size " + currentPreset.w + " × " + currentPreset.h + " px, a strict form may reject it") +
               (padded ? " · file padded to reach the minimum size" : "")));
-            list.appendChild(checkItem(true, "Ready to upload"));
+            list.appendChild(checkItem(inRange && dimsMatch, (inRange && dimsMatch) ? "Ready to upload" : "Check the warnings above before uploading"));
             $("photoResult").classList.add("show");
             fwTrack("resize_done", { exam: currentPreset.id });
             setStatus($("photoStatus"), "");
@@ -3351,7 +3352,7 @@ Made by Preet Gupta</footer>
                 el.style.width = "22px"; el.style.height = "22px";
                 el.checked = field.isChecked();
               } else if (field instanceof PDFLib.PDFDropdown || field instanceof PDFLib.PDFOptionList) {
-                kind = "select";
+                kind = (field instanceof PDFLib.PDFOptionList) ? "optionlist" : "select";
                 el = document.createElement("select");
                 var blank = document.createElement("option"); blank.value = ""; blank.textContent = "— choose —";
                 el.appendChild(blank);
@@ -3412,13 +3413,16 @@ Made by Preet Gupta</footer>
                   if (item.el.checked) { cb.check(); filled++; } else cb.uncheck();
                 } else if (item.kind === "select") {
                   if (item.el.value) { form.getDropdown(item.name).select(item.el.value); filled++; }
+                } else if (item.kind === "optionlist") {
+                  if (item.el.value) { form.getOptionList(item.name).select(item.el.value); filled++; }
                 } else if (item.kind === "radio") {
                   if (item.el.value) { form.getRadioGroup(item.name).select(item.el.value); filled++; }
                 }
               } catch (e) { /* one bad field should not stop the rest */ }
             });
             try { form.updateFieldAppearances(); } catch (e) {}
-            if ($("fillFlatten").checked) { try { form.flatten(); } catch (e) {} }
+            var flattened = false;
+            if ($("fillFlatten").checked) { try { form.flatten(); flattened = true; } catch (e) { flattened = false; } }
             var bytes = await doc.save();
             fillBlob = new Blob([bytes], { type: "application/pdf" });
             $("fillCount").textContent = filled + (filled === 1 ? " field" : " fields");
@@ -3428,8 +3432,8 @@ Made by Preet Gupta</footer>
             list.appendChild(checkItem(filled > 0, filled > 0
               ? "Answers written into the PDF — open it once and check every field before sending"
               : "No field was filled — type your answers above first"));
-            list.appendChild(checkItem(true, $("fillFlatten").checked
-              ? "Answers are locked (flattened), so they cannot be changed by mistake"
+            list.appendChild(checkItem(!$("fillFlatten").checked || flattened, $("fillFlatten").checked
+              ? (flattened ? "Answers are locked (flattened), so they cannot be changed by mistake" : "Locking failed — answers may still be editable, check before sending")
               : "Answers stay editable in the downloaded copy"));
             $("fillResult").classList.add("show");
             setStatus($("fillStatus"), "");
@@ -3758,7 +3762,7 @@ Made by Preet Gupta</footer>
           $("customMin").value = $("checkerCustomMin").value;
           $("customMax").value = $("checkerCustomMax").value;
         }
-        if (checkerPreset.signature || checkerPreset.thumb || checkerPreset.declaration) setWhiteBg(true);
+        setWhiteBg(!!(checkerPreset.signature || checkerPreset.thumb || checkerPreset.declaration));
         updatePresetExtra(checkerPreset);
         photoFile = checkerFile;
         photoImg = checkerImg;
@@ -4566,6 +4570,7 @@ Made by Preet Gupta</footer>
             var a = parseInt(m[1], 10), b = parseInt(m[2], 10);
             if (isNaN(a) || isNaN(b)) continue;
             if (a > b) { var tmp = a; a = b; b = tmp; }
+            a = Math.max(1, a); b = Math.min(maxPage, b);
             for (var p = a; p <= b; p++) {
               if (p >= 1 && p <= maxPage && !seen[p]) { seen[p] = 1; out.push(p - 1); }
             }

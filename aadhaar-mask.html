@@ -59,6 +59,7 @@ footer.note{margin-top:26px;color:var(--muted);font-size:13.5px;text-align:cente
 
 <section class="panel" id="tool"><h2>Hide the first 8 digits</h2>
 <p>Choose a photo of your Aadhaar card, then drag your finger over the first 8 digits to cover them with a black box. Only the last 4 digits should stay visible. You can draw more boxes over anything else you want to hide. Nothing is uploaded; it is done inside your phone browser.</p>
+<p><strong>Important:</strong> also draw a black box over the QR code on the card — the QR code contains your full Aadhaar number. Masking only the digits is not enough.</p>
 <p><strong>Please note:</strong> masking is manual — the tool does not find the number by itself. Check the downloaded file carefully before sharing it.</p>
 <label class="f" for="photo">Aadhaar or document photo</label>
 <input type="file" id="photo" accept="image/*" />
@@ -145,7 +146,7 @@ function render(){
   if(drag)ctx.fillRect(drag.x,drag.y,drag.w,drag.h);
   $('undo').disabled=!boxes.length;$('clear').disabled=!boxes.length;$('dlJpg').disabled=!boxes.length;$('dlPdf').disabled=!boxes.length;
 }
-function pos(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height};}
+function pos(e){const r=cv.getBoundingClientRect();return{x:Math.max(0,Math.min(cv.width,(e.clientX-r.left)*cv.width/r.width)),y:Math.max(0,Math.min(cv.height,(e.clientY-r.top)*cv.height/r.height))};}
 cv.addEventListener('pointerdown',e=>{if(!img)return;cv.setPointerCapture(e.pointerId);const p=pos(e);drag={x:p.x,y:p.y,w:0,h:0,sx:p.x,sy:p.y};});
 cv.addEventListener('pointermove',e=>{if(!drag)return;const p=pos(e);drag.x=Math.min(drag.sx,p.x);drag.y=Math.min(drag.sy,p.y);drag.w=Math.abs(p.x-drag.sx);drag.h=Math.abs(p.y-drag.sy);render();});
 cv.addEventListener('pointercancel',()=>{drag=null;render();});
