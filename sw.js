@@ -75,8 +75,8 @@ var PRECACHE_URLS = [
   "/pan-card-photo-size.html",
   "/pspcl-clerk-photo-size.html",
   "/nlc-je-trainee-photo-size.html",
-  "/up-police-si-photo-size.html",
   "/manifest.json",
+  "/favicon.svg",
   /* CDN libraries bhi precache — pehli baar offline khule toh bhi PDF tools chalein */
   "/pdf.min.js",
   "/pdf.worker.min.js",
