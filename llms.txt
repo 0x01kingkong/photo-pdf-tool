@@ -35,6 +35,8 @@
 - [Extract Images from PDF](https://formwala.in/extract-images.html): Take the photos stored inside a PDF out as JPG files or one ZIP.
 
 ## Form guides
+- [Police Photo & Signature Size — All State Guides](https://formwala.in/police-photo-size.html): Hub page linking all 20 state police guides plus SSC GD, with each photo/signature size summary.
+- [Banking Exam Photo Size — IBPS, SBI, OICL, UIIC](https://formwala.in/banking-exam-photo-size.html): Hub page linking banking (IBPS/SBI) and insurance (OICL AO, UIIC Assistant) photo guides.
 - [SSC Photo & Signature Size](https://formwala.in/ssc-photo-size.html)
 - [Railway Photo & Signature Size](https://formwala.in/railway-photo-size.html)
 - [Banking Photo Size](https://formwala.in/banking-photo-size.html)

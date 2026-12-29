@@ -90,6 +90,8 @@ var PRECACHE_URLS = [
   "/crop-pdf.html",
   "/page-numbers.html",
   "/self-attested.html",
+  "/police-photo-size.html",
+  "/banking-exam-photo-size.html",
   "/llms.txt",
 ];
 
