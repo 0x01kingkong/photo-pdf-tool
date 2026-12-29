@@ -6,6 +6,7 @@
 - [Resize Photo](https://formwala.in/#photo): Resize photo and signature to exact KB and pixel size for SSC, Railway, Banking, UPSC, NEET, JEE, CTET, Agniveer, UP Police, BPSC and Passport forms. Batch resize for many photos at once.
 - [Photo Checker](https://formwala.in/#photo-checker): Check if a photo matches a form's size and format before uploading.
 - [Photo to PDF](https://formwala.in/#photo-to-pdf): Make one PDF from photos.
+- [JPG to PDF](https://formwala.in/jpg-to-pdf.html): Convert one or many JPG photos into a single PDF (A4 or fit-to-photo page), in the browser.
 - [Merge PDF](https://formwala.in/merge-pdf.html): Join PDF files into one.
 - [Compress PDF](https://formwala.in/compress-pdf.html): Reduce PDF file size for form uploads.
 - [Compress PDF to 100 KB](https://formwala.in/compress-pdf-100kb.html): Shrink a PDF under a 100 KB form limit.

@@ -84,6 +84,7 @@ var PRECACHE_URLS = [
   "/split-pdf.html",
   "/rotate-pdf.html",
   "/pdf-to-jpg.html",
+  "/jpg-to-pdf.html",
   "/organize-pdf.html",
   "/sign-pdf.html",
   "/crop-pdf.html",
