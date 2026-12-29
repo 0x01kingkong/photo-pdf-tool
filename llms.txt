@@ -8,6 +8,8 @@
 - [Photo to PDF](https://formwala.in/#photo-to-pdf): Make one PDF from photos.
 - [Merge PDF](https://formwala.in/merge-pdf.html): Join PDF files into one.
 - [Compress PDF](https://formwala.in/compress-pdf.html): Reduce PDF file size for form uploads.
+- [Compress PDF to 100 KB](https://formwala.in/compress-pdf-100kb.html): Shrink a PDF under a 100 KB form limit.
+- [Photo Resize 100 KB](https://formwala.in/photo-resize-100kb.html): Resize a photo under 100 KB JPG.
 - [Split PDF](https://formwala.in/split-pdf.html): Take out selected pages from a PDF.
 - [Rotate PDF](https://formwala.in/rotate-pdf.html): Turn sideways pages straight.
 - [PDF to JPG](https://formwala.in/pdf-to-jpg.html): Convert PDF pages to JPG images.

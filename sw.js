@@ -1,5 +1,5 @@
 /* Formwala.in Service Worker — offline support + app-like caching */
-var CACHE_NAME = "formwala-v97";
+var CACHE_NAME = "formwala-v98";
 var PRECACHE_URLS = [
   "/",
   "/index.html",
@@ -18,6 +18,8 @@ var PRECACHE_URLS = [
   "/terms.html",
   "/merge-pdf.html",
   "/compress-pdf.html",
+  "/compress-pdf-100kb.html",
+  "/photo-resize-100kb.html",
   "/signature-resize-20kb.html",
   "/photo-resize-50kb.html",
   "/photo-resize-20kb.html",
