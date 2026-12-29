@@ -2283,7 +2283,9 @@
       }
       function renderPresetUI(){
         chipsBox.innerHTML="";
-        TOP_EXAMS.forEach(function(id){
+        var ids=TOP_EXAMS.slice();
+        if(currentPreset&&ids.indexOf(currentPreset.id)===-1)ids.push(currentPreset.id);
+        ids.forEach(function(id){
           var p=null; PRESETS.forEach(function(x){if(x.id===id)p=x;}); if(!p)return;
           var b=document.createElement("button"); b.className="chip"; b.type="button";
           b.textContent=(p.id==="ssc"||p.id==="railway")?p.name:p.name.replace(" Signature","");
@@ -2394,6 +2396,7 @@
         } else {
           currentPreset = p;
           presetMode = isSigPreset(p) ? "signature" : "photo"; renderPresetUI();
+          if(TOP_EXAMS.indexOf(p.id)===-1)$("presetOther").value=p.name;
           $("presetHint").textContent = shortHint(p);
           $("customSizeRow").hidden = p.id !== "custom";
           if (customMatch) { $("customMin").value = 0; $("customMax").value = customMatch[1]; }
