@@ -21,6 +21,7 @@ var PRECACHE_URLS = [
   "/compress-pdf-100kb.html",
   "/photo-resize-100kb.html",
   "/signature-resize-20kb.html",
+  "/signature-resize-10kb.html",
   "/photo-resize-50kb.html",
   "/photo-resize-20kb.html",
   "/ssc-signature-resize.html",

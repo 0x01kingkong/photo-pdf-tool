@@ -21,6 +21,7 @@
 - [Photo Resize 20 KB](https://formwala.in/photo-resize-20kb.html)
 - [Photo Resize 50 KB](https://formwala.in/photo-resize-50kb.html)
 - [Signature Resize 20 KB](https://formwala.in/signature-resize-20kb.html)
+- [Signature Resize 10 KB](https://formwala.in/signature-resize-10kb.html): Signature JPG under 10 KB for forms with 10 KB maximum (e.g. PAN Card DSC route). Preset signature-10kb stays under 9 KB.
 - [SSC Signature Resize](https://formwala.in/ssc-signature-resize.html)
 
 - [Scan Enhance](https://formwala.in/scan-enhance.html): Clean a grey or dark document photo — whiten paper, contrast, black and white mode, download JPG or PDF.

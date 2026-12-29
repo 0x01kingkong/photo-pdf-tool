@@ -1945,8 +1945,7 @@ Made by Preet Gupta</footer>
           sc.integrity = "sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e";
           sc.crossOrigin = "anonymous";
           sc.onload = function () {
-            if (!window.pdfjsLib) { fwPdfJsPromise = null; reject(new Error("pdf.js load failed")); return; }
-            pdfjsLib.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.js";
+            if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.js";
             resolve(window.pdfjsLib);
           };
           sc.onerror = function () { fwPdfJsPromise = null; reject(new Error("pdf.js load failed")); };
@@ -1954,7 +1953,6 @@ Made by Preet Gupta</footer>
         });
         return fwPdfJsPromise;
       }
-      window.fwEnsurePdfJs = fwEnsurePdfJs;
       document.addEventListener("pointerdown", function (e) {
         if (e.target.closest && e.target.closest("[data-tab],[data-cat]")) fwEnsurePdfJs().catch(function () {});
       }, true);
@@ -2224,6 +2222,7 @@ Made by Preet Gupta</footer>
         { id: "agniveer",  name: "Agniveer",  minKB: 10, maxKB: 20, w: 276, h: 354, hint: "Indian Army Agniveer photo: 10\u201320 KB, JPG, scanned passport size photo, recent, face clearly visible. The Army does not fix a pixel size \u2014 this preset uses a passport shape. If your form shows a different range under the upload box, use Custom size." },
         { id: "agniveer-signature", name: "Agniveer Signature", minKB: 5, maxKB: 10, w: 350, h: 150, signature: true, hint: "Indian Army Agniveer signature: 5\u201310 KB, JPG, scanned signature in your normal running handwriting. Background is cleaned to white automatically \u2014 sign on plain white paper with a black or blue pen." },
         { id: "signature", name: "Signature", minKB: 10, maxKB: 20,  w: 140, h: 60, signature: true, hint: "Signature: 10–20 KB, 140 × 60 px preferred. Background is cleaned to white automatically — sign on plain white paper for best results." },
+        { id: "signature-10kb", name: "Signature 10 KB", minKB: 1, maxKB: 9,  w: 354, h: 157, signature: true, hint: "Signature under 10 KB, JPG — for forms with a 10 KB maximum like PAN Card (DSC route). Check your notification: some forms need minimum 10 KB, this file will be rejected there. Background is cleaned to white automatically." },
         { id: "thumb",     name: "Left Thumb Impression", minKB: 20, maxKB: 50, w: 240, h: 240, dimsExact: true, thumb: true, hint: "IBPS left thumb impression: 20–50 KB, 240 × 240 px (3 × 3 cm), JPG. Background is cleaned to white automatically." },
         { id: "declaration", name: "Handwritten Declaration", minKB: 50, maxKB: 100, w: 800, h: 400, dimsExact: true, declaration: true, hint: "IBPS handwritten declaration: 50–100 KB, 800 × 400 px (10 × 5 cm), JPG. Background is cleaned to white automatically — write on plain white paper with black ink." },
         { id: "bihar-police", name: "Bihar Police", minKB: 15, maxKB: 25, w: 413, h: 531, guide: true, hint: "Bihar Police: 15\u201325 KB, JPG, 413 \u00d7 531 px. Size taken from the Bihar Police guide page \u2014 check the latest notification before uploading." },
@@ -2424,10 +2423,8 @@ Made by Preet Gupta</footer>
 
       function hidePhotoResult() { $("photoResult").classList.remove("show"); photoResultBlob = null; }
 
-      var photoSeq = 0;
       wireDrop($("photoDrop"), $("photoInput"));
       $("photoInput").addEventListener("change", function () {
-        var myPhoto = ++photoSeq;
         var f = this.files && this.files[0];
         if (!f) return;
         if (!isImageFile(f)) { setStatus($("photoStatus"), "That is not an image file. Please choose a JPG, PNG or HEIC photo.", true); return; }
@@ -2436,7 +2433,6 @@ Made by Preet Gupta</footer>
         if (oldPrev && oldPrev.indexOf("blob:") === 0) URL.revokeObjectURL(oldPrev);
         if (isHeicFile(f)) setStatus($("photoStatus"), "Converting HEIC photo…");
         loadUsableImage(f).then(function (loaded) {
-          if (myPhoto !== photoSeq) { URL.revokeObjectURL(loaded.url); return; }
           var img = loaded.img, url = loaded.url;
           photoImg = img;
           $("photoPreviewImg").src = url;
@@ -2522,7 +2518,6 @@ Made by Preet Gupta</footer>
 
       $("photoGo").addEventListener("click", function () {
         if (!photoImg || !photoFile) return;
-        var myGo = ++photoSeq; var goFile = photoFile; var goPreset = currentPreset;
         var btn = $("photoGo");
         btn.disabled = true;
         setStatus($("photoStatus"), "Working…");
@@ -2582,13 +2577,12 @@ Made by Preet Gupta</footer>
               }
             }
 
-            if (myGo !== photoSeq) return;
             photoResultBlob = finalBlob;
-            var base = (goFile.name || "photo").replace(/\.[^.]+$/, "");
-            photoResultName = base + "-" + goPreset.id + ".jpg";
+            var base = (photoFile.name || "photo").replace(/\.[^.]+$/, "");
+            photoResultName = base + "-" + currentPreset.id + ".jpg";
             $("photoDocName").value = photoResultName.replace(/\.jpg$/i, "");
             setImgSrc($("photoResultImg"), finalBlob);
-            $("photoBeforeSize").textContent = fmtBytes(goFile.size);
+            $("photoBeforeSize").textContent = fmtBytes(photoFile.size);
             $("photoAfterSize").textContent = fmtBytes(finalBlob.size);
 
             var list = $("photoChecklist");
@@ -2599,13 +2593,13 @@ Made by Preet Gupta</footer>
               (range.minKB > 0 ? "inside the " + range.minKB + "–" + range.maxKB + " KB range" : "under the " + range.maxKB + " KB limit") +
               (inRange ? "" : " (could not fit the range exactly)")));
             list.appendChild(checkItem(true, "Format JPG — accepted by every form"));
-            var dimsMatch = !goPreset.dimsExact || (best.w === goPreset.w && best.h === goPreset.h);
+            var dimsMatch = !currentPreset.dimsExact || (best.w === currentPreset.w && best.h === currentPreset.h);
             list.appendChild(checkItem(dimsMatch, "Dimensions " + best.w + " × " + best.h + " px" +
-              (dimsMatch ? "" : " — smaller than the form size " + goPreset.w + " × " + goPreset.h + " px, a strict form may reject it") +
+              (dimsMatch ? "" : " — smaller than the form size " + currentPreset.w + " × " + currentPreset.h + " px, a strict form may reject it") +
               (padded ? " · file padded to reach the minimum size" : "")));
             list.appendChild(checkItem(inRange && dimsMatch, (inRange && dimsMatch) ? "Ready to upload" : "Check the warnings above before uploading"));
             $("photoResult").classList.add("show");
-            fwTrack("resize_done", { exam: goPreset.id });
+            fwTrack("resize_done", { exam: currentPreset.id });
             setStatus($("photoStatus"), "");
             $("photoResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
           } catch (err) {
@@ -2809,7 +2803,7 @@ Made by Preet Gupta</footer>
       });
       $("compressGo").addEventListener("click", function () {
         if (!compressFile) return;
-        if (!window.pdfjsLib || !window.jspdf) { fwEnsurePdfJs().catch(function () {}); setStatus($("compressStatus"), "PDF libraries are still loading. Check your connection and try again.", true); return; }
+        if (!window.pdfjsLib || !window.jspdf) { setStatus($("compressStatus"), "PDF libraries are still loading. Check your connection and try again.", true); return; }
         var btn = $("compressGo"); btn.disabled = true;
         (async function () {
           try {
@@ -3812,11 +3806,9 @@ Made by Preet Gupta</footer>
       /* ================================================================
          9) SCAN DOCUMENT
       ================================================================ */
-      var scanStream = null, scanPages = [], scanBlob = null, scanOpenSeq = 0;
+      var scanStream = null, scanPages = [], scanBlob = null;
 
       function stopScanCamera() {
-        scanOpenSeq++;
-        var ob = $("scanOpen"); if (ob) ob.disabled = false;
         if (scanStream) { scanStream.getTracks().forEach(function (t) { t.stop(); }); scanStream = null; }
         var v = $("scanVideo");
         if (v) v.srcObject = null;
@@ -3827,7 +3819,6 @@ Made by Preet Gupta</footer>
         if (clo) clo.disabled = true;
       }
       window.addEventListener("pagehide", stopScanCamera);
-      document.addEventListener("visibilitychange", function () { if (document.hidden) stopScanCamera(); });
 
       function renderScanList() {
         var list = $("scanList");
@@ -3859,9 +3850,7 @@ Made by Preet Gupta</footer>
 
       /* Also make scan pages from gallery photos — works where the camera cannot open (for example, a site opened inside an app). */
       $("scanPickBtn").addEventListener("click", function () { $("scanPick").click(); });
-      var scanPickSeq = 0;
       $("scanPick").addEventListener("change", function () {
-        var myPick = ++scanPickSeq;
         var files = Array.prototype.slice.call(this.files || []);
         if (!files.length) return;
         var added = 0;
@@ -3871,7 +3860,6 @@ Made by Preet Gupta</footer>
           chain = chain.then(function () {
             if (isHeicFile(f)) setStatus($("scanStatus"), "Converting HEIC photo…");
             return loadUsableImage(f).then(function (loaded) {
-            if (myPick !== scanPickSeq) { URL.revokeObjectURL(loaded.url); return; }
             var im = loaded.img, url = loaded.url;
             var maxSide = 1600, r = Math.min(1, maxSide / Math.max(im.naturalWidth, im.naturalHeight));
             var canvas = document.createElement("canvas");
@@ -3897,8 +3885,6 @@ Made by Preet Gupta</footer>
           setStatus($("scanStatus"), "The camera cannot open in this browser. Tap \"Choose photos from gallery\" below to make a PDF from a photo.", true);
           return;
         }
-        var myScan = ++scanOpenSeq;
-        $("scanOpen").disabled = true;
         setStatus($("scanStatus"), "Opening camera…");
         var rear = navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
         var anyCam = function () { return navigator.mediaDevices.getUserMedia({ video: true, audio: false }); };
@@ -3906,9 +3892,7 @@ Made by Preet Gupta</footer>
           if (err && (err.name === "OverconstrainedError" || err.name === "NotFoundError")) return anyCam();
           throw err;
         }).then(function (stream) {
-          if (myScan !== scanOpenSeq) { stream.getTracks().forEach(function (t) { t.stop(); }); return; }
           scanStream = stream;
-          $("scanOpen").disabled = false;
           var v = $("scanVideo");
           v.srcObject = stream;
           $("scanBox").classList.add("on");
@@ -3916,8 +3900,6 @@ Made by Preet Gupta</footer>
           $("scanClose").disabled = false;
           setStatus($("scanStatus"), "Camera is on — keep the document in the frame and tap Capture Page.");
         }).catch(function (err) {
-          if (myScan !== scanOpenSeq) return;
-          $("scanOpen").disabled = false;
           var msg = "Camera did not open.";
           if (err && err.name === "NotAllowedError") msg = "Camera permission was not given — allow camera in browser settings and try again.";
           else if (err && (err.name === "NotFoundError" || err.name === "OverconstrainedError")) msg = "No camera was found on this device — tap \"Choose photos from gallery\" to make a PDF from a photo.";
@@ -3983,7 +3965,7 @@ Made by Preet Gupta</footer>
       /* ================================================================
          10) PDF TO JPG — turn every PDF page into a JPG image
       ================================================================ */
-      var pdf2jpgFile = null, pdf2jpgPages = [], pdf2jpgQuality = "medium", pdf2jpgSeq = 0;
+      var pdf2jpgFile = null, pdf2jpgPages = [], pdf2jpgQuality = "medium";
       var PDF2JPG_SCALES = { low: 1.0, medium: 1.5, high: 2.0 };
       var PDF2JPG_QUALITY = { low: 0.65, medium: 0.82, high: 0.92 };
 
@@ -3997,7 +3979,6 @@ Made by Preet Gupta</footer>
 
       wireDrop($("pdf2jpgDrop"), $("pdf2jpgInput"));
       $("pdf2jpgInput").addEventListener("change", function () {
-        pdf2jpgSeq++;
         var f = this.files && this.files[0];
         if (!f) return;
         if (!isPdfFile(f)) { setStatus($("pdf2jpgStatus"), "Choose a PDF file only — this is not a PDF.", true); this.value = ""; return; }
@@ -4011,22 +3992,18 @@ Made by Preet Gupta</footer>
 
       $("pdf2jpgGo").addEventListener("click", function () {
         if (!pdf2jpgFile) return;
-        if (!window.JSZip) { setStatus($("pdf2jpgStatus"), "PDF libraries are still loading. Check your connection and try again.", true); return; }
+        if (!window.pdfjsLib || !window.JSZip) { setStatus($("pdf2jpgStatus"), "PDF libraries are still loading. Check your connection and try again.", true); return; }
         var btn = $("pdf2jpgGo"); btn.disabled = true;
         pdf2jpgPages = [];
-        var myPdfSeq = ++pdf2jpgSeq; var myPdfFile = pdf2jpgFile;
         (async function () {
           try {
-            await fwEnsurePdfJs();
-            if (myPdfSeq !== pdf2jpgSeq) return;
-            var buf = await myPdfFile.arrayBuffer();
+            var buf = await pdf2jpgFile.arrayBuffer();
             var pdf = await pdfjsLib.getDocument({ data: buf }).promise;
             var scale = PDF2JPG_SCALES[pdf2jpgQuality];
             var q = PDF2JPG_QUALITY[pdf2jpgQuality];
-            var baseName = (myPdfFile.name || "document").replace(/\.[^.]+$/, "");
+            var baseName = (pdf2jpgFile.name || "document").replace(/\.[^.]+$/, "");
             for (var p = 1; p <= pdf.numPages; p++) {
-              if (myPdfSeq !== pdf2jpgSeq) return;
-              setStatus($("pdf2jpgStatus"), "Working on page " + p + " of " + pdf.numPages + "…" + (p === 1 ? bigPdfWarning(myPdfFile, pdf.numPages) : (pdf.numPages > 30 ? " This is a big PDF, it will take some time." : "")));
+              setStatus($("pdf2jpgStatus"), "Working on page " + p + " of " + pdf.numPages + "…" + (p === 1 ? bigPdfWarning(pdf2jpgFile, pdf.numPages) : (pdf.numPages > 30 ? " This is a big PDF, it will take some time." : "")));
               var page = await pdf.getPage(p);
               var viewport = page.getViewport({ scale: scale });
               var canvas = document.createElement("canvas");
@@ -4332,7 +4309,7 @@ Made by Preet Gupta</footer>
         $("rotMetaSize").textContent = fmtBytes(f.size);
 
         if (isPdf) {
-          if (!window.pdfjsLib) { fwEnsurePdfJs().catch(function () {}); setStatus($("rotStatus"), "PDF library is still loading. Try again in a moment.", true); return; }
+          if (!window.pdfjsLib) { setStatus($("rotStatus"), "PDF library is still loading. Try again in a moment.", true); return; }
           setStatus($("rotStatus"), "Reading PDF…");
           (async function () {
             try {
@@ -5037,10 +5014,8 @@ Made by Preet Gupta</footer>
         });
       });
 
-      var psSeq = 0;
       wireDrop($("psDrop"), $("psInput"));
       $("psInput").addEventListener("change", function () {
-        var myPs = ++psSeq;
         var f = this.files && this.files[0];
         if (!f) return;
         if (!isImageFile(f)) { setStatus($("psStatus"), "That is not an image file. Please choose a JPG, PNG or HEIC photo.", true); return; }
@@ -5049,7 +5024,6 @@ Made by Preet Gupta</footer>
         if (oldPrev && oldPrev.indexOf("blob:") === 0) URL.revokeObjectURL(oldPrev);
         if (isHeicFile(f)) setStatus($("psStatus"), "Converting HEIC photo…");
         loadUsableImage(f).then(function (loaded) {
-          if (myPs !== psSeq) { URL.revokeObjectURL(loaded.url); return; }
           psImg = loaded.img;
           $("psPreviewImg").src = loaded.url;
           $("psMetaName").textContent = f.name;
@@ -5288,9 +5262,7 @@ Made by Preet Gupta</footer>
       /* Batch resize: many photos, same preset, one download link each. */
       (function () {
         var input = $("batchInput"); if (!input) return;
-        var batchSeq = 0;
         input.addEventListener("change", async function () {
-          var myBatch = ++batchSeq;
           var files = Array.prototype.slice.call(input.files || []);
           var list = $("batchList"); list.innerHTML = ""; list.classList.add("show");
           if (!files.length) return;
@@ -5299,7 +5271,6 @@ Made by Preet Gupta</footer>
           setStatus($("batchStatus"), "Working on " + files.length + " photo(s)…");
           var done = 0;
           for (var i = 0; i < files.length; i++) {
-            if (myBatch !== batchSeq) return;
             var f = files[i];
             try {
               var loaded = await loadUsableImage(f); var img = loaded.img;
@@ -5320,13 +5291,13 @@ Made by Preet Gupta</footer>
               var finalBlob = cand;
               if (minBytes > 0 && finalBlob.size < minBytes) {
                 var buf = await finalBlob.arrayBuffer();
-                finalBlob = new Blob([padJpeg(buf, Math.min(minBytes + 40, maxBytes))], { type: "image/jpeg" });
+                finalBlob = new Blob([padJpeg(buf, minBytes + 40)], { type: "image/jpeg" });
               }
               var name = (f.name || "photo").replace(/\.[^.]+$/, "") + "-" + currentPreset.id + ".jpg";
               var li = document.createElement("li");
               var a = document.createElement("a");
               a.href = URL.createObjectURL(finalBlob); a.download = name;
-              a.textContent = "Download " + name + " (" + fmtBytes(f.size) + " → " + fmtBytes(finalBlob.size) + ")" + ((finalBlob.size > maxBytes || (minBytes > 0 && finalBlob.size < minBytes)) ? " — warning: outside KB range" : "");
+              a.textContent = "Download " + name + " (" + fmtBytes(f.size) + " → " + fmtBytes(finalBlob.size) + ")";
               li.appendChild(a); list.appendChild(li); done++;
             } catch (e) {
               var li2 = document.createElement("li");
@@ -5359,7 +5330,7 @@ Made by Preet Gupta</footer>
     </script>
   <script>
 /* Deploy 2: jsPDF/pdf-lib/JSZip lazy-load (SRI) - tool khulne par hi load hon, page khulte hi nahi */
-(function(){var libs=[["jspdf","https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js","sha512-qZvrmS2ekKPF2mSznTQsxqPgnpkI4DNTlrdUmTzrDgektczlKNRRhy5X5AAOnx5S09ydFYWWNSfcEqDTTHgtNA=="],["pdflib","https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js","sha512-z8IYLHO8bTgFqj+yrPyIJnzBDf7DDhWwiEsk4sY+Oe6J2M+WQequeGS7qioI5vT6rXgVRb4K1UVQC5ER7MKzKQ=="],["jszip","https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js","sha512-XMVd28F1oH/O71fzwBnV7HucLxVwtxf26XV8P4wPk26EDxuGZ91N8bsOttmnomcCD3CS5ZMRL50H0GgOHvegtg=="]];var started={};window.fwEnsureLibs=function(){libs.forEach(function(l){if(started[l[0]])return;started[l[0]]=1;var s=document.createElement("script");s.src=l[1];s.integrity=l[2];s.crossOrigin="anonymous";s.onerror=function(){started[l[0]]=0;};document.head.appendChild(s);});};document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-tab],[data-cat]"))window.fwEnsureLibs();});var tools={resize:1,compress:1,"photo-pdf":1,merge:1,split:1,rotate:1,organize:1,sign:1,crop:1,pageno:1,unlock:1,fillform:1,aadhaar:1,extract:1,"photo-jpg":1,"pdf-jpg":1,checker:1,"crop-photo":1,date:1,signature:1,scan:1,idcard:1,batch:1,selfattest:1,enhance:1};function fromHash(){var t=(location.hash||"").replace(/^#/,"").toLowerCase().split("/")[0];if(tools[t]){window.fwEnsureLibs();if(window.fwEnsurePdfJs)window.fwEnsurePdfJs().catch(function(){});}}window.addEventListener("hashchange",fromHash);fromHash();})();
+(function(){var libs=[["jspdf","https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js","sha512-qZvrmS2ekKPF2mSznTQsxqPgnpkI4DNTlrdUmTzrDgektczlKNRRhy5X5AAOnx5S09ydFYWWNSfcEqDTTHgtNA=="],["pdflib","https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js","sha512-z8IYLHO8bTgFqj+yrPyIJnzBDf7DDhWwiEsk4sY+Oe6J2M+WQequeGS7qioI5vT6rXgVRb4K1UVQC5ER7MKzKQ=="],["jszip","https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js","sha512-XMVd28F1oH/O71fzwBnV7HucLxVwtxf26XV8P4wPk26EDxuGZ91N8bsOttmnomcCD3CS5ZMRL50H0GgOHvegtg=="]];var started={};window.fwEnsureLibs=function(){libs.forEach(function(l){if(started[l[0]])return;started[l[0]]=1;var s=document.createElement("script");s.src=l[1];s.integrity=l[2];s.crossOrigin="anonymous";s.onerror=function(){started[l[0]]=0;};document.head.appendChild(s);});};document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-tab],[data-cat]"))window.fwEnsureLibs();});var tools={resize:1,compress:1,"photo-pdf":1,merge:1,split:1,rotate:1,organize:1,sign:1,crop:1,pageno:1,unlock:1,fillform:1,aadhaar:1,extract:1,"photo-jpg":1,"pdf-jpg":1,checker:1,"crop-photo":1,date:1,signature:1,scan:1,idcard:1,batch:1,selfattest:1,enhance:1};function fromHash(){var t=(location.hash||"").replace(/^#/,"").toLowerCase().split("/")[0];if(tools[t])window.fwEnsureLibs();}window.addEventListener("hashchange",fromHash);fromHash();})();
 </script>
 </body>
 </html>
