@@ -72,8 +72,6 @@ var PRECACHE_URLS = [
   "/rcfl-operator-trainee-photo-size.html",
   "/npcil-stipendiary-trainee-photo-size.html",
   "/oicl-ao-photo-size.html",
-  "/pspcl-clerk-photo-size.html",
-  "/nlc-je-trainee-photo-size.html",
   "/pan-card-photo-size.html",
   "/manifest.json",
   /* CDN libraries bhi precache — pehli baar offline khule toh bhi PDF tools chalein */
