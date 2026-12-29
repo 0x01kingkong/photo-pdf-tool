@@ -10,6 +10,8 @@
       gtag('config', 'G-L0LLQPMQN9');
     </script>
     <meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' blob: data: https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://cdnjs.cloudflare.com; worker-src 'self' blob:; child-src blob:; media-src 'self' blob: data:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+<meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="/icon-192.png" />
@@ -723,11 +725,11 @@
         <div class="row" id="customSizeRow" style="margin-top:14px" hidden>
           <div class="grow">
             <label class="inline" for="customMin">Minimum size (KB) — optional</label>
-            <input type="number" id="customMin" min="0" max="5000" placeholder="0" inputmode="numeric" />
+            <input type="number" id="customMin" min="0" max="5000" placeholder="0" inputmode="numeric"  autocomplete="off" />
           </div>
           <div class="grow">
             <label class="inline" for="customMax">Maximum size (KB)</label>
-            <input type="number" id="customMax" min="5" max="10000" value="50" inputmode="numeric" />
+            <input type="number" id="customMax" min="5" max="10000" value="50" inputmode="numeric"  autocomplete="off" />
           </div>
         </div>
 
@@ -964,11 +966,11 @@
         <div class="row">
           <div class="grow">
             <label class="inline" for="protectPw">Password</label>
-            <input type="password" id="protectPw" autocomplete="new-password" placeholder="Type a password" />
+            <input type="password" id="protectPw" autocomplete="off" placeholder="Type a password" />
           </div>
           <div class="grow">
             <label class="inline" for="protectPw2">Type it again</label>
-            <input type="password" id="protectPw2" autocomplete="new-password" placeholder="Same password again" />
+            <input type="password" id="protectPw2" autocomplete="off" placeholder="Same password again" />
           </div>
         </div>
         <label class="inline" style="display:flex;align-items:center;gap:8px;margin-top:10px;cursor:pointer">
@@ -1010,7 +1012,7 @@
         </div>
         <span class="field-label">PDF password</span>
         <label class="inline" for="unlockPw">Current password</label>
-        <input type="password" id="unlockPw" autocomplete="current-password" placeholder="Type the PDF password" />
+        <input type="password" id="unlockPw" autocomplete="off" placeholder="Type the PDF password" />
         <label class="inline" style="display:flex;align-items:center;gap:8px;margin-top:10px;cursor:pointer">
           <input type="checkbox" id="unlockShowPw" style="width:20px;height:20px;flex:none" /> Show password
         </label>
@@ -1089,7 +1091,7 @@
           </div>
           <div class="grow">
             <label class="inline" for="dsName">Your name — optional</label>
-            <input type="text" id="dsName" placeholder="Only if the form asks for it" autocomplete="name" />
+            <input type="text" id="dsName" placeholder="Only if the form asks for it" autocomplete="off" />
           </div>
         </div>
         <p class="hint">Most forms want only the date. Add your name only when the form instructions say the photo must show name and date together.</p>
@@ -1149,11 +1151,11 @@
         <div class="row" id="checkerCustomRow" style="margin-top:14px" hidden>
           <div class="grow">
             <label class="inline" for="checkerCustomMin">Minimum size (KB) — optional</label>
-            <input type="number" id="checkerCustomMin" min="0" max="5000" placeholder="0" inputmode="numeric" />
+            <input type="number" id="checkerCustomMin" min="0" max="5000" placeholder="0" inputmode="numeric"  autocomplete="off" />
           </div>
           <div class="grow">
             <label class="inline" for="checkerCustomMax">Maximum size (KB)</label>
-            <input type="number" id="checkerCustomMax" min="5" max="10000" value="50" inputmode="numeric" />
+            <input type="number" id="checkerCustomMax" min="5" max="10000" value="50" inputmode="numeric"  autocomplete="off" />
           </div>
         </div>
 
@@ -1670,7 +1672,7 @@
         <canvas id="signCanvas" width="640" height="220" style="width:100%;height:150px;border:1.5px dashed var(--line);border-radius:14px;background:#fff;touch-action:none;display:block"></canvas>
         <div class="actions" style="margin-top:10px"><button class="btn ghost" id="signClear" type="button">Clear signature</button></div>
         <div class="row" style="margin-top:6px">
-          <div class="grow"><span class="field-label">Name (optional)</span><input type="text" id="signName" placeholder="Your full name" autocomplete="name" /></div>
+          <div class="grow"><span class="field-label">Name (optional)</span><input type="text" id="signName" placeholder="Your full name" autocomplete="off" /></div>
           <div class="grow"><span class="field-label">Date (optional)</span><input type="date" id="signDate" /></div>
         </div>
         <span class="field-label">Signature size</span>
@@ -1716,10 +1718,10 @@
 
         <p class="hint" style="margin-top:14px">Cut a percentage from each side of every page. 0 means no cut on that side.</p>
         <div class="row">
-          <div class="grow"><span class="field-label">Top %</span><input type="number" id="cpTop" min="0" max="45" value="0" inputmode="numeric" /></div>
-          <div class="grow"><span class="field-label">Bottom %</span><input type="number" id="cpBottom" min="0" max="45" value="0" inputmode="numeric" /></div>
-          <div class="grow"><span class="field-label">Left %</span><input type="number" id="cpLeft" min="0" max="45" value="0" inputmode="numeric" /></div>
-          <div class="grow"><span class="field-label">Right %</span><input type="number" id="cpRight" min="0" max="45" value="0" inputmode="numeric" /></div>
+          <div class="grow"><span class="field-label">Top %</span><input type="number" id="cpTop" min="0" max="45" value="0" inputmode="numeric"  autocomplete="off" /></div>
+          <div class="grow"><span class="field-label">Bottom %</span><input type="number" id="cpBottom" min="0" max="45" value="0" inputmode="numeric"  autocomplete="off" /></div>
+          <div class="grow"><span class="field-label">Left %</span><input type="number" id="cpLeft" min="0" max="45" value="0" inputmode="numeric"  autocomplete="off" /></div>
+          <div class="grow"><span class="field-label">Right %</span><input type="number" id="cpRight" min="0" max="45" value="0" inputmode="numeric"  autocomplete="off" /></div>
         </div>
         <span class="field-label">Quick trim</span>
         <div class="chips" role="group" aria-label="Quick trim"><button class="chip" data-cp-preset="0" aria-pressed="true">None</button><button class="chip" data-cp-preset="5" aria-pressed="false">5% all sides</button><button class="chip" data-cp-preset="10" aria-pressed="false">10% all sides</button><button class="chip" data-cp-preset="15" aria-pressed="false">15% all sides</button></div>
@@ -1765,8 +1767,8 @@
         <div class="chips" role="group" aria-label="Style"><button class="chip" data-pn-style="plain" aria-pressed="true">1, 2, 3</button><button class="chip" data-pn-style="page" aria-pressed="false">Page 1</button><button class="chip" data-pn-style="of" aria-pressed="false">1 of 10</button></div>
 
         <div class="row">
-          <div class="grow"><span class="field-label">Start from</span><input type="number" id="pnStart" min="0" max="9999" value="1" inputmode="numeric" /></div>
-          <div class="grow"><span class="field-label">Text size</span><input type="number" id="pnSize" min="8" max="28" value="12" inputmode="numeric" /></div>
+          <div class="grow"><span class="field-label">Start from</span><input type="number" id="pnStart" min="0" max="9999" value="1" inputmode="numeric"  autocomplete="off" /></div>
+          <div class="grow"><span class="field-label">Text size</span><input type="number" id="pnSize" min="8" max="28" value="12" inputmode="numeric"  autocomplete="off" /></div>
         </div>
         <label class="hint" style="display:flex;gap:8px;align-items:center;margin-top:14px"><input type="checkbox" id="pnSkipFirst" /> Skip the first page (cover page)</label>
 
@@ -1813,7 +1815,7 @@
         <span class="field-label">Stamp text</span>
         <input type="text" id="atText" value="Self Attested" autocomplete="off" />
         <div class="row">
-          <div class="grow"><span class="field-label">Name (optional)</span><input type="text" id="atName" placeholder="Your full name" autocomplete="name" /></div>
+          <div class="grow"><span class="field-label">Name (optional)</span><input type="text" id="atName" placeholder="Your full name" autocomplete="off" /></div>
           <div class="grow"><span class="field-label">Date (optional)</span><input type="date" id="atDate" /></div>
         </div>
         <p class="hint">Many government forms ask for self-attested copies. This adds the stamp to your PDF.</p>
@@ -2815,7 +2817,7 @@ Made by Preet Gupta</footer>
         (async function () {
           try {
             var buf = await compressFile.arrayBuffer();
-            var pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+            var pdf = await pdfjsLib.getDocument({ data: buf, isEvalSupported: false }).promise;
             var scales = { quality: 2.0, balanced: 1.5, small: 1.0 };
             var qualities = { quality: 0.85, balanced: 0.78, small: 0.65 };
             var scale = scales[compressLevel], q = qualities[compressLevel];
@@ -3178,7 +3180,7 @@ Made by Preet Gupta</footer>
           try {
             var buf = await protectFile.arrayBuffer();
             var pdf;
-            try { pdf = await pdfjsLib.getDocument({ data: buf }).promise; }
+            try { pdf = await pdfjsLib.getDocument({ data: buf, isEvalSupported: false }).promise; }
             catch (e) { throw new Error("Could not open this PDF. It may already be password-protected or damaged."); }
             var jsPDF = window.jspdf.jsPDF;
             var doc = null;
@@ -3263,7 +3265,7 @@ Made by Preet Gupta</footer>
               throw new Error("This PDF has no password lock — nothing to remove. It already opens without a password.");
             }
             var pdf;
-            try { pdf = await pdfjsLib.getDocument({ data: buf, password: pw }).promise; }
+            try { pdf = await pdfjsLib.getDocument({ data: buf, password: pw, isEvalSupported: false }).promise; }
             catch (e) {
               if (e && (e.name === "PasswordException" || /password/i.test(e.message || ""))) {
                 throw new Error(pw ? "Wrong password — check it and try again. This tool cannot guess a password." : "This PDF is locked. Type its password first.");
@@ -3392,7 +3394,7 @@ Made by Preet Gupta</footer>
                 box.appendChild(wrap);
                 return;
               }
-              el.id = "fillField" + i;
+              el.id = "fillField" + i; el.autocomplete = "off";
               lab.htmlFor = el.id;
               wrap.appendChild(el);
               box.appendChild(wrap);
@@ -4021,7 +4023,7 @@ Made by Preet Gupta</footer>
             await fwEnsurePdfJs();
             if (myPdfSeq !== pdf2jpgSeq) return;
             var buf = await myPdfFile.arrayBuffer();
-            var pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+            var pdf = await pdfjsLib.getDocument({ data: buf, isEvalSupported: false }).promise;
             var scale = PDF2JPG_SCALES[pdf2jpgQuality];
             var q = PDF2JPG_QUALITY[pdf2jpgQuality];
             var baseName = (myPdfFile.name || "document").replace(/\.[^.]+$/, "");
@@ -4338,7 +4340,7 @@ Made by Preet Gupta</footer>
           (async function () {
             try {
               var buf = await f.arrayBuffer();
-              rotPdfDoc = await pdfjsLib.getDocument({ data: buf }).promise;
+              rotPdfDoc = await pdfjsLib.getDocument({ data: buf, isEvalSupported: false }).promise;
               var page = await rotPdfDoc.getPage(1);
               var vp = page.getViewport({ scale: 1 });
               var scale = Math.min(1, 240 / Math.max(vp.width, vp.height));
@@ -4625,7 +4627,7 @@ Made by Preet Gupta</footer>
           try {
             var buf = await f.arrayBuffer();
             splitPdfBytes = new Uint8Array(buf);
-            var pdf = await pdfjsLib.getDocument({ data: splitPdfBytes.slice(0) }).promise;
+            var pdf = await pdfjsLib.getDocument({ data: splitPdfBytes.slice(0), isEvalSupported: false }).promise;
             splitNumPages = pdf.numPages;
             $("splitFileName").textContent = f.name;
             $("splitPageCount").textContent = splitNumPages + (splitNumPages === 1 ? " page" : " pages");
@@ -5361,6 +5363,10 @@ Made by Preet Gupta</footer>
   <script>
 /* Deploy 2: jsPDF/pdf-lib/JSZip lazy-load (SRI) - tool khulne par hi load hon, page khulte hi nahi */
 (function(){var libs=[["jspdf","https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js","sha512-qZvrmS2ekKPF2mSznTQsxqPgnpkI4DNTlrdUmTzrDgektczlKNRRhy5X5AAOnx5S09ydFYWWNSfcEqDTTHgtNA=="],["pdflib","https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js","sha512-z8IYLHO8bTgFqj+yrPyIJnzBDf7DDhWwiEsk4sY+Oe6J2M+WQequeGS7qioI5vT6rXgVRb4K1UVQC5ER7MKzKQ=="],["jszip","https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js","sha512-XMVd28F1oH/O71fzwBnV7HucLxVwtxf26XV8P4wPk26EDxuGZ91N8bsOttmnomcCD3CS5ZMRL50H0GgOHvegtg=="]];var started={};window.fwEnsureLibs=function(){libs.forEach(function(l){if(started[l[0]])return;started[l[0]]=1;var s=document.createElement("script");s.src=l[1];s.integrity=l[2];s.crossOrigin="anonymous";s.onerror=function(){started[l[0]]=0;};document.head.appendChild(s);});};document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-tab],[data-cat]"))window.fwEnsureLibs();});var tools={resize:1,compress:1,"photo-pdf":1,merge:1,split:1,rotate:1,organize:1,sign:1,crop:1,pageno:1,unlock:1,fillform:1,aadhaar:1,extract:1,"photo-jpg":1,"pdf-jpg":1,checker:1,"crop-photo":1,date:1,signature:1,scan:1,idcard:1,batch:1,selfattest:1,enhance:1};function fromHash(){var t=(location.hash||"").replace(/^#/,"").toLowerCase().split("/")[0];if(tools[t]){window.fwEnsureLibs();if(window.fwEnsurePdfJs)window.fwEnsurePdfJs().catch(function(){});}}window.addEventListener("hashchange",fromHash);fromHash();})();
+</script>
+<script>
+/* Pentest fix: 50 MB hard file cap (self-DoS / tab crash se bachav). Design par koi asar nahi. */
+(function(){var MAX=50*1024*1024;document.addEventListener("change",function(e){var t=e.target;if(!t||t.type!=="file"||!t.files)return;var total=0,big=false;for(var i=0;i<t.files.length;i++){total+=t.files[i].size;if(t.files[i].size>MAX)big=true;}if(big||total>MAX){e.stopPropagation();e.stopImmediatePropagation();try{t.value="";}catch(err){}alert("This file is too big (over 50 MB). Please choose a smaller file \u2014 big files can crash the tab on a weak phone.");}},true);})();
 </script>
 </body>
 </html>

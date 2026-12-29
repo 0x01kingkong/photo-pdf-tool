@@ -4,6 +4,8 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L0LLQPMQN9"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-L0LLQPMQN9');</script>
 <meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' blob: data: https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://cdnjs.cloudflare.com; worker-src 'self' blob:; child-src blob:; media-src 'self' blob: data:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+<meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <link rel="icon" href="data:," />
 <title>Scan Enhance — Clean Document Photo Online Free | Formwala.in</title>
@@ -170,6 +172,10 @@ function render(){
 }
 $('dlJpg').addEventListener('click',async()=>{const j=await canvasJpeg(cv);download(j.blob,'scan-clean.jpg');});
 $('dlPdf').addEventListener('click',async()=>{const j=await canvasJpeg(cv);download(jpegToPdf([j]),'scan-clean.pdf');});
+</script>
+<script>
+/* Pentest fix: 50 MB hard file cap (self-DoS / tab crash se bachav). Design par koi asar nahi. */
+(function(){var MAX=50*1024*1024;document.addEventListener("change",function(e){var t=e.target;if(!t||t.type!=="file"||!t.files)return;var total=0,big=false;for(var i=0;i<t.files.length;i++){total+=t.files[i].size;if(t.files[i].size>MAX)big=true;}if(big||total>MAX){e.stopPropagation();e.stopImmediatePropagation();try{t.value="";}catch(err){}alert("This file is too big (over 50 MB). Please choose a smaller file \u2014 big files can crash the tab on a weak phone.");}},true);})();
 </script>
 </body>
 </html>
