@@ -12,6 +12,7 @@
 - [Compress PDF to 100 KB](https://formwala.in/compress-pdf-100kb.html): Shrink a PDF under a 100 KB form limit.
 - [Compress PDF to 200 KB](https://formwala.in/compress-pdf-200kb.html): Shrink a PDF under a 200 KB form limit.
 - [Photo Resize 100 KB](https://formwala.in/photo-resize-100kb.html): Resize a photo under 100 KB JPG.
+- [Photo Resize Guide](https://formwala.in/photo-resize-guide.html): Step-by-step guide to resizing photo and signature for exam forms.
 - [Split PDF](https://formwala.in/split-pdf.html): Take out selected pages from a PDF.
 - [Rotate PDF](https://formwala.in/rotate-pdf.html): Turn sideways pages straight.
 - [PDF to JPG](https://formwala.in/pdf-to-jpg.html): Convert PDF pages to JPG images.

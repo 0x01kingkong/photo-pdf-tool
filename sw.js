@@ -1,5 +1,5 @@
 /* Formwala.in Service Worker — offline support + app-like caching */
-var CACHE_NAME = "formwala-v109";
+var CACHE_NAME = "formwala-v110";
 var PRECACHE_URLS = [
   "/",
   "/index.html",
@@ -73,6 +73,8 @@ var PRECACHE_URLS = [
   "/npcil-stipendiary-trainee-photo-size.html",
   "/oicl-ao-photo-size.html",
   "/pan-card-photo-size.html",
+  "/pspcl-clerk-photo-size.html",
+  "/nlc-je-trainee-photo-size.html",
   "/manifest.json",
   /* CDN libraries bhi precache — pehli baar offline khule toh bhi PDF tools chalein */
   "/pdf.min.js",
