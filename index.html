@@ -2817,7 +2817,7 @@ Made by Preet Gupta</footer>
         (async function () {
           try {
             var buf = await compressFile.arrayBuffer();
-            var pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+            var pdf = await pdfjsLib.getDocument({ data: buf, isEvalSupported: false }).promise;
             var scales = { quality: 2.0, balanced: 1.5, small: 1.0 };
             var qualities = { quality: 0.85, balanced: 0.78, small: 0.65 };
             var scale = scales[compressLevel], q = qualities[compressLevel];
@@ -3180,7 +3180,7 @@ Made by Preet Gupta</footer>
           try {
             var buf = await protectFile.arrayBuffer();
             var pdf;
-            try { pdf = await pdfjsLib.getDocument({ data: buf }).promise; }
+            try { pdf = await pdfjsLib.getDocument({ data: buf, isEvalSupported: false }).promise; }
             catch (e) { throw new Error("Could not open this PDF. It may already be password-protected or damaged."); }
             var jsPDF = window.jspdf.jsPDF;
             var doc = null;
@@ -3265,7 +3265,7 @@ Made by Preet Gupta</footer>
               throw new Error("This PDF has no password lock — nothing to remove. It already opens without a password.");
             }
             var pdf;
-            try { pdf = await pdfjsLib.getDocument({ data: buf, password: pw }).promise; }
+            try { pdf = await pdfjsLib.getDocument({ data: buf, password: pw, isEvalSupported: false, isEvalSupported: false }).promise; }
             catch (e) {
               if (e && (e.name === "PasswordException" || /password/i.test(e.message || ""))) {
                 throw new Error(pw ? "Wrong password — check it and try again. This tool cannot guess a password." : "This PDF is locked. Type its password first.");
@@ -4023,7 +4023,7 @@ Made by Preet Gupta</footer>
             await fwEnsurePdfJs();
             if (myPdfSeq !== pdf2jpgSeq) return;
             var buf = await myPdfFile.arrayBuffer();
-            var pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+            var pdf = await pdfjsLib.getDocument({ data: buf, isEvalSupported: false }).promise;
             var scale = PDF2JPG_SCALES[pdf2jpgQuality];
             var q = PDF2JPG_QUALITY[pdf2jpgQuality];
             var baseName = (myPdfFile.name || "document").replace(/\.[^.]+$/, "");
@@ -4340,7 +4340,7 @@ Made by Preet Gupta</footer>
           (async function () {
             try {
               var buf = await f.arrayBuffer();
-              rotPdfDoc = await pdfjsLib.getDocument({ data: buf }).promise;
+              rotPdfDoc = await pdfjsLib.getDocument({ data: buf, isEvalSupported: false }).promise;
               var page = await rotPdfDoc.getPage(1);
               var vp = page.getViewport({ scale: 1 });
               var scale = Math.min(1, 240 / Math.max(vp.width, vp.height));
@@ -4627,7 +4627,7 @@ Made by Preet Gupta</footer>
           try {
             var buf = await f.arrayBuffer();
             splitPdfBytes = new Uint8Array(buf);
-            var pdf = await pdfjsLib.getDocument({ data: splitPdfBytes.slice(0) }).promise;
+            var pdf = await pdfjsLib.getDocument({ data: splitPdfBytes.slice(0), isEvalSupported: false }).promise;
             splitNumPages = pdf.numPages;
             $("splitFileName").textContent = f.name;
             $("splitPageCount").textContent = splitNumPages + (splitNumPages === 1 ? " page" : " pages");
