@@ -96,3 +96,4 @@
 - [About](https://formwala.in/about.html)
 - [Privacy Policy](https://formwala.in/privacy.html)
 - [Terms & Conditions](https://formwala.in/terms.html)
+- [BARC OCES Photo & Signature Size](https://formwala.in/barc-oces-photo-size.html)
