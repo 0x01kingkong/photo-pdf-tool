@@ -1,5 +1,5 @@
 /* Formwala.in Service Worker — offline support + app-like caching */
-var CACHE_NAME = "formwala-v115";
+var CACHE_NAME = "formwala-v116";
 var PRECACHE_URLS = [
   "/",
   "/index.html",
