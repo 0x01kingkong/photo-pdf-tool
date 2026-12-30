@@ -24,3 +24,4 @@ Formwala is a free, no-signup photo and PDF toolkit built for Indian exam and go
 ## Built by
 
 Made by Preet Gupta. Always confirm the size in the official notification before submitting a form — the upload box on the official site is final.
+
