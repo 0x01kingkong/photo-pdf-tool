@@ -1921,6 +1921,7 @@
           <a class="guide-card" href="/rcfl-operator-trainee-photo-size.html" data-search="RCFL RCF Operator Chemical Trainee Rashtriya Chemicals Fertilizers"><span>RCFL Operator Trainee<span class="kb-pill">Photo 20–50 KB</span><span class="kb-pill">Sign 10–20 KB</span></span></a>
           <a class="guide-card" href="/npcil-stipendiary-trainee-photo-size.html" data-search="NPCIL Stipendiary Trainee MAPS Kalpakkam Scientific Assistant Technician"><span>NPCIL Stipendiary Trainee<span class="kb-pill">Photo under 50 KB</span><span class="kb-pill">Sign under 20 KB</span></span></a>
           <a class="guide-card" href="/oicl-ao-photo-size.html" data-search="OICL Oriental Insurance Administrative Officer AO Generalist Specialist"><span>OICL Administrative Officer<span class="kb-pill">Photo 20–50 KB</span><span class="kb-pill">Sign 10–20 KB</span></span></a>
+          <a class="guide-card" href="/nabard-grade-a-photo-size.html" data-search="NABARD Grade A Assistant Manager RDBS Rajbhasha Protocol Security"><span>NABARD Grade A<span class="kb-pill">Photo 20–50 KB</span><span class="kb-pill">Sign 10–20 KB</span></span></a>
           <a class="guide-card" href="/pan-card-photo-size.html" data-search="PAN card Protean NSDL UTIITSL photo signature"><span>PAN Card<span class="kb-pill">Photo under 20 KB</span><span class="kb-pill">Sign under 10 KB</span></span></a>
           <a class="guide-card" href="/pspcl-clerk-photo-size.html" data-search="PSPCL Clerk Punjab State Power Corporation CRA 319"><span>PSPCL Clerk<span class="kb-pill">Photo 20–50 KB</span><span class="kb-pill">Sign 10–20 KB</span></span></a>
           <a class="guide-card" href="/nlc-je-trainee-photo-size.html" data-search="NLC India Junior Engineer Trainee Electrical Neyveli NLCIL"><span>NLC JE Trainee<span class="kb-pill">Photo &amp; Sign under 50 KB</span></span></a>
@@ -1965,9 +1966,11 @@ Made by Preet Gupta</footer>
         return fwPdfJsPromise;
       }
       window.fwEnsurePdfJs = fwEnsurePdfJs;
-      document.addEventListener("pointerdown", function (e) {
-        if (e.target.closest && e.target.closest("[data-tab],[data-cat]")) fwEnsurePdfJs().catch(function () {});
-      }, true);
+      ["pointerdown", "click"].forEach(function (ev) {
+        document.addEventListener(ev, function (e) {
+          if (e.target.closest && e.target.closest("[data-tab],[data-cat]")) fwEnsurePdfJs().catch(function () {});
+        }, true);
+      });
 
       /* ---------- helpers ---------- */
       function $(id) { return document.getElementById(id); }
@@ -2117,9 +2120,7 @@ Made by Preet Gupta</footer>
         if (heicLibPromise) return heicLibPromise;
         heicLibPromise = new Promise(function (res, rej) {
           var s = document.createElement("script");
-          s.integrity = "sha512-VjmsArkf8Vv2yyvbXCyVxp+R3n4N2WyS1GEQ+YQxa7Hu0tx836WpY4nW9/T1W5JBmvuIsxkVH/DlHgp7NEMjDw=="; s.crossOrigin = "anonymous"; s.src = "https://cdnjs.cloudflare.com/ajax/libs/heic2any/0.0.4/heic2any.min.js";
-          s.integrity = "sha384-OTofQ0MEeiSgh62havBcemCIK0gqj809wX6UA0uPISNMRnR6NZyCdGzX3SbLrgwL";
-          s.crossOrigin = "anonymous";
+          s.integrity = "sha512-VjmsArkf8Vv2yyvbXCyVxp+R3n4N2WyS1GEQ+YQxa7Hu0tx836WpY4nW9/T1W5JBmvuIsxkVH/DlHgp7NEMjDw=="; s.crossOrigin = "anonymous"; s.src = "/heic2any.min.js";
           s.onload = function () { res(); };
           s.onerror = function () { heicLibPromise = null; rej(new Error("HEIC library failed to load")); };
           document.head.appendChild(s);
@@ -2278,6 +2279,7 @@ Made by Preet Gupta</footer>
         { id: "rcfl-operator-trainee", name: "RCFL Operator Trainee", minKB: 20, maxKB: 50, w: 200, h: 230, guide: true, hint: "RCFL Operator (Chemical) Trainee: photo 200 × 230 px preferred, JPG, 20–50 KB. Signature 140 × 60 px, 10–20 KB, black ink, not capitals — use the guide page for signature, thumb and declaration." },
         { id: "npcil-stipendiary-trainee", name: "NPCIL Stipendiary Trainee", minKB: 10, maxKB: 48, w: 375, h: 495, guide: true, hint: "NPCIL Stipendiary Trainee (MAPS): photo JPEG not more than 50 KB, minimum 125 × 165 px. Signature JPEG not more than 20 KB, minimum 125 × 80 px — use the guide page for the signature." },
         { id: "oicl-ao", name: "OICL Administrative Officer", minKB: 20, maxKB: 50, w: 200, h: 230, guide: true, hint: "OICL Administrative Officer (Scale-I): photo 200 × 230 px preferred, JPG, 20–50 KB. Signature 140 × 60 px, 10–20 KB, black ink, not capitals — use the guide page for signature, thumb and declaration." },
+        { id: "nabard-grade-a", name: "NABARD Grade A", minKB: 20, maxKB: 50, w: 200, h: 230, guide: true, hint: "NABARD Assistant Manager Grade A (Advt. 06/Grade A/2026-27): photo 200 × 230 px preferred, JPG, 20–50 KB. Signature 140 × 60 px, 10–20 KB, black ink, not capitals — use the guide page for signature, thumb and declaration." },
         { id: "pspcl-clerk", name: "PSPCL Clerk", minKB: 20, maxKB: 50, w: 150, h: 200, guide: true, hint: "PSPCL Clerk (CRA 319/2026): photo 150 × 200 px preferred, JPG, 20–50 KB. Signature 140 × 60 px, 10–20 KB, black ink — use the guide page for the signature." },
         { id: "nlc-je-trainee", name: "NLC JE Trainee", minKB: 10, maxKB: 48, w: 413, h: 531, guide: true, hint: "NLC JE Trainee (Advt. 08/2026): photo 3.5 × 4.5 cm taken after 1 June 2026, JPEG up to 50 KB, no pixel size in notice. Signature JPEG up to 50 KB — use the guide page for the signature." },
       { id: "pan-card", name: "PAN Card Photo", minKB: 1, maxKB: 19, w: 197, h: 276, guide: true, hint: "PAN Card photo (Protean DSC route): colour JPG, 3.5 \u00d7 2.5 cm at 200 DPI (197 \u00d7 276 px), maximum 20 KB \u2014 tool stays under 19 KB so both KB counts pass. e-Sign route allows up to 50 KB, so this file works there too. Keep your face in the centre." },
@@ -5375,7 +5377,7 @@ Made by Preet Gupta</footer>
     </script>
   <script>
 /* Deploy 2: jsPDF/pdf-lib/JSZip lazy-load (SRI) - tool khulne par hi load hon, page khulte hi nahi */
-(function(){var libs=[["jspdf","https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js","sha512-qZvrmS2ekKPF2mSznTQsxqPgnpkI4DNTlrdUmTzrDgektczlKNRRhy5X5AAOnx5S09ydFYWWNSfcEqDTTHgtNA=="],["pdflib","https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js","sha512-z8IYLHO8bTgFqj+yrPyIJnzBDf7DDhWwiEsk4sY+Oe6J2M+WQequeGS7qioI5vT6rXgVRb4K1UVQC5ER7MKzKQ=="],["jszip","https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js","sha512-XMVd28F1oH/O71fzwBnV7HucLxVwtxf26XV8P4wPk26EDxuGZ91N8bsOttmnomcCD3CS5ZMRL50H0GgOHvegtg=="]];var started={};window.fwEnsureLibs=function(){libs.forEach(function(l){if(started[l[0]])return;started[l[0]]=1;var s=document.createElement("script");s.src=l[1];s.integrity=l[2];s.crossOrigin="anonymous";s.onerror=function(){started[l[0]]=0;};document.head.appendChild(s);});};document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-tab],[data-cat]"))window.fwEnsureLibs();});var tools={resize:1,compress:1,"photo-pdf":1,merge:1,split:1,rotate:1,organize:1,sign:1,crop:1,pageno:1,unlock:1,fillform:1,aadhaar:1,extract:1,"photo-jpg":1,"pdf-jpg":1,checker:1,"crop-photo":1,date:1,signature:1,scan:1,idcard:1,batch:1,selfattest:1,enhance:1};function fromHash(){var t=(location.hash||"").replace(/^#/,"").toLowerCase().split("/")[0];if(tools[t]){window.fwEnsureLibs();if(window.fwEnsurePdfJs)window.fwEnsurePdfJs().catch(function(){});}}window.addEventListener("hashchange",fromHash);fromHash();})();
+(function(){var libs=[["jspdf","/jspdf.umd.min.js","sha512-qZvrmS2ekKPF2mSznTQsxqPgnpkI4DNTlrdUmTzrDgektczlKNRRhy5X5AAOnx5S09ydFYWWNSfcEqDTTHgtNA=="],["pdflib","/pdf-lib.min.js","sha512-z8IYLHO8bTgFqj+yrPyIJnzBDf7DDhWwiEsk4sY+Oe6J2M+WQequeGS7qioI5vT6rXgVRb4K1UVQC5ER7MKzKQ=="],["jszip","/jszip.min.js","sha512-XMVd28F1oH/O71fzwBnV7HucLxVwtxf26XV8P4wPk26EDxuGZ91N8bsOttmnomcCD3CS5ZMRL50H0GgOHvegtg=="]];var started={};window.fwEnsureLibs=function(){libs.forEach(function(l){if(started[l[0]])return;started[l[0]]=1;var s=document.createElement("script");s.src=l[1];s.integrity=l[2];s.crossOrigin="anonymous";s.onerror=function(){started[l[0]]=0;};document.head.appendChild(s);});};document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-tab],[data-cat]"))window.fwEnsureLibs();});var tools={resize:1,compress:1,"photo-pdf":1,merge:1,split:1,rotate:1,organize:1,sign:1,crop:1,pageno:1,unlock:1,fillform:1,aadhaar:1,extract:1,"photo-jpg":1,"pdf-jpg":1,checker:1,"crop-photo":1,date:1,signature:1,scan:1,idcard:1,batch:1,selfattest:1,enhance:1};function fromHash(){var t=(location.hash||"").replace(/^#/,"").toLowerCase().split("/")[0];if(tools[t]){window.fwEnsureLibs();if(window.fwEnsurePdfJs)window.fwEnsurePdfJs().catch(function(){});}}window.addEventListener("hashchange",fromHash);fromHash();})();
 </script>
 <script>
 /* Pentest fix: 50 MB hard file cap (self-DoS / tab crash se bachav). Design par koi asar nahi. */

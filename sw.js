@@ -1,5 +1,5 @@
 /* Formwala.in Service Worker — offline support + app-like caching */
-var CACHE_NAME = "formwala-v118";
+var CACHE_NAME = "formwala-v120";
 var PRECACHE_URLS = [
   "/",
   "/index.html",
@@ -73,6 +73,7 @@ var PRECACHE_URLS = [
   "/rcfl-operator-trainee-photo-size.html",
   "/npcil-stipendiary-trainee-photo-size.html",
   "/oicl-ao-photo-size.html",
+  "/nabard-grade-a-photo-size.html",
   "/pan-card-photo-size.html",
   "/pspcl-clerk-photo-size.html",
   "/nlc-je-trainee-photo-size.html",
@@ -99,6 +100,9 @@ var PRECACHE_URLS = [
   "/police-photo-size.html",
   "/banking-exam-photo-size.html",
   "/llms.txt",
+  "/jspdf.umd.min.js",
+  "/pdf-lib.min.js",
+  "/jszip.min.js",
 ];
 
 self.addEventListener("install", function (event) {
