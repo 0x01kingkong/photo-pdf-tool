@@ -711,7 +711,7 @@
         </a>
       </nav>
       <button id="viewAllTools" type="button">View all tools</button>
-      <p class="no-result" id="toolNoResult" hidden aria-live="polite">No tool found. Try &ldquo;photo&rdquo;, &ldquo;signature&rdquo; or &ldquo;PDF&rdquo;.</p>
+      <p class="no-result" id="toolNoResult" hidden aria-live="polite" style="font-weight:700;padding:14px 4px">No tool or exam guide found for that search. Try &ldquo;photo&rdquo;, &ldquo;signature&rdquo;, &ldquo;PDF&rdquo; or an exam name like &ldquo;SSC&rdquo;.</p>
 
       <!-- ============ PANEL: RESIZE PHOTO ============ -->
       <section class="panel hidden" id="panel-photo" role="tabpanel" aria-labelledby="tab-photo">
@@ -1932,7 +1932,7 @@
           <a class="guide-card guide-wide" href="/photo-resize-guide.html"><span>Photo Resize Guide<span class="kb-pill">Step by step</span></span></a>
             </div>
           </div>
-          <button type="button" id="guideMoreBtn" aria-expanded="false">View all 35+ exam guides →</button>
+          <button type="button" id="guideMoreBtn" aria-expanded="false">View all 58 exam guides →</button>
         </div>
       </section>
 
@@ -2184,6 +2184,7 @@ Made by Preet Gupta</footer>
           var hash = "#" + TOOL_HASH[name];
           if (window.location.hash !== hash) history.pushState(null, "", hash);
         }
+        if (window.fwEnsureLibs) { window.fwEnsureLibs().catch(function () {}); if (window.fwEnsurePdfJs) window.fwEnsurePdfJs().catch(function () {}); }
         /* Tab dabate hi uska panel saamne aa jaye — jaise option dabate hi upload box aata hai. */
         var panel = $("panel-" + name);
         if (panel && panel.scrollIntoView) panel.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -2291,12 +2292,12 @@ Made by Preet Gupta</footer>
         { id: "ossc-je", name: "OSSC JE (CTSRE)", minKB: 20, maxKB: 98, w: 413, h: 531, guide: true, hint: "OSSC JE CTSRE-2026 (Advt. 4717/OSSC, submit by 4 Feb 2027): photo JPG 20-100 KB. Signature and thumb JPG up to 20 KB — use the guide page for those. No official pixel size in the advertisement." },
         { id: "custom",    name: "Custom size", minKB: 0, maxKB: 50, w: 0, h: 0, hint: "Set your own minimum and maximum size in KB below." }
       ];
-      var currentPreset = PRESETS[0];
+      var currentPreset = PRESETS[2]; /* default: Banking photo preset (photo, not signature) */
       var photoFile = null, photoImg = null, photoResultBlob = null, photoResultName = "photo.jpg";
       var whiteBg = false;
 
       var chipsBox = $("presetChips");
-      var presetMode = "signature";
+      var presetMode = "photo";
       var TOP_EXAMS = ["ssc","railway","upsc","neet","banking","custom"];
       function isSigPreset(p){return !!(p.signature||p.thumb||p.declaration);}
       function shortHint(p){var h=p.hint||"";var i=h.indexOf(". ");return i>0?h.slice(0,i+1):h;}
@@ -2750,7 +2751,9 @@ Made by Preet Gupta</footer>
         }
         return fallback;
       }
-      $("topdfGo").addEventListener("click", function () {
+      $("topdfGo").addEventListener("click", async function () {
+        try { await Promise.all([window.fwEnsureLibs ? window.fwEnsureLibs() : Promise.resolve(), window.fwEnsurePdfJs ? window.fwEnsurePdfJs() : Promise.resolve()]); } catch (e) {}
+        
         if (!window.jspdf) { setStatus($("topdfStatus"), "PDF library is still loading. Check your connection and try again.", true); return; }
         var btn = $("topdfGo"); btn.disabled = true;
         setStatus($("topdfStatus"), "Making your PDF…");
@@ -2829,7 +2832,9 @@ Made by Preet Gupta</footer>
         $("compressResult").classList.remove("show"); compressBlob = null;
         setStatus($("compressStatus"), "");
       });
-      $("compressGo").addEventListener("click", function () {
+      $("compressGo").addEventListener("click", async function () {
+        try { await Promise.all([window.fwEnsureLibs ? window.fwEnsureLibs() : Promise.resolve(), window.fwEnsurePdfJs ? window.fwEnsurePdfJs() : Promise.resolve()]); } catch (e) {}
+        
         if (!compressFile) return;
         if (!window.pdfjsLib || !window.jspdf) { fwEnsurePdfJs().catch(function () {}); setStatus($("compressStatus"), "PDF libraries are still loading. Check your connection and try again.", true); return; }
         var btn = $("compressGo"); btn.disabled = true;
@@ -2932,7 +2937,9 @@ Made by Preet Gupta</footer>
         $("mergeGo").disabled = mergeFiles.length < 2;
         $("mergeResult").classList.remove("show"); mergeBlob = null;
       }
-      $("mergeGo").addEventListener("click", function () {
+      $("mergeGo").addEventListener("click", async function () {
+        try { await Promise.all([window.fwEnsureLibs ? window.fwEnsureLibs() : Promise.resolve(), window.fwEnsurePdfJs ? window.fwEnsurePdfJs() : Promise.resolve()]); } catch (e) {}
+        
         if (!window.PDFLib) { setStatus($("mergeStatus"), "PDF library is still loading. Check your connection and try again.", true); return; }
         var btn = $("mergeGo"); btn.disabled = true;
         setStatus($("mergeStatus"), "Joining your PDFs…");
@@ -3187,7 +3194,9 @@ Made by Preet Gupta</footer>
         $("protectResult").classList.remove("show"); protectBlob = null;
         setStatus($("protectStatus"), "");
       });
-      $("protectGo").addEventListener("click", function () {
+      $("protectGo").addEventListener("click", async function () {
+        try { await Promise.all([window.fwEnsureLibs ? window.fwEnsureLibs() : Promise.resolve(), window.fwEnsurePdfJs ? window.fwEnsurePdfJs() : Promise.resolve()]); } catch (e) {}
+        
         if (!protectFile) return;
         if (!window.pdfjsLib || !window.jspdf) { setStatus($("protectStatus"), "PDF libraries are still loading. Check your connection and try again.", true); return; }
         var pw = $("protectPw").value, pw2 = $("protectPw2").value;
@@ -3271,7 +3280,9 @@ Made by Preet Gupta</footer>
         $("unlockResult").classList.remove("show"); unlockBlob = null;
         setStatus($("unlockStatus"), "");
       });
-      $("unlockGo").addEventListener("click", function () {
+      $("unlockGo").addEventListener("click", async function () {
+        try { await Promise.all([window.fwEnsureLibs ? window.fwEnsureLibs() : Promise.resolve(), window.fwEnsurePdfJs ? window.fwEnsurePdfJs() : Promise.resolve()]); } catch (e) {}
+        
         if (!unlockFile) return;
         if (!window.pdfjsLib || !window.jspdf) { setStatus($("unlockStatus"), "PDF libraries are still loading. Check your connection and try again.", true); return; }
         var pw = $("unlockPw").value;
@@ -3342,7 +3353,9 @@ Made by Preet Gupta</footer>
       ================================================================ */
       var fillBytes = null, fillBlob = null, fillFieldEls = [];
       wireDrop($("fillDrop"), $("fillInput"));
-      $("fillInput").addEventListener("change", function () {
+      $("fillInput").addEventListener("change", async function () {
+        try { await Promise.all([window.fwEnsureLibs ? window.fwEnsureLibs() : Promise.resolve(), window.fwEnsurePdfJs ? window.fwEnsurePdfJs() : Promise.resolve()]); } catch (e) {}
+        
         var f = this.files && this.files[0];
         if (!f) return;
         if (!isPdfFile(f)) { setStatus($("fillStatus"), "Choose a PDF file only — this is not a PDF.", true); this.value = ""; return; }
@@ -3676,7 +3689,7 @@ Made by Preet Gupta</footer>
          line: PASS or FAIL, with size and format checked against
          that form's rules. Nothing is changed or downloaded here.
       ================================================================ */
-      var checkerPreset = PRESETS[0];
+      var checkerPreset = PRESETS[2];
       var checkerFile = null, checkerImg = null;
 
       var checkerChipsBox = $("checkerPresetChips");
@@ -3968,7 +3981,9 @@ Made by Preet Gupta</footer>
         setStatus($("scanStatus"), "Camera is off.");
       });
 
-      $("scanGo").addEventListener("click", function () {
+      $("scanGo").addEventListener("click", async function () {
+        try { await Promise.all([window.fwEnsureLibs ? window.fwEnsureLibs() : Promise.resolve(), window.fwEnsurePdfJs ? window.fwEnsurePdfJs() : Promise.resolve()]); } catch (e) {}
+        
         if (!window.jspdf) { setStatus($("scanPdfStatus"), "PDF library is still loading. Check your connection and try again.", true); return; }
         var btn = $("scanGo"); btn.disabled = true;
         setStatus($("scanPdfStatus"), "Making your PDF…");
@@ -4031,7 +4046,9 @@ Made by Preet Gupta</footer>
         setStatus($("pdf2jpgStatus"), "");
       });
 
-      $("pdf2jpgGo").addEventListener("click", function () {
+      $("pdf2jpgGo").addEventListener("click", async function () {
+        try { await Promise.all([window.fwEnsureLibs ? window.fwEnsureLibs() : Promise.resolve(), window.fwEnsurePdfJs ? window.fwEnsurePdfJs() : Promise.resolve()]); } catch (e) {}
+        
         if (!pdf2jpgFile) return;
         if (!window.JSZip) { setStatus($("pdf2jpgStatus"), "PDF libraries are still loading. Check your connection and try again.", true); return; }
         var btn = $("pdf2jpgGo"); btn.disabled = true;
@@ -4401,7 +4418,9 @@ Made by Preet Gupta</footer>
         }
       });
 
-      $("rotGo").addEventListener("click", function () {
+      $("rotGo").addEventListener("click", async function () {
+        try { await Promise.all([window.fwEnsureLibs ? window.fwEnsureLibs() : Promise.resolve(), window.fwEnsurePdfJs ? window.fwEnsurePdfJs() : Promise.resolve()]); } catch (e) {}
+        
         if (!rotFile) return;
         var btn = $("rotGo"); btn.disabled = true;
         setStatus($("rotGoStatus"), "Rotating…");
@@ -4538,7 +4557,9 @@ Made by Preet Gupta</footer>
       idmWireSide("idmBackDrop", "idmBackInput", "idmBackPreview", "idmBackImg", "idmBackName", "idmBackSize",
         function (f) { idmBackFile = f; }, function (img) { idmBackImg = img; });
 
-      $("idmGo").addEventListener("click", function () {
+      $("idmGo").addEventListener("click", async function () {
+        try { await Promise.all([window.fwEnsureLibs ? window.fwEnsureLibs() : Promise.resolve(), window.fwEnsurePdfJs ? window.fwEnsurePdfJs() : Promise.resolve()]); } catch (e) {}
+        
         if (!idmFrontImg || !idmBackImg) return;
         if (!window.jspdf) { setStatus($("idmStatus"), "PDF library is still loading. Check your connection and try again.", true); return; }
         var btn = $("idmGo"); btn.disabled = true;
@@ -4633,7 +4654,9 @@ Made by Preet Gupta</footer>
       }
 
       wireDrop($("splitDrop"), $("splitInput"));
-      $("splitInput").addEventListener("change", function () {
+      $("splitInput").addEventListener("change", async function () {
+        try { await Promise.all([window.fwEnsureLibs ? window.fwEnsureLibs() : Promise.resolve(), window.fwEnsurePdfJs ? window.fwEnsurePdfJs() : Promise.resolve()]); } catch (e) {}
+        
         var f = this.files && this.files[0];
         if (!f) return;
         if (!isPdfFile(f)) { setStatus($("splitStatus"), "Choose a PDF file only — this is not a PDF.", true); this.value = ""; return; }
@@ -4663,7 +4686,9 @@ Made by Preet Gupta</footer>
         })();
       });
 
-      $("splitGo").addEventListener("click", function () {
+      $("splitGo").addEventListener("click", async function () {
+        try { await Promise.all([window.fwEnsureLibs ? window.fwEnsureLibs() : Promise.resolve(), window.fwEnsurePdfJs ? window.fwEnsurePdfJs() : Promise.resolve()]); } catch (e) {}
+        
         if (!splitPdfBytes || !splitNumPages) return;
         if (!window.PDFLib) { setStatus($("splitGoStatus"), "PDF library is still loading. Check your connection and try again.", true); return; }
 
@@ -4774,7 +4799,8 @@ Made by Preet Gupta</footer>
       function b1Setup(p, suffix, onLoad) {
         var st = { file: null, bytes: null, pages: 0, blob: null };
         wireDrop($(p + "Drop"), $(p + "Input"));
-        $(p + "Input").addEventListener("change", function () {
+        $(p + "Input").addEventListener("change", async function () {
+          try { await Promise.all([window.fwEnsureLibs ? window.fwEnsureLibs() : Promise.resolve(), window.fwEnsurePdfJs ? window.fwEnsurePdfJs() : Promise.resolve()]); } catch (e) {}
           var f = this.files && this.files[0];
           if (!f) return;
           if (!isPdfFile(f)) { setStatus($(p + "Status"), "Choose a PDF file only — this is not a PDF.", true); this.value = ""; return; }
@@ -4812,7 +4838,8 @@ Made by Preet Gupta</footer>
         });
         return st;
       }
-      function b1Run(p, st, busyText, work) {
+      async function b1Run(p, st, busyText, work) {
+        try { await Promise.all([window.fwEnsureLibs ? window.fwEnsureLibs() : Promise.resolve(), window.fwEnsurePdfJs ? window.fwEnsurePdfJs() : Promise.resolve()]); } catch (e) {}
         if (!st.bytes) return;
         if (!window.PDFLib) { setStatus($(p + "GoStatus"), "PDF library is still loading. Check your connection and try again.", true); return; }
         var btn = $(p + "Go"); btn.disabled = true;
@@ -5247,7 +5274,7 @@ Made by Preet Gupta</footer>
           });
           var guidesShown = !!guides && (cat === "all" || cat === "guide") && anyGuide;
           if (guides) guides.style.display = guidesShown ? "" : "none";
-          if (noResult) noResult.hidden = anyCard || guidesShown;
+          if (noResult) noResult.hidden = !q || anyCard || guidesShown;
           if (viewAll) { viewAll.style.display = (cat==="all" && !q) ? "" : "none"; viewAll.textContent = expanded ? "Show fewer tools" : "View all tools"; }
         }
 
@@ -5274,7 +5301,7 @@ Made by Preet Gupta</footer>
           document.querySelectorAll("[data-gtab]").forEach(function(b){b.setAttribute("aria-selected",b.dataset.gtab===name?"true":"false");});
           var ex=document.querySelector(".guide-pop-extra"); if(ex) ex.hidden=name!=="popular";
           guideOpen=false;
-          if(guideMore){guideMore.textContent="View all 35+ exam guides \u2192";guideMore.setAttribute("aria-expanded","false");}
+          if(guideMore){guideMore.textContent="View all "+guideCards.length+" exam guides \u2192";guideMore.setAttribute("aria-expanded","false");}
           if(guideTopBtn) guideTopBtn.setAttribute("aria-expanded","false");
         }
         function setGuideOpen(open){
@@ -5380,8 +5407,33 @@ Made by Preet Gupta</footer>
       })();
     </script>
   <script>
-/* Deploy 2: jsPDF/pdf-lib/JSZip lazy-load (SRI) - tool khulne par hi load hon, page khulte hi nahi */
-(function(){var libs=[["jspdf","/jspdf.umd.min.js","sha512-qZvrmS2ekKPF2mSznTQsxqPgnpkI4DNTlrdUmTzrDgektczlKNRRhy5X5AAOnx5S09ydFYWWNSfcEqDTTHgtNA=="],["pdflib","/pdf-lib.min.js","sha512-z8IYLHO8bTgFqj+yrPyIJnzBDf7DDhWwiEsk4sY+Oe6J2M+WQequeGS7qioI5vT6rXgVRb4K1UVQC5ER7MKzKQ=="],["jszip","/jszip.min.js","sha512-XMVd28F1oH/O71fzwBnV7HucLxVwtxf26XV8P4wPk26EDxuGZ91N8bsOttmnomcCD3CS5ZMRL50H0GgOHvegtg=="]];var started={};window.fwEnsureLibs=function(){libs.forEach(function(l){if(started[l[0]])return;started[l[0]]=1;var s=document.createElement("script");s.src=l[1];s.integrity=l[2];s.crossOrigin="anonymous";s.onerror=function(){started[l[0]]=0;};document.head.appendChild(s);});};document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-tab],[data-cat]"))window.fwEnsureLibs();});var tools={resize:1,compress:1,"photo-pdf":1,merge:1,split:1,rotate:1,organize:1,sign:1,crop:1,pageno:1,unlock:1,fillform:1,aadhaar:1,extract:1,"photo-jpg":1,"pdf-jpg":1,checker:1,"crop-photo":1,date:1,signature:1,scan:1,idcard:1,batch:1,selfattest:1,enhance:1};function fromHash(){var t=(location.hash||"").replace(/^#/,"").toLowerCase().split("/")[0];if(tools[t]){window.fwEnsureLibs();if(window.fwEnsurePdfJs)window.fwEnsurePdfJs().catch(function(){});}}window.addEventListener("hashchange",fromHash);fromHash();})();
+/* PDF libraries lazy-load (SRI): tool khulne par load hon — hash deep-link
+   (#merge-pdf, #compress-pdf jaise landing-page CTA) par bhi, sirf tab click par nahi.
+   fwEnsureLibs() promise deta hai taaki Go button load ka wait kar sake. */
+(function(){
+var libs=[["jspdf","/jspdf.umd.min.js","sha512-qZvrmS2ekKPF2mSznTQsxqPgnpkI4DNTlrdUmTzrDgektczlKNRRhy5X5AAOnx5S09ydFYWWNSfcEqDTTHgtNA==","jspdf"],["pdflib","/pdf-lib.min.js","sha512-z8IYLHO8bTgFqj+yrPyIJnzBDf7DDhWwiEsk4sY+Oe6J2M+WQequeGS7qioI5vT6rXgVRb4K1UVQC5ER7MKzKQ==","PDFLib"],["jszip","/jszip.min.js","sha512-XMVd28F1oH/O71fzwBnV7HucLxVwtxf26XV8P4wPk26EDxuGZ91N8bsOttmnomcCD3CS5ZMRL50H0GgOHvegtg==","JSZip"]];
+var promises={};
+function loadOne(l){
+  if(window[l[3]])return Promise.resolve(window[l[3]]);
+  if(promises[l[0]])return promises[l[0]];
+  promises[l[0]]=new Promise(function(resolve,reject){
+    var sc=document.createElement("script");sc.src=l[1];sc.integrity=l[2];sc.crossOrigin="anonymous";
+    sc.onload=function(){if(window[l[3]])resolve(window[l[3]]);else{promises[l[0]]=null;reject(new Error(l[0]+" load failed"));}};
+    sc.onerror=function(){promises[l[0]]=null;reject(new Error(l[0]+" load failed"));};
+    document.head.appendChild(sc);
+  });
+  return promises[l[0]];
+}
+window.fwEnsureLibs=function(){return Promise.all(libs.map(loadOne));};
+function kick(){window.fwEnsureLibs().catch(function(){});if(window.fwEnsurePdfJs)window.fwEnsurePdfJs().catch(function(){});}
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-tab],[data-cat]"))kick();});
+document.addEventListener("pointerdown",function(e){if(e.target.closest&&e.target.closest(".panel"))kick();},true);
+document.addEventListener("change",function(e){if(e.target&&e.target.type==="file")kick();},true);
+/* Saare tool hash naam (TOOL_HASH wale) + purane chhote naam, dono */
+var tools={photo:1,"photo-to-pdf":1,"compress-pdf":1,"merge-pdf":1,crop:1,"pdf-password":1,"date-on-photo":1,"photo-checker":1,scan:1,"pdf-to-jpg":1,"compress-image":1,convert:1,rotate:1,"id-merge":1,"split-pdf":1,"passport-sheet":1,"organize-pdf":1,"sign-pdf":1,"crop-pdf":1,"page-numbers":1,"self-attested":1,"unlock-pdf":1,"fill-pdf-form":1,topdf:1,compress:1,merge:1,protect:1,datestamp:1,checker:1,pdf2jpg:1,compressimg:1,convertimg:1,idmerge:1,pdfsplit:1,passportsheet:1,organize:1,signpdf:1,croppdf:1,pagenum:1,attest:1,unlock:1,fillform:1};
+function fromHash(){var t=(location.hash||"").replace(/^#/,"").toLowerCase().split("/")[0];if(tools[t])kick();}
+window.addEventListener("hashchange",fromHash);fromHash();
+})();
 </script>
 <script>
 /* Pentest fix: 50 MB hard file cap (self-DoS / tab crash se bachav). Design par koi asar nahi. */
